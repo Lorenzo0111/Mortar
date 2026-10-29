@@ -209,10 +209,10 @@ inclusive, like `/fill`; sizes are block counts.
 
 ```bash
 pnpm install
-pnpm build        # compile every package
-pnpm test         # unit, property, golden and visual-regression tests
-pnpm docs         # regenerate the reference and llms.txt
-pnpm examples     # regenerate example previews and stats
+pnpm build           # compile every package
+pnpm test            # unit, property, golden and visual-regression tests
+pnpm run docs       # regenerate the reference and llms.txt
+pnpm run examples   # regenerate example previews and stats
 ```
 
 Requires Node 20.19+. Running `datagen` also needs Java (25 for Minecraft 26.3).

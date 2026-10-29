@@ -41,8 +41,8 @@ jobs:
         if: steps.check.outputs.version != ''
         run: |
           pnpm build
-          pnpm docs
-          pnpm examples
+          pnpm run docs
+          pnpm run examples
           pnpm test
       - uses: peter-evans/create-pull-request@v7
         if: steps.check.outputs.version != ''

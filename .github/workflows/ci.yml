@@ -23,8 +23,8 @@ jobs:
       - run: pnpm exec tsc -p examples
       - name: Generated docs are up to date
         run: |
-          pnpm docs
+          pnpm run docs
           git diff --exit-code -- docs/reference.md llms.txt llms-full.txt packages/core/reference.json packages/core/reference.md skills/mortar/references \
-            || (echo "::error::Run 'pnpm docs' and commit the result" && exit 1)
+            || (echo "::error::Run 'pnpm run docs' and commit the result" && exit 1)
       # Includes visual regression: example previews must match examples/*/preview.png pixel for pixel.
       - run: pnpm test

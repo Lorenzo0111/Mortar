@@ -23,7 +23,7 @@ export function loadReference(): Reference {
     try {
       cached = createRequire(import.meta.url)("@mortar-build/core/reference.json") as Reference;
     } catch {
-      cached = { intro: "Reference not generated yet: run `pnpm docs` in the Mortar repository.\n", entries: [] };
+      cached = { intro: "Reference not generated yet: run `pnpm run docs` in the Mortar repository.\n", entries: [] };
     }
   }
   return cached;
