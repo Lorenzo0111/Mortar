@@ -297,6 +297,12 @@ export function encodePng(image: Image): Uint8Array {
   return new Uint8Array(PNG.sync.write(png, { colorType: 6 }));
 }
 
+/** Decodes a PNG to RGBA pixels (for comparing renders independently of PNG compression). */
+export function decodePng(data: Uint8Array): Image {
+  const png = PNG.sync.read(Buffer.from(data.buffer, data.byteOffset, data.byteLength));
+  return { width: png.width, height: png.height, data: new Uint8Array(png.data) };
+}
+
 /** Renders one or more views to a PNG (several views are placed side by side). */
 export function renderPng(s: Structure, reg: Registry, views: View[] = ["iso"], opts: Omit<RenderOptions, "view"> = {}): Uint8Array {
   const images = views.map((view) => render(s, reg, { ...opts, view }));
