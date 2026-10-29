@@ -1,0 +1,60 @@
+{
+ "size": [
+  25,
+  14,
+  17
+ ],
+ "blocks": 907,
+ "carved": 0,
+ "palette": 28,
+ "byBlock": [
+  {
+   "id": "spruce_planks",
+   "count": 290
+  },
+  {
+   "id": "spruce_stairs",
+   "count": 210
+  },
+  {
+   "id": "stripped_spruce_log",
+   "count": 97
+  },
+  {
+   "id": "stone_bricks",
+   "count": 82
+  },
+  {
+   "id": "spruce_fence",
+   "count": 78
+  },
+  {
+   "id": "cobblestone",
+   "count": 63
+  },
+  {
+   "id": "andesite",
+   "count": 26
+  },
+  {
+   "id": "spruce_slab",
+   "count": 21
+  },
+  {
+   "id": "glass_pane",
+   "count": 16
+  },
+  {
+   "id": "dirt_path",
+   "count": 10
+  },
+  {
+   "id": "lantern",
+   "count": 8
+  },
+  {
+   "id": "spruce_door",
+   "count": 6
+  }
+ ]
+}

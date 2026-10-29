@@ -1,0 +1,24 @@
+{
+ "size": [
+  17,
+  9,
+  17
+ ],
+ "blocks": 951,
+ "carved": 27,
+ "palette": 4,
+ "byBlock": [
+  {
+   "id": "cut_sandstone",
+   "count": 949
+  },
+  {
+   "id": "chiseled_sandstone",
+   "count": 1
+  },
+  {
+   "id": "gold_block",
+   "count": 1
+  }
+ ]
+}

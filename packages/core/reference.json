@@ -1,0 +1,1598 @@
+{
+ "intro": "# Mortar primitive reference\n\nMortar is JSX for Minecraft builds: you describe a structure as code and the compiler turns it into a\n`.schem` file for WorldEdit/FAWE/Axiom (or .nbt, .litematic, .mcfunction) plus preview images.\n\nA build is a `.tsx` file whose default export is a component:\n\n```tsx\nimport { Door, Floor, Roof, Walls, Window } from \"@mortar-build/core\";\n\nexport default function Cottage() {\n  return (\n    <>\n      <Floor size={[9, 7]} material=\"cobblestone\" />\n      <Walls at={[0, 1, 0]} size={[9, 7]} height={4} material=\"spruce_planks\">\n        <Door side=\"front\" />\n        <Window side=\"left\" count={2} />\n      </Walls>\n      <Roof at={[0, 5, 0]} size={[9, 7]} type=\"gable\" material=\"dark_oak\" />\n    </>\n  );\n}\n```\n\n## Conventions\n\n- **Axes** match Minecraft: +X = east, +Y = up, +Z = south. The build's **front faces south**.\n- **Sides**: `front` = south, `back` = north, `left` = west, `right` = east (left/right as seen looking at the front). Cardinal names work too.\n- **Ranges are inclusive**: `from={[0,0,0]} to={[6,3,8]}` is 7×4×9, like `/fill`. **Sizes are counts**: `size={[7, 9]}`.\n- **Positions** are relative to the parent; `<Group at>`/`<Translate by>` move everything inside.\n- **Overlaps**: later siblings win. Separate components that overlap get a warning.\n- **Materials** are a block ID with optional states (`\"oak_stairs[facing=east]\"`), a family part\n  (`{ family: \"spruce\", part: \"stairs\" }`), `pattern()`/`gradient()`, or a function of the position.\n  Primitives that need several shapes (roofs, stairs, doors, fences) take a **family name** like `\"spruce\"`, `\"dark_oak\"`, `\"stone_brick\"`.\n- **Themes** give primitives their default materials: `<Theme value={themes.medieval}>`. Roles: wall, trim, roof, floor, accent, glass, wood, foundation, light.\n- Block states are rotated and mirrored with `<Rotate>`/`<Mirror>`. Stair corners, fence/pane/wall connections and door/bed halves are fixed automatically.\n- Use `mortar blocks search <words>` (or the `mortar_blocks` MCP tool) to find block IDs.\n",
+ "entries": [
+  {
+   "name": "Block",
+   "group": "Geometry",
+   "summary": "One block.",
+   "markdown": "### <Block>\n\nOne block.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| at | `Vec3` | [0, 0, 0] | Position. Default [0, 0, 0]. |\n| **id** | `BlockSpec \\| Material` |  | Block ID, optionally with states: \"oak_stairs[facing=east]\". |\n| states | `StateInput` |  | Block states, merged over any in `id`. |\n\n```tsx\n<Block at={[0, 0, 0]} id=\"lantern\" states={{ hanging: true }} />\n```\n",
+   "props": [
+    {
+     "name": "at",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Position. Default [0, 0, 0]."
+    },
+    {
+     "name": "id",
+     "type": "BlockSpec | Material",
+     "optional": false,
+     "doc": "Block ID, optionally with states: \"oak_stairs[facing=east]\"."
+    },
+    {
+     "name": "states",
+     "type": "StateInput",
+     "optional": true,
+     "doc": "Block states, merged over any in `id`."
+    }
+   ]
+  },
+  {
+   "name": "Box",
+   "group": "Geometry",
+   "summary": "A solid or hollow cuboid.",
+   "markdown": "### <Box>\n\nA solid or hollow cuboid.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| from | `Vec3` |  | Inclusive min corner (with `to`). |\n| to | `Vec3` |  | Inclusive max corner: from=[0,0,0] to=[6,3,8] is 7×4×9, like /fill. |\n| at | `Vec3` | [0, 0, 0] | Min corner when using `size`. Default [0, 0, 0]. |\n| size | `Vec3` |  | Size in blocks [x, y, z] (alternative to `to`). |\n| material | `Material` | the theme's wall material | Default: the theme's wall material. |\n| hollow | `boolean` |  | Only the shell (walls, floor and ceiling). |\n| walls | `boolean` |  | Only the four vertical sides (combine with floor/ceiling). |\n| floor | `boolean` |  | Only the bottom layer (combine with walls/ceiling). |\n| ceiling | `boolean` |  | Only the top layer (combine with walls/floor). |\n| fill | `Material` | untouched | For hollow boxes: what fills the inside, e.g. \"air\" to carve it. Default: untouched. |\n\n```tsx\n<Box from={[0, 0, 0]} to={[6, 3, 8]} material=\"stone_bricks\" hollow />\n```\n",
+   "props": [
+    {
+     "name": "from",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Inclusive min corner (with `to`)."
+    },
+    {
+     "name": "to",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Inclusive max corner: from=[0,0,0] to=[6,3,8] is 7×4×9, like /fill."
+    },
+    {
+     "name": "at",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Min corner when using `size`. Default [0, 0, 0]."
+    },
+    {
+     "name": "size",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Size in blocks [x, y, z] (alternative to `to`)."
+    },
+    {
+     "name": "material",
+     "type": "Material",
+     "optional": true,
+     "doc": "Default: the theme's wall material."
+    },
+    {
+     "name": "hollow",
+     "type": "boolean",
+     "optional": true,
+     "doc": "Only the shell (walls, floor and ceiling)."
+    },
+    {
+     "name": "walls",
+     "type": "boolean",
+     "optional": true,
+     "doc": "Only the four vertical sides (combine with floor/ceiling)."
+    },
+    {
+     "name": "floor",
+     "type": "boolean",
+     "optional": true,
+     "doc": "Only the bottom layer (combine with walls/ceiling)."
+    },
+    {
+     "name": "ceiling",
+     "type": "boolean",
+     "optional": true,
+     "doc": "Only the top layer (combine with walls/floor)."
+    },
+    {
+     "name": "fill",
+     "type": "Material",
+     "optional": true,
+     "doc": "For hollow boxes: what fills the inside, e.g. \"air\" to carve it. Default: untouched."
+    }
+   ]
+  },
+  {
+   "name": "Line",
+   "group": "Geometry",
+   "summary": "A straight line of blocks between two points (3D Bresenham), both ends included.",
+   "markdown": "### <Line>\n\nA straight line of blocks between two points (3D Bresenham), both ends included.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| **from** | `Vec3` |  |  |\n| **to** | `Vec3` |  |  |\n| material | `Material` |  |  |\n\n```tsx\n<Line from={[0, 0, 0]} to={[10, 5, 0]} material=\"oak_fence\" />\n```\n",
+   "props": [
+    {
+     "name": "from",
+     "type": "Vec3",
+     "optional": false,
+     "doc": ""
+    },
+    {
+     "name": "to",
+     "type": "Vec3",
+     "optional": false,
+     "doc": ""
+    },
+    {
+     "name": "material",
+     "type": "Material",
+     "optional": true,
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "name": "Cylinder",
+   "group": "Geometry",
+   "summary": "A cylinder (tower bodies, columns, wells).",
+   "markdown": "### <Cylinder>\n\nA cylinder (tower bodies, columns, wells).\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| at | `Vec3` | [0, 0, 0] | Centre of the base. Default [0, 0, 0]. |\n| **radius** | `number` |  |  |\n| **height** | `number` |  |  |\n| material | `Material` |  |  |\n| hollow | `boolean` |  | A tube: only the outer `thickness` blocks. |\n| thickness | `number` | 1 | Wall thickness when hollow. Default 1. |\n| caps | `boolean` |  | For hollow cylinders: also close the top and bottom. |\n| axis | `\"x\" \\| \"y\" \\| \"z\"` | \"y\" | Axis the cylinder runs along. Default \"y\". |\n\n```tsx\n<Cylinder at={[0, 0, 0]} radius={4} height={12} material=\"stone_bricks\" hollow />\n```\n",
+   "props": [
+    {
+     "name": "at",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Centre of the base. Default [0, 0, 0]."
+    },
+    {
+     "name": "radius",
+     "type": "number",
+     "optional": false,
+     "doc": ""
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "optional": false,
+     "doc": ""
+    },
+    {
+     "name": "material",
+     "type": "Material",
+     "optional": true,
+     "doc": ""
+    },
+    {
+     "name": "hollow",
+     "type": "boolean",
+     "optional": true,
+     "doc": "A tube: only the outer `thickness` blocks."
+    },
+    {
+     "name": "thickness",
+     "type": "number",
+     "optional": true,
+     "doc": "Wall thickness when hollow. Default 1."
+    },
+    {
+     "name": "caps",
+     "type": "boolean",
+     "optional": true,
+     "doc": "For hollow cylinders: also close the top and bottom."
+    },
+    {
+     "name": "axis",
+     "type": "\"x\" | \"y\" | \"z\"",
+     "optional": true,
+     "doc": "Axis the cylinder runs along. Default \"y\"."
+    }
+   ]
+  },
+  {
+   "name": "Sphere",
+   "group": "Geometry",
+   "summary": "A sphere.",
+   "markdown": "### <Sphere>\n\nA sphere.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| center | `Vec3` | [0, 0, 0] | Centre. Default [0, 0, 0]. |\n| **radius** | `number` |  |  |\n| material | `Material` |  |  |\n| hollow | `boolean` |  |  |\n| thickness | `number` | 1 | Shell thickness when hollow. Default 1. |\n\n```tsx\n<Sphere center={[0, 8, 0]} radius={6} material=\"glass\" hollow />\n```\n",
+   "props": [
+    {
+     "name": "center",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Centre. Default [0, 0, 0]."
+    },
+    {
+     "name": "radius",
+     "type": "number",
+     "optional": false,
+     "doc": ""
+    },
+    {
+     "name": "material",
+     "type": "Material",
+     "optional": true,
+     "doc": ""
+    },
+    {
+     "name": "hollow",
+     "type": "boolean",
+     "optional": true,
+     "doc": ""
+    },
+    {
+     "name": "thickness",
+     "type": "number",
+     "optional": true,
+     "doc": "Shell thickness when hollow. Default 1."
+    }
+   ]
+  },
+  {
+   "name": "Dome",
+   "group": "Geometry",
+   "summary": "The upper half of a sphere; `center` is the middle of its base.",
+   "markdown": "### <Dome>\n\nThe upper half of a sphere; `center` is the middle of its base.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| center | `Vec3` | [0, 0, 0] | Centre. Default [0, 0, 0]. |\n| **radius** | `number` |  |  |\n| material | `Material` |  |  |\n| hollow | `boolean` |  |  |\n| thickness | `number` | 1 | Shell thickness when hollow. Default 1. |\n\n```tsx\n<Dome center={[8, 10, 8]} radius={8} material=\"copper_block\" hollow />\n```\n",
+   "props": [
+    {
+     "name": "center",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Centre. Default [0, 0, 0]."
+    },
+    {
+     "name": "radius",
+     "type": "number",
+     "optional": false,
+     "doc": ""
+    },
+    {
+     "name": "material",
+     "type": "Material",
+     "optional": true,
+     "doc": ""
+    },
+    {
+     "name": "hollow",
+     "type": "boolean",
+     "optional": true,
+     "doc": ""
+    },
+    {
+     "name": "thickness",
+     "type": "number",
+     "optional": true,
+     "doc": "Shell thickness when hollow. Default 1."
+    }
+   ]
+  },
+  {
+   "name": "Cone",
+   "group": "Geometry",
+   "summary": "A cone narrowing upwards (spires, tree tops).",
+   "markdown": "### <Cone>\n\nA cone narrowing upwards (spires, tree tops).\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| at | `Vec3` | [0, 0, 0] | Centre of the base. Default [0, 0, 0]. |\n| **radius** | `number` |  |  |\n| **height** | `number` |  |  |\n| material | `Material` |  |  |\n| hollow | `boolean` |  |  |\n\n```tsx\n<Cone at={[0, 12, 0]} radius={5} height={8} material=\"dark_oak_planks\" />\n```\n",
+   "props": [
+    {
+     "name": "at",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Centre of the base. Default [0, 0, 0]."
+    },
+    {
+     "name": "radius",
+     "type": "number",
+     "optional": false,
+     "doc": ""
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "optional": false,
+     "doc": ""
+    },
+    {
+     "name": "material",
+     "type": "Material",
+     "optional": true,
+     "doc": ""
+    },
+    {
+     "name": "hollow",
+     "type": "boolean",
+     "optional": true,
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "name": "Polygon",
+   "group": "Geometry",
+   "summary": "A flat polygon on one layer: irregular floors, plazas, footprints.",
+   "markdown": "### <Polygon>\n\nA flat polygon on one layer: irregular floors, plazas, footprints.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| **points** | `readonly Vec2[]` |  | Corner points [x, z], in order. |\n| y | `number` | 0 | Height of the layer. Default 0. |\n| material | `Material` |  |  |\n| fill | `boolean` | true | Fill the inside, or only draw the outline. Default true. |\n\n```tsx\n<Polygon points={[[0, 0], [10, 0], [14, 6], [0, 8]]} material=\"stone_bricks\" />\n```\n",
+   "props": [
+    {
+     "name": "points",
+     "type": "readonly Vec2[]",
+     "optional": false,
+     "doc": "Corner points [x, z], in order."
+    },
+    {
+     "name": "y",
+     "type": "number",
+     "optional": true,
+     "doc": "Height of the layer. Default 0."
+    },
+    {
+     "name": "material",
+     "type": "Material",
+     "optional": true,
+     "doc": ""
+    },
+    {
+     "name": "fill",
+     "type": "boolean",
+     "optional": true,
+     "doc": "Fill the inside, or only draw the outline. Default true."
+    }
+   ]
+  },
+  {
+   "name": "Extrude",
+   "group": "Geometry",
+   "summary": "A polygon footprint extruded upwards.",
+   "markdown": "### <Extrude>\n\nA polygon footprint extruded upwards.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| **points** | `readonly Vec2[]` |  | Footprint corner points [x, z], in order. |\n| y | `number` | 0 | Base height. Default 0. |\n| **height** | `number` |  |  |\n| material | `Material` |  |  |\n| hollow | `boolean` |  | Only the outline (walls of an irregular building). |\n\n```tsx\n<Extrude points={[[0, 0], [12, 0], [12, 6], [6, 10], [0, 6]]} height={5} hollow />\n```\n",
+   "props": [
+    {
+     "name": "points",
+     "type": "readonly Vec2[]",
+     "optional": false,
+     "doc": "Footprint corner points [x, z], in order."
+    },
+    {
+     "name": "y",
+     "type": "number",
+     "optional": true,
+     "doc": "Base height. Default 0."
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "optional": false,
+     "doc": ""
+    },
+    {
+     "name": "material",
+     "type": "Material",
+     "optional": true,
+     "doc": ""
+    },
+    {
+     "name": "hollow",
+     "type": "boolean",
+     "optional": true,
+     "doc": "Only the outline (walls of an irregular building)."
+    }
+   ]
+  },
+  {
+   "name": "Fill",
+   "group": "Geometry",
+   "summary": "Conditional fill: replaces only matching blocks in a region.",
+   "markdown": "### <Fill>\n\nConditional fill: replaces only matching blocks in a region.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| from | `Vec3` |  |  |\n| to | `Vec3` |  |  |\n| at | `Vec3` |  |  |\n| size | `Vec3` |  |  |\n| **material** | `Material` |  |  |\n| replace | `BlockSpec \\| readonly BlockSpec[] \\| \"air\" \\| \"all\"` |  | Only replace these: \"air\" means empty or air positions, \"all\" everything; otherwise block IDs (exact, without states) that are currently there. |\n\n```tsx\n<Fill from={[1, 1, 1]} to={[5, 3, 7]} material=\"air\" replace=\"all\" />\n```\n",
+   "props": [
+    {
+     "name": "from",
+     "type": "Vec3",
+     "optional": true,
+     "doc": ""
+    },
+    {
+     "name": "to",
+     "type": "Vec3",
+     "optional": true,
+     "doc": ""
+    },
+    {
+     "name": "at",
+     "type": "Vec3",
+     "optional": true,
+     "doc": ""
+    },
+    {
+     "name": "size",
+     "type": "Vec3",
+     "optional": true,
+     "doc": ""
+    },
+    {
+     "name": "material",
+     "type": "Material",
+     "optional": false,
+     "doc": ""
+    },
+    {
+     "name": "replace",
+     "type": "BlockSpec | readonly BlockSpec[] | \"air\" | \"all\"",
+     "optional": true,
+     "doc": "Only replace these: \"air\" means empty or air positions, \"all\" everything; otherwise block IDs (exact, without states) that are currently there."
+    }
+   ]
+  },
+  {
+   "name": "Group",
+   "group": "Transforms",
+   "summary": "Groups children, optionally offset by `at`.",
+   "markdown": "### <Group>\n\nGroups children, optionally offset by `at`.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| at | `Vec3` | [0, 0, 0] | Offset for everything inside. Default [0, 0, 0]. |\n| name | `string` |  | Name shown in component paths and diagnostics, e.g. \"east-wing\". |\n| children | `MortarNode` |  |  |\n\n```tsx\n<Group at={[10, 0, 0]} name=\"stable\">…</Group>\n```\n",
+   "props": [
+    {
+     "name": "at",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Offset for everything inside. Default [0, 0, 0]."
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "optional": true,
+     "doc": "Name shown in component paths and diagnostics, e.g. \"east-wing\"."
+    },
+    {
+     "name": "children",
+     "type": "MortarNode",
+     "optional": true,
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "name": "Translate",
+   "group": "Transforms",
+   "summary": "Moves children by an offset.",
+   "markdown": "### <Translate>\n\nMoves children by an offset.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| **by** | `Vec3` |  |  |\n| children | `MortarNode` |  |  |\n\n```tsx\n<Translate by={[0, 5, 0]}><Roof … /></Translate>\n```\n",
+   "props": [
+    {
+     "name": "by",
+     "type": "Vec3",
+     "optional": false,
+     "doc": ""
+    },
+    {
+     "name": "children",
+     "type": "MortarNode",
+     "optional": true,
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "name": "Rotate",
+   "group": "Transforms",
+   "summary": "Rotates children around the Y axis in 90° steps.",
+   "markdown": "### <Rotate>\n\nRotates children around the Y axis in 90° steps. Block states (stairs, doors, logs…) are rotated too.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| **turns** | `number` |  | Clockwise quarter turns seen from above (1 = 90°). Negative turns go counter-clockwise. |\n| pivot | `Vec3` | in place, keeping the children's minimum corner | Rotate around this point. Default: in place, keeping the children's minimum corner. |\n| children | `MortarNode` |  |  |\n\n```tsx\n<Rotate turns={1}><House /></Rotate>\n```\n",
+   "props": [
+    {
+     "name": "turns",
+     "type": "number",
+     "optional": false,
+     "doc": "Clockwise quarter turns seen from above (1 = 90°). Negative turns go counter-clockwise."
+    },
+    {
+     "name": "pivot",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Rotate around this point. Default: in place, keeping the children's minimum corner."
+    },
+    {
+     "name": "children",
+     "type": "MortarNode",
+     "optional": true,
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "name": "Mirror",
+   "group": "Transforms",
+   "summary": "Mirrors children.",
+   "markdown": "### <Mirror>\n\nMirrors children. Block states are mirrored too (door hinges swap, stairs flip).\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| **axis** | `\"x\" \\| \"z\"` |  | \"x\" flips east/west, \"z\" flips north/south. |\n| pivot | `Vec3` | in place | Mirror across this point. Default: in place. |\n| children | `MortarNode` |  |  |\n\n```tsx\n<Mirror axis=\"x\"><Wing /></Mirror>\n```\n",
+   "props": [
+    {
+     "name": "axis",
+     "type": "\"x\" | \"z\"",
+     "optional": false,
+     "doc": "\"x\" flips east/west, \"z\" flips north/south."
+    },
+    {
+     "name": "pivot",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Mirror across this point. Default: in place."
+    },
+    {
+     "name": "children",
+     "type": "MortarNode",
+     "optional": true,
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "name": "Union",
+   "group": "Transforms",
+   "summary": "Combines children; later children win where they overlap.",
+   "markdown": "### <Union>\n\nCombines children; later children win where they overlap. This is also what any parent does by default.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| children | `MortarNode` |  |  |\n\n```tsx\n<Union><Box … /><Cylinder … /></Union>\n```\n",
+   "props": [
+    {
+     "name": "children",
+     "type": "MortarNode",
+     "optional": true,
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "name": "Subtract",
+   "group": "Transforms",
+   "summary": "The first child minus all the others.",
+   "markdown": "### <Subtract>\n\nThe first child minus all the others. Use it to carve windows, doorways and tunnels.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| carve | `boolean` | true | Subtracted positions become air instead of being left untouched. Default true. |\n| children | `MortarNode` |  |  |\n\n```tsx\n<Subtract><Box size={[9, 5, 9]} /><Box at={[1, 1, 1]} size={[7, 3, 7]} /></Subtract>\n```\n",
+   "props": [
+    {
+     "name": "carve",
+     "type": "boolean",
+     "optional": true,
+     "doc": "Subtracted positions become air instead of being left untouched. Default true."
+    },
+    {
+     "name": "children",
+     "type": "MortarNode",
+     "optional": true,
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "name": "Intersect",
+   "group": "Transforms",
+   "summary": "Keeps only the positions covered by every child (the first child's blocks are kept).",
+   "markdown": "### <Intersect>\n\nKeeps only the positions covered by every child (the first child's blocks are kept).\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| children | `MortarNode` |  |  |\n\n```tsx\n<Intersect><Sphere radius={8} /><Box from={[-8, 0, -8]} to={[8, 8, 8]} /></Intersect>\n```\n",
+   "props": [
+    {
+     "name": "children",
+     "type": "MortarNode",
+     "optional": true,
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "name": "Row",
+   "group": "Layout",
+   "summary": "Places children side by side along X (east), each starting where the previous one ended.",
+   "markdown": "### <Row>\n\nPlaces children side by side along X (east), each starting where the previous one ended.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| gap | `number` | 0 | Blocks between children. Default 0. |\n| align | `\"none\" \\| \"start\" \\| \"center\" \\| \"end\"` | \"none\": children keep their own positions there | Alignment on the other two axes. Default \"none\": children keep their own positions there. |\n| children | `MortarNode` |  |  |\n\n```tsx\n<Row gap={2}><House /><House /><House /></Row>\n```\n",
+   "props": [
+    {
+     "name": "gap",
+     "type": "number",
+     "optional": true,
+     "doc": "Blocks between children. Default 0."
+    },
+    {
+     "name": "align",
+     "type": "\"none\" | \"start\" | \"center\" | \"end\"",
+     "optional": true,
+     "doc": "Alignment on the other two axes. Default \"none\": children keep their own positions there."
+    },
+    {
+     "name": "children",
+     "type": "MortarNode",
+     "optional": true,
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "name": "Column",
+   "group": "Layout",
+   "summary": "Places children one after another along Z (south).",
+   "markdown": "### <Column>\n\nPlaces children one after another along Z (south).\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| gap | `number` | 0 | Blocks between children. Default 0. |\n| align | `\"none\" \\| \"start\" \\| \"center\" \\| \"end\"` | \"none\": children keep their own positions there | Alignment on the other two axes. Default \"none\": children keep their own positions there. |\n| children | `MortarNode` |  |  |\n\n```tsx\n<Column gap={1}><Stall /><Stall /></Column>\n```\n",
+   "props": [
+    {
+     "name": "gap",
+     "type": "number",
+     "optional": true,
+     "doc": "Blocks between children. Default 0."
+    },
+    {
+     "name": "align",
+     "type": "\"none\" | \"start\" | \"center\" | \"end\"",
+     "optional": true,
+     "doc": "Alignment on the other two axes. Default \"none\": children keep their own positions there."
+    },
+    {
+     "name": "children",
+     "type": "MortarNode",
+     "optional": true,
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "name": "Stack",
+   "group": "Layout",
+   "summary": "Stacks children vertically (Y), e.g.",
+   "markdown": "### <Stack>\n\nStacks children vertically (Y), e.g. tower floors.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| gap | `number` | 0 | Blocks between children. Default 0. |\n| align | `\"none\" \\| \"start\" \\| \"center\" \\| \"end\"` | \"none\": children keep their own positions there | Alignment on the other two axes. Default \"none\": children keep their own positions there. |\n| children | `MortarNode` |  |  |\n\n```tsx\n<Stack><Floor … /><Walls … /><Roof … /></Stack>\n```\n",
+   "props": [
+    {
+     "name": "gap",
+     "type": "number",
+     "optional": true,
+     "doc": "Blocks between children. Default 0."
+    },
+    {
+     "name": "align",
+     "type": "\"none\" | \"start\" | \"center\" | \"end\"",
+     "optional": true,
+     "doc": "Alignment on the other two axes. Default \"none\": children keep their own positions there."
+    },
+    {
+     "name": "children",
+     "type": "MortarNode",
+     "optional": true,
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "name": "Grid",
+   "group": "Layout",
+   "summary": "Lays children out in a grid on the ground plane, row by row.",
+   "markdown": "### <Grid>\n\nLays children out in a grid on the ground plane, row by row. Cells are as large as the largest child.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| **cols** | `number` |  | Number of columns (along X). |\n| gap | `number \\| Vec2` | 0 | Blocks between cells: one number, or [x, z]. Default 0. |\n| align | `\"none\" \\| \"start\" \\| \"center\" \\| \"end\"` | \"start\" | Alignment of each child inside its cell. Default \"start\". |\n| children | `MortarNode` |  |  |\n\n```tsx\n<Grid cols={3} gap={4}>{houses}</Grid>\n```\n",
+   "props": [
+    {
+     "name": "cols",
+     "type": "number",
+     "optional": false,
+     "doc": "Number of columns (along X)."
+    },
+    {
+     "name": "gap",
+     "type": "number | Vec2",
+     "optional": true,
+     "doc": "Blocks between cells: one number, or [x, z]. Default 0."
+    },
+    {
+     "name": "align",
+     "type": "\"none\" | \"start\" | \"center\" | \"end\"",
+     "optional": true,
+     "doc": "Alignment of each child inside its cell. Default \"start\"."
+    },
+    {
+     "name": "children",
+     "type": "MortarNode",
+     "optional": true,
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "name": "Repeat",
+   "group": "Layout",
+   "summary": "Repeats children `count` times, each copy moved by `step`.",
+   "markdown": "### <Repeat>\n\nRepeats children `count` times, each copy moved by `step`.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| **count** | `number` |  |  |\n| **step** | `Vec3` |  | Offset between copies. |\n| **children** | `MortarNode \\| ((index: number) => MortarNode)` |  | Elements to repeat, or a function of the copy index. |\n\n```tsx\n<Repeat count={5} step={[4, 0, 0]}>{(i) => <Pillar at={[0, 0, 0]} height={4 + i} />}</Repeat>\n```\n",
+   "props": [
+    {
+     "name": "count",
+     "type": "number",
+     "optional": false,
+     "doc": ""
+    },
+    {
+     "name": "step",
+     "type": "Vec3",
+     "optional": false,
+     "doc": "Offset between copies."
+    },
+    {
+     "name": "children",
+     "type": "MortarNode | ((index: number) => MortarNode)",
+     "optional": false,
+     "doc": "Elements to repeat, or a function of the copy index."
+    }
+   ]
+  },
+  {
+   "name": "Anchor",
+   "group": "Layout",
+   "summary": "A named point, written into the schematic's metadata.",
+   "markdown": "### <Anchor>\n\nA named point, written into the schematic's metadata. Use it as the paste anchor with --anchor <name>.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| **name** | `string` |  |  |\n| **at** | `Vec3` |  |  |\n\n```tsx\n<Anchor name=\"entrance\" at={[4, 1, 9]} />\n```\n",
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "optional": false,
+     "doc": ""
+    },
+    {
+     "name": "at",
+     "type": "Vec3",
+     "optional": false,
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "name": "Walls",
+   "group": "Parts",
+   "summary": "A rectangular ring of walls with openings as children.",
+   "markdown": "### <Walls>\n\nA rectangular ring of walls with openings as children. Openings carve the wall and place\ncorrectly oriented blocks. Sides: front = south, back = north, left = west, right = east\n(left/right as seen looking at the front).\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| at | `Vec3` | [0, 0, 0] | Minimum corner. Default [0, 0, 0]. |\n| **size** | `Vec2` |  | Outer footprint [width (x), depth (z)] in blocks, corners included. |\n| **height** | `number` |  |  |\n| material | `Material` | the theme's wall material | Default: the theme's wall material. |\n| corners | `Material \\| boolean` | true | Corner columns: a material, true for the theme's trim, or false. Default true. |\n| frame | `Material \\| boolean` | false | Horizontal beams along the top and bottom rows: a material, true for the theme's trim, or false. Default false. |\n| children | `MortarNode` |  | Openings: <Door> and <Window> elements. |\n\n```tsx\n<Walls size={[9, 7]} height={4}>\n  <Door side=\"front\" />\n  <Window side=\"left\" count={2} />\n</Walls>\n```\n",
+   "props": [
+    {
+     "name": "at",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Minimum corner. Default [0, 0, 0]."
+    },
+    {
+     "name": "size",
+     "type": "Vec2",
+     "optional": false,
+     "doc": "Outer footprint [width (x), depth (z)] in blocks, corners included."
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "optional": false,
+     "doc": ""
+    },
+    {
+     "name": "material",
+     "type": "Material",
+     "optional": true,
+     "doc": "Default: the theme's wall material."
+    },
+    {
+     "name": "corners",
+     "type": "Material | boolean",
+     "optional": true,
+     "doc": "Corner columns: a material, true for the theme's trim, or false. Default true."
+    },
+    {
+     "name": "frame",
+     "type": "Material | boolean",
+     "optional": true,
+     "doc": "Horizontal beams along the top and bottom rows: a material, true for the theme's trim, or false. Default false."
+    },
+    {
+     "name": "children",
+     "type": "MortarNode",
+     "optional": true,
+     "doc": "Openings: <Door> and <Window> elements."
+    }
+   ]
+  },
+  {
+   "name": "Door",
+   "group": "Parts",
+   "summary": "A door in the enclosing <Walls>: carves a 2-high opening and places both door halves, facing in.",
+   "markdown": "### <Door>\n\nA door in the enclosing <Walls>: carves a 2-high opening and places both door halves, facing in.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| side | `\"front\" \\| \"back\" \\| \"left\" \\| \"right\" \\| \"north\" \\| \"east\" \\| \"south\" \\| \"west\"` | \"front\" | Wall side. Default \"front\". |\n| offset | `number` | centred | Blocks from the left end of the wall (seen from outside). Default: centred. |\n| width | `1 \\| 2` | 1 | 1, or 2 for double doors. Default 1. |\n| y | `number` | 0 | Height of the door's bottom above the wall base. Default 0. |\n| material | `Material` | the theme's wood | Door material: a wood family (\"spruce\"), or a door block. Default: the theme's wood. |\n| open | `boolean` |  |  |\n\n```tsx\n<Door side=\"front\" width={2} material=\"dark_oak\" />\n```\n",
+   "props": [
+    {
+     "name": "side",
+     "type": "\"front\" | \"back\" | \"left\" | \"right\" | \"north\" | \"east\" | \"south\" | \"west\"",
+     "optional": true,
+     "doc": "Wall side. Default \"front\"."
+    },
+    {
+     "name": "offset",
+     "type": "number",
+     "optional": true,
+     "doc": "Blocks from the left end of the wall (seen from outside). Default: centred."
+    },
+    {
+     "name": "width",
+     "type": "1 | 2",
+     "optional": true,
+     "doc": "1, or 2 for double doors. Default 1."
+    },
+    {
+     "name": "y",
+     "type": "number",
+     "optional": true,
+     "doc": "Height of the door's bottom above the wall base. Default 0."
+    },
+    {
+     "name": "material",
+     "type": "Material",
+     "optional": true,
+     "doc": "Door material: a wood family (\"spruce\"), or a door block. Default: the theme's wood."
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "optional": true,
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "name": "Window",
+   "group": "Parts",
+   "summary": "Windows in the enclosing <Walls>.",
+   "markdown": "### <Window>\n\nWindows in the enclosing <Walls>. Glass panes connect to each other automatically.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| side | `\"front\" \\| \"back\" \\| \"left\" \\| \"right\" \\| \"north\" \\| \"east\" \\| \"south\" \\| \"west\"` | \"front\" | Wall side. Default \"front\". |\n| count | `number` | 1 | Number of windows, spread evenly along the wall. Default 1. |\n| width | `number` | 1 | Width of each window. Default 1. |\n| height | `number` | 2 | Height of each window. Default 2. |\n| sill | `number` | 1 | Height of the window's bottom above the wall base. Default 1. |\n| offset | `number` | centred | Blocks from the left end of the wall (seen from outside) for a single window. Default: centred. |\n| material | `Material` | the theme's glass | Fill material. Default: the theme's glass. |\n| shutters | `Material \\| boolean` |  | Open trapdoor shutters on both sides, outside: true for the theme's wood, or a wood family / trapdoor. |\n\n```tsx\n<Window side=\"left\" count={2} width={2} shutters />\n```\n",
+   "props": [
+    {
+     "name": "side",
+     "type": "\"front\" | \"back\" | \"left\" | \"right\" | \"north\" | \"east\" | \"south\" | \"west\"",
+     "optional": true,
+     "doc": "Wall side. Default \"front\"."
+    },
+    {
+     "name": "count",
+     "type": "number",
+     "optional": true,
+     "doc": "Number of windows, spread evenly along the wall. Default 1."
+    },
+    {
+     "name": "width",
+     "type": "number",
+     "optional": true,
+     "doc": "Width of each window. Default 1."
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "optional": true,
+     "doc": "Height of each window. Default 2."
+    },
+    {
+     "name": "sill",
+     "type": "number",
+     "optional": true,
+     "doc": "Height of the window's bottom above the wall base. Default 1."
+    },
+    {
+     "name": "offset",
+     "type": "number",
+     "optional": true,
+     "doc": "Blocks from the left end of the wall (seen from outside) for a single window. Default: centred."
+    },
+    {
+     "name": "material",
+     "type": "Material",
+     "optional": true,
+     "doc": "Fill material. Default: the theme's glass."
+    },
+    {
+     "name": "shutters",
+     "type": "Material | boolean",
+     "optional": true,
+     "doc": "Open trapdoor shutters on both sides, outside: true for the theme's wood, or a wood family / trapdoor."
+    }
+   ]
+  },
+  {
+   "name": "Roof",
+   "group": "Parts",
+   "summary": "A roof over a rectangular footprint.",
+   "markdown": "### <Roof>\n\nA roof over a rectangular footprint. Stairs get the right facing and half; corners are shaped\nautomatically (inner and outer corners); odd spans get a slab ridge.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| at | `Vec3` |  | Position of the footprint's minimum corner, at the height of the first roof row. Put it at the top of the walls: walls of height 4 starting at y=1 → at={[0, 5, 0]}. |\n| **size** | `Vec2` |  | Footprint the roof covers [width (x), depth (z)], usually the walls' size. Overhang is added around it. |\n| **type** | `\"gable\" \\| \"hip\" \\| \"flat\" \\| \"shed\" \\| \"pyramid\" \\| \"dome\"` |  | Roof shape. Pyramid is a hip roof on a square; dome is a hemisphere of the family's full block. |\n| material | `string \\| PartMap` | the theme's roof | A material family with stairs and slabs (\"dark_oak\", \"stone_brick\"), or explicit parts. Default: the theme's roof. |\n| overhang | `number` | 1 | Blocks the roof extends past the footprint. Default 1. |\n| pitch | `0.5 \\| 1 \\| 2` | 1 | Rise per block: 0.5 (slabs), 1 (stairs) or 2 (steep). Default 1. |\n| axis | `\"x\" \\| \"z\"` | along the longer side | Direction the ridge runs, for gable and shed roofs. Default: along the longer side. |\n| fill | `Material \\| false` | the theme's wall | Fills the triangular gable ends (gable and shed roofs). Default: the theme's wall; false for none. |\n| ridge | `\"slab\" \\| \"full\"` | \"slab\" | Ridge of a gable with an odd span: \"slab\" or \"full\". Default \"slab\". |\n\n```tsx\n<Roof at={[0, 5, 0]} size={[9, 7]} type=\"gable\" material=\"dark_oak\" overhang={1} />\n```\n",
+   "props": [
+    {
+     "name": "at",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Position of the footprint's minimum corner, at the height of the first roof row. Put it at the top of the walls: walls of height 4 starting at y=1 → at={[0, 5, 0]}."
+    },
+    {
+     "name": "size",
+     "type": "Vec2",
+     "optional": false,
+     "doc": "Footprint the roof covers [width (x), depth (z)], usually the walls' size. Overhang is added around it."
+    },
+    {
+     "name": "type",
+     "type": "\"gable\" | \"hip\" | \"flat\" | \"shed\" | \"pyramid\" | \"dome\"",
+     "optional": false,
+     "doc": "Roof shape. Pyramid is a hip roof on a square; dome is a hemisphere of the family's full block."
+    },
+    {
+     "name": "material",
+     "type": "string | PartMap",
+     "optional": true,
+     "doc": "A material family with stairs and slabs (\"dark_oak\", \"stone_brick\"), or explicit parts. Default: the theme's roof."
+    },
+    {
+     "name": "overhang",
+     "type": "number",
+     "optional": true,
+     "doc": "Blocks the roof extends past the footprint. Default 1."
+    },
+    {
+     "name": "pitch",
+     "type": "0.5 | 1 | 2",
+     "optional": true,
+     "doc": "Rise per block: 0.5 (slabs), 1 (stairs) or 2 (steep). Default 1."
+    },
+    {
+     "name": "axis",
+     "type": "\"x\" | \"z\"",
+     "optional": true,
+     "doc": "Direction the ridge runs, for gable and shed roofs. Default: along the longer side."
+    },
+    {
+     "name": "fill",
+     "type": "Material | false",
+     "optional": true,
+     "doc": "Fills the triangular gable ends (gable and shed roofs). Default: the theme's wall; false for none."
+    },
+    {
+     "name": "ridge",
+     "type": "\"slab\" | \"full\"",
+     "optional": true,
+     "doc": "Ridge of a gable with an odd span: \"slab\" or \"full\". Default \"slab\"."
+    }
+   ]
+  },
+  {
+   "name": "Floor",
+   "group": "Parts",
+   "summary": "A one-block-thick floor.",
+   "markdown": "### <Floor>\n\nA one-block-thick floor.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| at | `Vec3` | [0, 0, 0] | Minimum corner. Default [0, 0, 0]. |\n| **size** | `Vec2` |  | [width (x), depth (z)] in blocks. |\n| material | `Material` | the theme's floor | Default: the theme's floor. |\n| border | `Material` |  | A different material for the outer ring. |\n\n```tsx\n<Floor size={[9, 7]} material=\"spruce_planks\" border=\"stripped_spruce_log\" />\n```\n",
+   "props": [
+    {
+     "name": "at",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Minimum corner. Default [0, 0, 0]."
+    },
+    {
+     "name": "size",
+     "type": "Vec2",
+     "optional": false,
+     "doc": "[width (x), depth (z)] in blocks."
+    },
+    {
+     "name": "material",
+     "type": "Material",
+     "optional": true,
+     "doc": "Default: the theme's floor."
+    },
+    {
+     "name": "border",
+     "type": "Material",
+     "optional": true,
+     "doc": "A different material for the outer ring."
+    }
+   ]
+  },
+  {
+   "name": "Pillar",
+   "group": "Parts",
+   "summary": "A vertical column, with optional base and capital.",
+   "markdown": "### <Pillar>\n\nA vertical column, with optional base and capital.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| at | `Vec3` | [0, 0, 0] | Base position. Default [0, 0, 0]. |\n| **height** | `number` |  |  |\n| material | `Material` | the theme's trim | Default: the theme's trim. |\n| base | `Material` |  | Bottom block, e.g. a stone brick wall or chiseled block. |\n| capital | `Material` |  | Top block. |\n\n```tsx\n<Pillar at={[0, 1, 0]} height={4} material=\"spruce_log\" base=\"cobblestone_wall\" />\n```\n",
+   "props": [
+    {
+     "name": "at",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Base position. Default [0, 0, 0]."
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "optional": false,
+     "doc": ""
+    },
+    {
+     "name": "material",
+     "type": "Material",
+     "optional": true,
+     "doc": "Default: the theme's trim."
+    },
+    {
+     "name": "base",
+     "type": "Material",
+     "optional": true,
+     "doc": "Bottom block, e.g. a stone brick wall or chiseled block."
+    },
+    {
+     "name": "capital",
+     "type": "Material",
+     "optional": true,
+     "doc": "Top block."
+    }
+   ]
+  },
+  {
+   "name": "Staircase",
+   "group": "Parts",
+   "summary": "A straight staircase.",
+   "markdown": "### <Staircase>\n\nA straight staircase.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| at | `Vec3` | [0, 0, 0] | Position of the bottom step. Default [0, 0, 0]. |\n| direction | `\"front\" \\| \"back\" \\| \"left\" \\| \"right\" \\| \"north\" \\| \"east\" \\| \"south\" \\| \"west\"` | \"back\" (north) | Direction the stairs go up towards. Default \"back\" (north). |\n| **steps** | `number` |  | Number of steps (= height climbed). |\n| width | `number` | 1 | Width in blocks, extending to the right of the climbing direction. Default 1. |\n| material | `Material` | the theme's wood | A family with stairs (\"oak\", \"stone_brick\") or a stairs block. Default: the theme's wood. |\n| solid | `boolean` | false | Fill below each step with the family's full block. Default false. |\n| headroom | `boolean` | true | Clear 3 blocks of headroom above each step. Default true. |\n\n```tsx\n<Staircase at={[2, 1, 6]} direction=\"back\" steps={4} material=\"spruce\" />\n```\n",
+   "props": [
+    {
+     "name": "at",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Position of the bottom step. Default [0, 0, 0]."
+    },
+    {
+     "name": "direction",
+     "type": "\"front\" | \"back\" | \"left\" | \"right\" | \"north\" | \"east\" | \"south\" | \"west\"",
+     "optional": true,
+     "doc": "Direction the stairs go up towards. Default \"back\" (north)."
+    },
+    {
+     "name": "steps",
+     "type": "number",
+     "optional": false,
+     "doc": "Number of steps (= height climbed)."
+    },
+    {
+     "name": "width",
+     "type": "number",
+     "optional": true,
+     "doc": "Width in blocks, extending to the right of the climbing direction. Default 1."
+    },
+    {
+     "name": "material",
+     "type": "Material",
+     "optional": true,
+     "doc": "A family with stairs (\"oak\", \"stone_brick\") or a stairs block. Default: the theme's wood."
+    },
+    {
+     "name": "solid",
+     "type": "boolean",
+     "optional": true,
+     "doc": "Fill below each step with the family's full block. Default false."
+    },
+    {
+     "name": "headroom",
+     "type": "boolean",
+     "optional": true,
+     "doc": "Clear 3 blocks of headroom above each step. Default true."
+    }
+   ]
+  },
+  {
+   "name": "Ladder",
+   "group": "Parts",
+   "summary": "A ladder against a wall.",
+   "markdown": "### <Ladder>\n\nA ladder against a wall.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| at | `Vec3` | [0, 0, 0] | Bottom position. Default [0, 0, 0]. |\n| **height** | `number` |  |  |\n| **facing** | `\"north\" \\| \"east\" \\| \"south\" \\| \"west\"` |  | Direction the ladder faces (away from the wall it hangs on). |\n\n```tsx\n<Ladder at={[1, 1, 1]} height={5} facing=\"south\" />\n```\n",
+   "props": [
+    {
+     "name": "at",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Bottom position. Default [0, 0, 0]."
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "optional": false,
+     "doc": ""
+    },
+    {
+     "name": "facing",
+     "type": "\"north\" | \"east\" | \"south\" | \"west\"",
+     "optional": false,
+     "doc": "Direction the ladder faces (away from the wall it hangs on)."
+    }
+   ]
+  },
+  {
+   "name": "Fence",
+   "group": "Parts",
+   "summary": "A fence around a rectangle, with optional gates.",
+   "markdown": "### <Fence>\n\nA fence around a rectangle, with optional gates. Posts connect automatically.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| **from** | `Vec3` |  | One corner of the fenced rectangle (its y is the fence's height). |\n| **to** | `Vec3` |  | The opposite corner (inclusive). |\n| material | `Material` | the theme's wood | A wood family (\"spruce\"), a fence block, or a wall block (\"cobblestone_wall\"). Default: the theme's wood. |\n| gate | `Side \\| readonly Side[]` |  | Side(s) with a centred gate. |\n| height | `number` | 1 | Height in blocks. Default 1. |\n\n```tsx\n<Fence from={[-2, 0, -2]} to={[12, 0, 10]} material=\"spruce\" gate=\"front\" />\n```\n",
+   "props": [
+    {
+     "name": "from",
+     "type": "Vec3",
+     "optional": false,
+     "doc": "One corner of the fenced rectangle (its y is the fence's height)."
+    },
+    {
+     "name": "to",
+     "type": "Vec3",
+     "optional": false,
+     "doc": "The opposite corner (inclusive)."
+    },
+    {
+     "name": "material",
+     "type": "Material",
+     "optional": true,
+     "doc": "A wood family (\"spruce\"), a fence block, or a wall block (\"cobblestone_wall\"). Default: the theme's wood."
+    },
+    {
+     "name": "gate",
+     "type": "Side | readonly Side[]",
+     "optional": true,
+     "doc": "Side(s) with a centred gate."
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "optional": true,
+     "doc": "Height in blocks. Default 1."
+    }
+   ]
+  },
+  {
+   "name": "Path",
+   "group": "Parts",
+   "summary": "A path through a list of points.",
+   "markdown": "### <Path>\n\nA path through a list of points.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| **points** | `readonly Vec2[]` |  | Points [x, z] the path passes through, in order. |\n| width | `number` | 1 | Width in blocks. Default 1. |\n| y | `number` | 0 | Height of the path layer. Default 0. |\n| material | `Material` | \"dirt_path\" | Default \"dirt_path\". Try pattern({ gravel: 2, dirt_path: 3, coarse_dirt: 1 }). |\n\n```tsx\n<Path points={[[0, 0], [0, 10], [8, 14]]} width={3} />\n```\n",
+   "props": [
+    {
+     "name": "points",
+     "type": "readonly Vec2[]",
+     "optional": false,
+     "doc": "Points [x, z] the path passes through, in order."
+    },
+    {
+     "name": "width",
+     "type": "number",
+     "optional": true,
+     "doc": "Width in blocks. Default 1."
+    },
+    {
+     "name": "y",
+     "type": "number",
+     "optional": true,
+     "doc": "Height of the path layer. Default 0."
+    },
+    {
+     "name": "material",
+     "type": "Material",
+     "optional": true,
+     "doc": "Default \"dirt_path\". Try pattern({ gravel: 2, dirt_path: 3, coarse_dirt: 1 })."
+    }
+   ]
+  },
+  {
+   "name": "Lighting",
+   "group": "Parts",
+   "summary": "Places lights on a grid, skipping positions that are already occupied.",
+   "markdown": "### <Lighting>\n\nPlaces lights on a grid, skipping positions that are already occupied.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| **from** | `Vec3` |  | One corner of the lit area (its y is where lights go). |\n| **to** | `Vec3` |  | Opposite corner (inclusive). |\n| spacing | `number` | 4 | Blocks between lights. Default 4. |\n| material | `Material` | the theme's light | Default: the theme's light. |\n| hanging | `boolean` | false | Hang lanterns from the ceiling above. Default false. |\n\n```tsx\n<Lighting from={[1, 4, 1]} to={[7, 4, 5]} spacing={3} hanging />\n```\n",
+   "props": [
+    {
+     "name": "from",
+     "type": "Vec3",
+     "optional": false,
+     "doc": "One corner of the lit area (its y is where lights go)."
+    },
+    {
+     "name": "to",
+     "type": "Vec3",
+     "optional": false,
+     "doc": "Opposite corner (inclusive)."
+    },
+    {
+     "name": "spacing",
+     "type": "number",
+     "optional": true,
+     "doc": "Blocks between lights. Default 4."
+    },
+    {
+     "name": "material",
+     "type": "Material",
+     "optional": true,
+     "doc": "Default: the theme's light."
+    },
+    {
+     "name": "hanging",
+     "type": "boolean",
+     "optional": true,
+     "doc": "Hang lanterns from the ceiling above. Default false."
+    }
+   ]
+  },
+  {
+   "name": "Arch",
+   "group": "Parts",
+   "summary": "A round-topped arch around an opening: gateways, bridges, cloisters.",
+   "markdown": "### <Arch>\n\nA round-topped arch around an opening: gateways, bridges, cloisters.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| at | `Vec3` | [0, 0, 0] | Bottom-left corner of the opening. Default [0, 0, 0]. |\n| **width** | `number` |  | Opening width. |\n| **height** | `number` |  | Opening height at the centre (including the curved top). |\n| axis | `\"x\" \\| \"z\"` | \"x\" | Axis the arch's face runs along: \"x\" for an arch in a north/south wall. Default \"x\". |\n| thickness | `number` | 1 | Arch thickness around the opening. Default 1. |\n| depth | `number` | 1 | Depth (through the wall). Default 1. |\n| material | `Material` | the theme's trim | Default: the theme's trim. |\n| carve | `boolean` | true | Carve the opening. Default true. |\n\n```tsx\n<Arch at={[3, 1, 0]} width={3} height={4} material=\"stone_bricks\" />\n```\n",
+   "props": [
+    {
+     "name": "at",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Bottom-left corner of the opening. Default [0, 0, 0]."
+    },
+    {
+     "name": "width",
+     "type": "number",
+     "optional": false,
+     "doc": "Opening width."
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "optional": false,
+     "doc": "Opening height at the centre (including the curved top)."
+    },
+    {
+     "name": "axis",
+     "type": "\"x\" | \"z\"",
+     "optional": true,
+     "doc": "Axis the arch's face runs along: \"x\" for an arch in a north/south wall. Default \"x\"."
+    },
+    {
+     "name": "thickness",
+     "type": "number",
+     "optional": true,
+     "doc": "Arch thickness around the opening. Default 1."
+    },
+    {
+     "name": "depth",
+     "type": "number",
+     "optional": true,
+     "doc": "Depth (through the wall). Default 1."
+    },
+    {
+     "name": "material",
+     "type": "Material",
+     "optional": true,
+     "doc": "Default: the theme's trim."
+    },
+    {
+     "name": "carve",
+     "type": "boolean",
+     "optional": true,
+     "doc": "Carve the opening. Default true."
+    }
+   ]
+  },
+  {
+   "name": "Theme",
+   "group": "Themes",
+   "summary": "Provides material roles to everything inside it.",
+   "markdown": "### <Theme>\n\nProvides material roles to everything inside it. Partial themes inherit the rest from the enclosing theme.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| **value** | `Partial<ThemeValue>` |  |  |\n| children | `MortarNode` |  |  |\n",
+   "props": [
+    {
+     "name": "value",
+     "type": "Partial<ThemeValue>",
+     "optional": false,
+     "doc": ""
+    },
+    {
+     "name": "children",
+     "type": "MortarNode",
+     "optional": true,
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "name": "fam",
+   "group": "Materials",
+   "summary": "Shorthand for a family part: `fam(\"spruce\", \"stairs\")`.",
+   "markdown": "### fam()\n\nShorthand for a family part: `fam(\"spruce\", \"stairs\")`.\n\n```ts\nfam(family: string, part: string, states?: StateInput): FamilyRef\n```\n",
+   "props": []
+  },
+  {
+   "name": "block",
+   "group": "Materials",
+   "summary": "A block with states: `block(\"oak_log\", { axis: \"x\" })`.",
+   "markdown": "### block()\n\nA block with states: `block(\"oak_log\", { axis: \"x\" })`.\n\n```ts\nblock(id: BlockId, states: StateInput = {}): BlockState\n```\n",
+   "props": []
+  },
+  {
+   "name": "pattern",
+   "group": "Materials",
+   "summary": "A weighted, seeded mix of materials.",
+   "markdown": "### pattern()\n\nA weighted, seeded mix of materials. The single biggest upgrade to how builds look.\n\n```ts\npattern(weights: Partial<Record<BlockId, number>> | readonly (readonly [Material, number])[], options: PatternOptions = {}): MaterialFn\n```\n\n```tsx\npattern({ stone_bricks: 6, cracked_stone_bricks: 2, mossy_stone_bricks: 2 })\n```\n",
+   "props": []
+  },
+  {
+   "name": "gradient",
+   "group": "Materials",
+   "summary": "Changes material along an axis, e.g.",
+   "markdown": "### gradient()\n\nChanges material along an axis, e.g. darker stone at the base of a wall.\n\n```ts\ngradient(options: GradientOptions): MaterialFn\n```\n",
+   "props": []
+  },
+  {
+   "name": "checker",
+   "group": "Materials",
+   "summary": "Alternates two materials in a 3D checkerboard with cells of `size`.",
+   "markdown": "### checker()\n\nAlternates two materials in a 3D checkerboard with cells of `size`.\n\n```ts\nchecker(a: Material, b: Material, size = 1): MaterialFn\n```\n",
+   "props": []
+  },
+  {
+   "name": "House",
+   "group": "kit-medieval",
+   "summary": "A timber-framed house with a stone foundation, windows on every side, a roof, a front door with a\nstep, interior lighting and (optionally) a chimney and furniture.",
+   "markdown": "### <House>\n\nA timber-framed house with a stone foundation, windows on every side, a roof, a front door with a\nstep, interior lighting and (optionally) a chimney and furniture. Adds an \"entrance\" marker.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| at | `Vec3` | [0, 0, 0] | Minimum corner. Default [0, 0, 0]. |\n| size | `Vec2` | [9, 7] | Footprint [width, depth], walls included. Default [9, 7]. |\n| floors | `number` | 1 | Number of storeys. Default 1. |\n| storey | `number` | 4 | Wall height of each storey. Default 4. |\n| roof | `\"gable\" \\| \"hip\"` |  |  |\n| theme | `Partial<ThemeValue>` | the enclosing theme, or the medieval one | Theme for this house. Default: the enclosing theme, or the medieval one. |\n| walls | `Material` |  | Wall material (overrides the theme's wall). |\n| chimney | `boolean` |  |  |\n| furnished | `boolean` | true | Bed, crafting table, furnace and chest on the ground floor. Default true. |\n\n```tsx\n<House size={[11, 7]} floors={2} roof=\"gable\" chimney />\n```\n",
+   "props": [
+    {
+     "name": "at",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Minimum corner. Default [0, 0, 0]."
+    },
+    {
+     "name": "size",
+     "type": "Vec2",
+     "optional": true,
+     "doc": "Footprint [width, depth], walls included. Default [9, 7]."
+    },
+    {
+     "name": "floors",
+     "type": "number",
+     "optional": true,
+     "doc": "Number of storeys. Default 1."
+    },
+    {
+     "name": "storey",
+     "type": "number",
+     "optional": true,
+     "doc": "Wall height of each storey. Default 4."
+    },
+    {
+     "name": "roof",
+     "type": "\"gable\" | \"hip\"",
+     "optional": true,
+     "doc": ""
+    },
+    {
+     "name": "theme",
+     "type": "Partial<ThemeValue>",
+     "optional": true,
+     "doc": "Theme for this house. Default: the enclosing theme, or the medieval one."
+    },
+    {
+     "name": "walls",
+     "type": "Material",
+     "optional": true,
+     "doc": "Wall material (overrides the theme's wall)."
+    },
+    {
+     "name": "chimney",
+     "type": "boolean",
+     "optional": true,
+     "doc": ""
+    },
+    {
+     "name": "furnished",
+     "type": "boolean",
+     "optional": true,
+     "doc": "Bed, crafting table, furnace and chest on the ground floor. Default true."
+    }
+   ]
+  },
+  {
+   "name": "Tower",
+   "group": "kit-medieval",
+   "summary": "A round tower with a door, arrow slits, internal floors and a cone or battlement top.",
+   "markdown": "### <Tower>\n\nA round tower with a door, arrow slits, internal floors and a cone or battlement top.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| at | `Vec3` | [0, 0, 0] | Minimum corner. Default [0, 0, 0]. |\n| radius | `number` | 3 | Radius of the tower body. Default 3. |\n| height | `number` | 12 | Height of the body. Default 12. |\n| top | `\"cone\" \\| \"crenellated\"` | \"cone\" | \"cone\" or \"crenellated\" (a flat top with battlements). Default \"cone\". |\n| floorEvery | `number` | 5 | Blocks between internal floors. Default 5. |\n\n```tsx\n<Tower radius={4} height={16} top=\"crenellated\" />\n```\n",
+   "props": [
+    {
+     "name": "at",
+     "type": "Vec3",
+     "optional": true,
+     "doc": "Minimum corner. Default [0, 0, 0]."
+    },
+    {
+     "name": "radius",
+     "type": "number",
+     "optional": true,
+     "doc": "Radius of the tower body. Default 3."
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "optional": true,
+     "doc": "Height of the body. Default 12."
+    },
+    {
+     "name": "top",
+     "type": "\"cone\" | \"crenellated\"",
+     "optional": true,
+     "doc": "\"cone\" or \"crenellated\" (a flat top with battlements). Default \"cone\"."
+    },
+    {
+     "name": "floorEvery",
+     "type": "number",
+     "optional": true,
+     "doc": "Blocks between internal floors. Default 5."
+    }
+   ]
+  },
+  {
+   "name": "Well",
+   "group": "kit-medieval",
+   "summary": "A village well: stone rim, water, four posts and a small roof.",
+   "markdown": "### <Well>\n\nA village well: stone rim, water, four posts and a small roof.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| at | `Vec3` |  |  |\n\n```tsx\n<Well at={[20, 0, 4]} />\n```\n",
+   "props": [
+    {
+     "name": "at",
+     "type": "Vec3",
+     "optional": true,
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "name": "CastleWall",
+   "group": "kit-medieval",
+   "summary": "A thick castle wall with a walkway and battlements.",
+   "markdown": "### <CastleWall>\n\nA thick castle wall with a walkway and battlements.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| at | `Vec3` |  |  |\n| **length** | `number` |  | Length along `axis`. |\n| axis | `\"x\" \\| \"z\"` | \"x\" | Axis the wall runs along. Default \"x\". |\n| height | `number` | 7 | Default 7. |\n| thickness | `number` | 3 | Default 3. |\n| crenellations | `boolean` | true | Battlements on both edges. Default true. |\n| material | `Material` |  |  |\n\n```tsx\n<CastleWall length={24} height={8} />\n```\n",
+   "props": [
+    {
+     "name": "at",
+     "type": "Vec3",
+     "optional": true,
+     "doc": ""
+    },
+    {
+     "name": "length",
+     "type": "number",
+     "optional": false,
+     "doc": "Length along `axis`."
+    },
+    {
+     "name": "axis",
+     "type": "\"x\" | \"z\"",
+     "optional": true,
+     "doc": "Axis the wall runs along. Default \"x\"."
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "optional": true,
+     "doc": "Default 7."
+    },
+    {
+     "name": "thickness",
+     "type": "number",
+     "optional": true,
+     "doc": "Default 3."
+    },
+    {
+     "name": "crenellations",
+     "type": "boolean",
+     "optional": true,
+     "doc": "Battlements on both edges. Default true."
+    },
+    {
+     "name": "material",
+     "type": "Material",
+     "optional": true,
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "name": "Gate",
+   "group": "kit-medieval",
+   "summary": "A gatehouse: a wall section with an arched opening, flanked by towers.",
+   "markdown": "### <Gate>\n\nA gatehouse: a wall section with an arched opening, flanked by towers.\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n| at | `Vec3` |  |  |\n| width | `number` | 3 | Opening width. Default 3. |\n| height | `number` | 5 | Opening height. Default 5. |\n| wallHeight | `number` | 8 | Wall height. Default 8. |\n| wing | `number` | 4 | Wall length on each side of the opening. Default 4. |\n| towers | `boolean` | true | Towers on both ends. Default true. |\n\n```tsx\n<Gate width={4} height={6} />\n```\n",
+   "props": [
+    {
+     "name": "at",
+     "type": "Vec3",
+     "optional": true,
+     "doc": ""
+    },
+    {
+     "name": "width",
+     "type": "number",
+     "optional": true,
+     "doc": "Opening width. Default 3."
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "optional": true,
+     "doc": "Opening height. Default 5."
+    },
+    {
+     "name": "wallHeight",
+     "type": "number",
+     "optional": true,
+     "doc": "Wall height. Default 8."
+    },
+    {
+     "name": "wing",
+     "type": "number",
+     "optional": true,
+     "doc": "Wall length on each side of the opening. Default 4."
+    },
+    {
+     "name": "towers",
+     "type": "boolean",
+     "optional": true,
+     "doc": "Towers on both ends. Default true."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "name": "bridge",
+   "description": "Half of a stone arch bridge: a solid body with two arches cut through it. */\nfunction Half() {\n  return (\n    <Group>\n      <Box from={[0, 0, 0]} to={[11, 4, 4]} material={stone} />\n      <Repeat count={2} step={[6, 0, 0]}>\n        <Arch at={[1, 0, 0]} width={4} height={4} thickness={1} depth={5} material={stone} />\n      </Repeat>\n      <Box from={[0, 5, 0]} to={[11, 5, 4]} material=\"stone_brick_slab[type=top]\" />\n    </Group>\n  );\n}\n\n/** A stone arch bridge, mirrored for symmetry, with a fenced deck and lanterns.",
+   "source": "import { Arch, Box, Fence, Lighting, Mirror, pattern, Repeat, Group } from \"@mortar-build/core\";\n\nconst stone = pattern({ stone_bricks: 5, mossy_stone_bricks: 2, cracked_stone_bricks: 1 });\n\n/** Half of a stone arch bridge: a solid body with two arches cut through it. */\nfunction Half() {\n  return (\n    <Group>\n      <Box from={[0, 0, 0]} to={[11, 4, 4]} material={stone} />\n      <Repeat count={2} step={[6, 0, 0]}>\n        <Arch at={[1, 0, 0]} width={4} height={4} thickness={1} depth={5} material={stone} />\n      </Repeat>\n      <Box from={[0, 5, 0]} to={[11, 5, 4]} material=\"stone_brick_slab[type=top]\" />\n    </Group>\n  );\n}\n\n/** A stone arch bridge, mirrored for symmetry, with a fenced deck and lanterns. */\nexport default function Bridge() {\n  return (\n    <Group>\n      <Half />\n      <Group at={[12, 0, 0]}>\n        <Mirror axis=\"x\"><Half /></Mirror>\n      </Group>\n      <Fence from={[0, 6, 0]} to={[23, 6, 4]} material=\"stone_brick\" />\n      <Lighting from={[0, 7, 0]} to={[23, 7, 0]} spacing={6} material=\"lantern\" />\n      <Lighting from={[0, 7, 4]} to={[23, 7, 4]} spacing={6} material=\"lantern\" />\n    </Group>\n  );\n}\n"
+  },
+  {
+   "name": "castle",
+   "description": "A small square castle: a gatehouse at the front, round corner towers at the back and thick walls between them.",
+   "source": "import { Group, Theme, themes } from \"@mortar-build/core\";\nimport { CastleWall, Gate, Tower } from \"@mortar-build/kit-medieval\";\n\n/** A small square castle: a gatehouse at the front, round corner towers at the back and thick walls between them. */\nexport default function Castle() {\n  return (\n    <Theme value={themes.medieval}>\n      <Group at={[0, 0, 28]}>\n        <Gate width={4} height={6} wallHeight={8} wing={5} />\n      </Group>\n      <Tower at={[0, 0, 0]} radius={3} height={12} top=\"crenellated\" />\n      <Tower at={[21, 0, 0]} radius={3} height={12} top=\"crenellated\" />\n      <CastleWall at={[7, 0, 2]} length={14} height={8} />\n      <CastleWall at={[2, 0, 7]} length={19} height={8} axis=\"z\" />\n      <CastleWall at={[23, 0, 7]} length={19} height={8} axis=\"z\" />\n    </Theme>\n  );\n}\n"
+  },
+  {
+   "name": "chapel",
+   "description": "A stone chapel: a steep gable nave with arched windows cut into thick walls, and a bell tower with a spire.",
+   "source": "import { Arch, Box, Cone, Cylinder, Door, Floor, Lighting, Roof, Theme, themes, Walls } from \"@mortar-build/core\";\n\n/** A stone chapel: a steep gable nave with arched windows cut into thick walls, and a bell tower with a spire. */\nexport default function Chapel() {\n  return (\n    <Theme value={themes.medieval}>\n      <Floor size={[9, 17]} />\n      <Walls at={[0, 1, 0]} size={[9, 17]} height={6} corners=\"stone_bricks\">\n        <Door side=\"front\" width={2} material=\"dark_oak\" />\n      </Walls>\n      {[3, 7, 11].map((z) => (\n        <>\n          <Arch at={[0, 2, z]} width={2} height={4} axis=\"z\" material=\"chiseled_stone_bricks\" thickness={0} />\n          <Arch at={[8, 2, z]} width={2} height={4} axis=\"z\" material=\"chiseled_stone_bricks\" thickness={0} />\n          <Box from={[0, 2, z]} to={[0, 5, z + 1]} material=\"glass_pane\" />\n          <Box from={[8, 2, z]} to={[8, 5, z + 1]} material=\"glass_pane\" />\n        </>\n      ))}\n      <Roof at={[0, 7, 0]} size={[9, 17]} type=\"gable\" pitch={2} material=\"deepslate_tile\" />\n      <Lighting from={[2, 6, 2]} to={[6, 6, 14]} spacing={4} hanging />\n      <Cylinder at={[4, 0, 21]} radius={3} height={14} material=\"stone_bricks\" hollow />\n      <Box from={[4, 1, 18]} to={[4, 2, 18]} material=\"air\" />\n      <Box from={[1, 10, 21]} to={[7, 11, 21]} material=\"air\" />\n      <Cone at={[4, 14, 21]} radius={3.5} height={8} material=\"deepslate_tiles\" />\n    </Theme>\n  );\n}\n"
+  },
+  {
+   "name": "cottage",
+   "description": "A small cottage: stone base, timber walls, gable roof.",
+   "source": "import { Door, Floor, Lighting, Roof, Theme, themes, Walls, Window, pattern } from \"@mortar-build/core\";\n\n/** A small cottage: stone base, timber walls, gable roof. */\nexport default function Cottage() {\n  return (\n    <Theme value={themes.medieval}>\n      <Floor size={[9, 7]} material={pattern({ cobblestone: 3, mossy_cobblestone: 1 })} />\n      <Walls at={[0, 1, 0]} size={[9, 7]} height={4} material=\"spruce_planks\" frame>\n        <Door side=\"front\" />\n        <Window side=\"front\" count={2} shutters />\n        <Window side=\"left\" />\n        <Window side=\"right\" />\n        <Window side=\"back\" count={2} />\n      </Walls>\n      <Roof at={[0, 5, 0]} size={[9, 7]} type=\"gable\" material=\"dark_oak\" fill=\"spruce_planks\" />\n      <Lighting from={[2, 4, 2]} to={[6, 4, 4]} spacing={4} hanging />\n    </Theme>\n  );\n}\n"
+  },
+  {
+   "name": "desert-pyramid",
+   "description": "A stepped desert pyramid: shrinking sandstone layers with a darker base, an entrance carved into the front and a gold cap.",
+   "source": "import { Block, Box, gradient, Repeat, Theme, themes } from \"@mortar-build/core\";\n\n/** A stepped desert pyramid: shrinking sandstone layers with a darker base, an entrance carved into the front and a gold cap. */\nexport default function DesertPyramid() {\n  const steps = 8;\n  const base = 2 * steps + 1;\n  const stone = gradient({ axis: \"y\", to: steps, stops: [\"cut_sandstone\", \"sandstone\", \"smooth_sandstone\"] });\n  return (\n    <Theme value={themes.desert}>\n      <Repeat count={steps} step={[1, 1, 1]}>\n        {(i) => <Box size={[base - 2 * i, 1, base - 2 * i]} material={stone} />}\n      </Repeat>\n      <Box from={[steps - 1, 0, base - 3]} to={[steps + 1, 2, base - 1]} material=\"air\" />\n      <Block at={[steps, 0, base - 4]} id=\"chiseled_sandstone\" />\n      <Block at={[steps, steps, steps]} id=\"gold_block\" />\n    </Theme>\n  );\n}\n"
+  },
+  {
+   "name": "forest",
+   "description": "One tree; its height and crown size vary with its index so a forest doesn't look copy-pasted. */\nfunction Tree(props: { index: number; wood: \"oak\" | \"birch\" | \"spruce\" }) {\n  const salt = useContext(Seed) + props.index * 7919;\n  const height = 4 + (salt % 4);\n  const crown = 2 + ((salt >> 3) % 2);\n  const leaves = `${props.wood}_leaves[persistent=true]`;\n  return (\n    <Group>\n      <Box from={[crown, 0, crown]} to={[crown, height, crown]} material={`${props.wood}_log`} />\n      {props.wood === \"spruce\" ? (\n        <>\n          <Cylinder at={[crown, height - 2, crown]} radius={crown + 0.5} height={2} material={leaves} />\n          <Cylinder at={[crown, height, crown]} radius={crown - 0.5} height={2} material={leaves} />\n        </>\n      ) : (\n        <Sphere center={[crown, height + 1, crown]} radius={crown + 0.4} material={leaves} />\n      )}\n      <Translate by={[crown, height, crown]}>\n        <Box size={[1, 1, 1]} material={`${props.wood}_log`} />\n      </Translate>\n    </Group>\n  );\n}\n\n/** A small mixed forest on a mossy floor: 12 trees laid out with <Grid>, each varied by its index.",
+   "source": "import { Box, Cylinder, Grid, Group, pattern, Sphere, Translate, useContext, createContext } from \"@mortar-build/core\";\n\nconst Seed = createContext(0, \"TreeSeed\");\n\n/** One tree; its height and crown size vary with its index so a forest doesn't look copy-pasted. */\nfunction Tree(props: { index: number; wood: \"oak\" | \"birch\" | \"spruce\" }) {\n  const salt = useContext(Seed) + props.index * 7919;\n  const height = 4 + (salt % 4);\n  const crown = 2 + ((salt >> 3) % 2);\n  const leaves = `${props.wood}_leaves[persistent=true]`;\n  return (\n    <Group>\n      <Box from={[crown, 0, crown]} to={[crown, height, crown]} material={`${props.wood}_log`} />\n      {props.wood === \"spruce\" ? (\n        <>\n          <Cylinder at={[crown, height - 2, crown]} radius={crown + 0.5} height={2} material={leaves} />\n          <Cylinder at={[crown, height, crown]} radius={crown - 0.5} height={2} material={leaves} />\n        </>\n      ) : (\n        <Sphere center={[crown, height + 1, crown]} radius={crown + 0.4} material={leaves} />\n      )}\n      <Translate by={[crown, height, crown]}>\n        <Box size={[1, 1, 1]} material={`${props.wood}_log`} />\n      </Translate>\n    </Group>\n  );\n}\n\n/** A small mixed forest on a mossy floor: 12 trees laid out with <Grid>, each varied by its index. */\nexport default function Forest() {\n  const woods = [\"oak\", \"birch\", \"spruce\"] as const;\n  return (\n    <Seed.Provider value={3}>\n      <Box size={[30, 1, 24]} material={pattern({ grass_block: 6, moss_block: 2, coarse_dirt: 1, podzol: 1 })} />\n      <Group at={[1, 1, 1]}>\n        <Grid cols={4} gap={1}>\n          {Array.from({ length: 12 }, (_, i) => (\n            <Tree index={i} wood={woods[(i * 5) % 3]!} />\n          ))}\n        </Grid>\n      </Group>\n    </Seed.Provider>\n  );\n}\n"
+  },
+  {
+   "name": "garden",
+   "description": "A walled flower garden: grass beds with mixed flowers, gravel paths, hedges and a well in the middle.",
+   "source": "import { Block, Box, Floor, Path, pattern, Polygon, Repeat, Theme, themes } from \"@mortar-build/core\";\nimport { Well } from \"@mortar-build/kit-medieval\";\n\nconst flowers = pattern({ poppy: 2, dandelion: 2, cornflower: 2, oxeye_daisy: 2, allium: 1, azure_bluet: 1, short_grass: 6 });\n\n/** A walled flower garden: grass beds with mixed flowers, gravel paths, hedges and a well in the middle. */\nexport default function Garden() {\n  return (\n    <Theme value={themes.plain}>\n      <Floor size={[21, 21]} material=\"grass_block\" />\n      <Box from={[1, 1, 1]} to={[19, 1, 19]} material={flowers} />\n      <Path points={[[10, 0], [10, 20]]} width={3} material=\"gravel\" />\n      <Path points={[[0, 10], [20, 10]]} width={3} material=\"gravel\" />\n      <Box from={[9, 1, 0]} to={[11, 1, 20]} material=\"air\" />\n      <Box from={[0, 1, 9]} to={[20, 1, 11]} material=\"air\" />\n      <Polygon points={[[6, 6], [14, 6], [14, 14], [6, 14]]} y={0} material=\"stone_bricks\" />\n      <Box from={[6, 1, 6]} to={[14, 1, 14]} material=\"air\" />\n      <Well at={[8, 1, 8]} />\n      <Box from={[0, 1, 0]} to={[20, 2, 20]} material=\"oak_leaves[persistent=true]\" walls />\n      <Box from={[9, 1, 0]} to={[11, 2, 0]} material=\"air\" />\n      <Box from={[9, 1, 20]} to={[11, 2, 20]} material=\"air\" />\n      <Box from={[0, 1, 9]} to={[0, 2, 11]} material=\"air\" />\n      <Box from={[20, 1, 9]} to={[20, 2, 11]} material=\"air\" />\n      <Repeat count={4} step={[0, 0, 0]}>\n        {(i) => <Block at={[i % 2 ? 2 : 18, 1, i < 2 ? 2 : 18]} id=\"flowering_azalea\" />}\n      </Repeat>\n    </Theme>\n  );\n}\n"
+  },
+  {
+   "name": "gatehouse",
+   "description": "A castle gatehouse from kit-medieval: two crenellated towers and an arched gate.",
+   "source": "import { Theme, themes } from \"@mortar-build/core\";\nimport { Gate } from \"@mortar-build/kit-medieval\";\n\n/** A castle gatehouse from kit-medieval: two crenellated towers and an arched gate. */\nexport default function Gatehouse() {\n  return (\n    <Theme value={themes.medieval}>\n      <Gate width={4} height={6} wallHeight={9} wing={4} />\n    </Theme>\n  );\n}\n"
+  },
+  {
+   "name": "hollow-box",
+   "description": "Phase 0 target: a hollow stone box with a correctly facing oak door in the front (south) wall.",
+   "source": "import { Box, Walls, Door, Floor } from \"@mortar-build/core\";\n\n/** Phase 0 target: a hollow stone box with a correctly facing oak door in the front (south) wall. */\nexport default function HollowBox() {\n  return (\n    <>\n      <Floor size={[7, 7]} material=\"cobblestone\" />\n      <Walls at={[0, 1, 0]} size={[7, 7]} height={4} material=\"stone_bricks\" corners={false}>\n        <Door side=\"front\" material=\"oak\" />\n      </Walls>\n      <Box from={[0, 5, 0]} to={[6, 5, 6]} material=\"stone_brick_slab\" />\n    </>\n  );\n}\n"
+  },
+  {
+   "name": "lighthouse",
+   "description": "A striped lighthouse: a tapering tower, a glass lantern room and a copper dome, using gradient() and Repeat.",
+   "source": "import { Block, Cylinder, Dome, gradient, Group, Ladder, Pillar, Repeat } from \"@mortar-build/core\";\n\n/** A striped lighthouse: a tapering tower, a glass lantern room and a copper dome, using gradient() and Repeat. */\nexport default function Lighthouse() {\n  const stripes = (y: number) => (Math.floor(y / 3) % 2 === 0 ? \"white_concrete\" : \"red_concrete\");\n  return (\n    <Group>\n      <Cylinder at={[6, 0, 6]} radius={6} height={2} material={gradient({ axis: \"y\", to: 1, stops: [\"stone_bricks\", \"polished_andesite\"] })} />\n      <Repeat count={6} step={[0, 3, 0]}>\n        {(i) => <Cylinder at={[6, 2, 6]} radius={4.5 - i * 0.3} height={3} material={stripes(i * 3)} hollow />}\n      </Repeat>\n      <Pillar at={[6, 2, 6]} height={18} material=\"stone_bricks\" />\n      <Ladder at={[6, 2, 5]} height={18} facing=\"north\" />\n      <Cylinder at={[6, 20, 6]} radius={4} height={1} material=\"polished_andesite\" />\n      <Cylinder at={[6, 21, 6]} radius={3} height={3} material=\"glass\" hollow />\n      <Block at={[6, 21, 6]} id=\"sea_lantern\" />\n      <Block at={[6, 22, 6]} id=\"sea_lantern\" />\n      <Dome center={[6, 24, 6]} radius={3} material=\"waxed_oxidized_copper\" />\n    </Group>\n  );\n}\n"
+  },
+  {
+   "name": "market",
+   "description": "One market stall: a counter, four posts and a striped wool awning in the stall's colour. */\nfunction Stall(props: { color: (typeof AWNINGS)[number] }) {\n  return (\n    <>\n      <Box from={[0, 0, 0]} to={[4, 0, 0]} material=\"spruce_planks\" />\n      <Block at={[1, 1, 0]} id=\"barrel[facing=up]\" />\n      <Block at={[3, 1, 0]} id=\"hay_block\" />\n      {[[0, 0], [4, 0], [0, 3], [4, 3]].map(([x, z]) => <Pillar at={[x!, 0, z!]} height={3} material=\"spruce_fence\" />)}\n      <Repeat count={5} step={[1, 0, 0]}>\n        {(i) => <Box from={[0, 3, -1]} to={[0, 3, 3]} material={i % 2 ? \"white_wool\" : `${props.color}_wool`} />}\n      </Repeat>\n    </>\n  );\n}\n\n/** A market square: a cobbled plaza with a grid of colourful stalls.",
+   "source": "import { Block, Box, Floor, Grid, Group, pattern, Pillar, Repeat, Theme, themes } from \"@mortar-build/core\";\n\nconst AWNINGS = [\"red\", \"yellow\", \"blue\", \"lime\", \"orange\", \"cyan\"] as const;\n\n/** One market stall: a counter, four posts and a striped wool awning in the stall's colour. */\nfunction Stall(props: { color: (typeof AWNINGS)[number] }) {\n  return (\n    <>\n      <Box from={[0, 0, 0]} to={[4, 0, 0]} material=\"spruce_planks\" />\n      <Block at={[1, 1, 0]} id=\"barrel[facing=up]\" />\n      <Block at={[3, 1, 0]} id=\"hay_block\" />\n      {[[0, 0], [4, 0], [0, 3], [4, 3]].map(([x, z]) => <Pillar at={[x!, 0, z!]} height={3} material=\"spruce_fence\" />)}\n      <Repeat count={5} step={[1, 0, 0]}>\n        {(i) => <Box from={[0, 3, -1]} to={[0, 3, 3]} material={i % 2 ? \"white_wool\" : `${props.color}_wool`} />}\n      </Repeat>\n    </>\n  );\n}\n\n/** A market square: a cobbled plaza with a grid of colourful stalls. */\nexport default function Market() {\n  return (\n    <Theme value={themes.medieval}>\n      <Floor size={[25, 19]} material={pattern({ cobblestone: 4, stone_bricks: 3, mossy_cobblestone: 1, andesite: 1 })} />\n      <Group at={[2, 1, 2]}>\n        <Grid cols={3} gap={[3, 4]}>\n          {AWNINGS.map((color) => (\n            <Stall color={color} />\n          ))}\n        </Grid>\n      </Group>\n    </Theme>\n  );\n}\n"
+  },
+  {
+   "name": "modern-house",
+   "description": "A modern two-level villa: white concrete, wide glass, flat roofs and an open terrace on the cantilevered upper floor.",
+   "source": "import { Box, Door, Floor, Lighting, Pillar, Roof, Theme, themes, Walls, Window } from \"@mortar-build/core\";\n\n/** A modern two-level villa: white concrete, wide glass, flat roofs and an open terrace on the cantilevered upper floor. */\nexport default function ModernHouse() {\n  return (\n    <Theme value={themes.modern}>\n      <Floor size={[15, 9]} material=\"polished_andesite\" />\n      <Walls at={[0, 1, 0]} size={[15, 9]} height={4} corners=\"light_gray_concrete\">\n        <Door side=\"front\" width={2} material=\"birch\" />\n        <Window side=\"front\" count={2} width={4} height={3} />\n        <Window side=\"back\" count={3} width={3} />\n        <Window side=\"left\" width={5} />\n        <Window side=\"right\" width={5} />\n      </Walls>\n      <Roof at={[0, 5, 0]} size={[15, 9]} type=\"flat\" overhang={1} material=\"polished_andesite\" />\n      <Walls at={[4, 6, 0]} size={[11, 7]} height={3} corners={false}>\n        <Window side=\"front\" count={2} width={3} />\n        <Window side=\"right\" width={3} />\n        <Window side=\"left\" width={3} />\n      </Walls>\n      <Roof at={[4, 9, 0]} size={[11, 7]} type=\"flat\" overhang={1} material=\"polished_andesite\" />\n      <Box from={[0, 6, 7]} to={[3, 6, 8]} material=\"smooth_quartz_slab\" />\n      <Pillar at={[0, 6, 8]} height={1} material=\"glass_pane\" />\n      <Lighting from={[2, 4, 2]} to={[12, 4, 6]} spacing={5} />\n    </Theme>\n  );\n}\n"
+  },
+  {
+   "name": "nordic-longhouse",
+   "description": "A long Nordic hall: low spruce walls on a stone base, a steep spruce roof and a fenced yard.",
+   "source": "import { Door, Fence, Floor, Lighting, Path, Roof, Theme, themes, Walls, Window } from \"@mortar-build/core\";\n\n/** A long Nordic hall: low spruce walls on a stone base, a steep spruce roof and a fenced yard. */\nexport default function NordicLonghouse() {\n  return (\n    <Theme value={themes.nordic}>\n      <Floor size={[19, 9]} material={themes.nordic.foundation} />\n      <Walls at={[0, 1, 0]} size={[19, 9]} height={3} frame>\n        <Door side=\"front\" width={2} />\n        <Window side=\"front\" count={4} />\n        <Window side=\"back\" count={4} />\n        <Door side=\"left\" />\n      </Walls>\n      <Roof at={[0, 4, 0]} size={[19, 9]} type=\"gable\" pitch={2} fill=\"spruce_planks\" />\n      <Lighting from={[2, 3, 2]} to={[16, 3, 6]} spacing={4} hanging />\n      <Fence from={[-3, 0, -3]} to={[21, 0, 13]} material=\"spruce\" gate=\"front\" />\n      <Path points={[[9, 9], [9, 12]]} width={2} />\n    </Theme>\n  );\n}\n"
+  },
+  {
+   "name": "obelisk",
+   "description": "An obelisk on a stepped octagonal plinth, built with <Polygon>, <Extrude>, <Stack> and a <Cone> tip.",
+   "source": "import { Box, Cone, Extrude, gradient, Polygon, Stack } from \"@mortar-build/core\";\n\n/** An obelisk on a stepped octagonal plinth, built with <Polygon>, <Extrude>, <Stack> and a <Cone> tip. */\nexport default function Obelisk() {\n  const octagon = (r: number, c: number) =>\n    [[c - r / 2, c - r], [c + r / 2, c - r], [c + r, c - r / 2], [c + r, c + r / 2], [c + r / 2, c + r], [c - r / 2, c + r], [c - r, c + r / 2], [c - r, c - r / 2]] as const;\n  return (\n    <Stack>\n      <Polygon points={octagon(8, 8)} material=\"polished_andesite\" />\n      <Polygon points={octagon(6, 8).map(([x, z]) => [x, z] as const)} material=\"stone_bricks\" />\n      <Extrude points={octagon(4, 8)} height={2} material=\"chiseled_stone_bricks\" />\n      <Box from={[6, 0, 6]} to={[10, 13, 10]} material={gradient({ axis: \"y\", to: 13, stops: [\"polished_granite\", \"smooth_quartz\"] })} />\n      <Cone at={[8, 0, 8]} radius={2.6} height={4} material=\"gold_block\" />\n    </Stack>\n  );\n}\n"
+  },
+  {
+   "name": "observatory",
+   "description": "An observatory: a square stone hall with a round drum and a glass dome on top, reached by an outside staircase.",
+   "source": "import { Cylinder, Dome, Door, Floor, Lighting, Staircase, Theme, themes, Walls, Window } from \"@mortar-build/core\";\n\n/** An observatory: a square stone hall with a round drum and a glass dome on top, reached by an outside staircase. */\nexport default function Observatory() {\n  return (\n    <Theme value={themes.medieval}>\n      <Floor size={[13, 13]} />\n      <Walls at={[0, 1, 0]} size={[13, 13]} height={5} frame>\n        <Door side=\"front\" width={2} />\n        <Window side=\"left\" count={2} height={3} />\n        <Window side=\"right\" count={2} height={3} />\n        <Window side=\"back\" count={3} height={3} />\n      </Walls>\n      <Floor at={[0, 6, 0]} size={[13, 13]} material=\"polished_andesite\" border=\"stone_bricks\" />\n      <Cylinder at={[6, 7, 6]} radius={5} height={2} material=\"stone_bricks\" hollow />\n      <Dome center={[6, 9, 6]} radius={5} material=\"light_blue_stained_glass\" hollow />\n      <Staircase at={[13, 1, 3]} direction=\"back\" steps={5} material=\"stone_brick\" solid />\n      <Lighting from={[2, 5, 2]} to={[10, 5, 10]} spacing={4} hanging />\n    </Theme>\n  );\n}\n"
+  },
+  {
+   "name": "pagoda",
+   "description": "A three-tier pagoda: each storey is smaller than the one below, with its own wide hip roof.",
+   "source": "import { Door, Floor, Group, Lighting, Pillar, Roof, Theme, Walls, Window } from \"@mortar-build/core\";\n\n/** A three-tier pagoda: each storey is smaller than the one below, with its own wide hip roof. */\nexport default function Pagoda() {\n  const tiers = [11, 9, 7];\n  let y = 1;\n  return (\n    <Theme value={{ wall: \"red_terracotta\", trim: \"dark_oak_log\", roof: \"deepslate_tile\", floor: \"dark_oak_planks\", glass: \"white_stained_glass_pane\", wood: \"dark_oak\", light: \"lantern\" }}>\n      <Floor size={[11, 11]} material=\"polished_deepslate\" />\n      {tiers.map((size, i) => {\n        const at = (11 - size) / 2;\n        const base = y;\n        y += 5;\n        return (\n          <Group at={[at, base, at]}>\n            <Walls size={[size, size]} height={3}>\n              {i === 0 && <Door side=\"front\" />}\n              <Window side=\"left\" />\n              <Window side=\"right\" />\n              {i > 0 && <Window side=\"front\" />}\n              <Window side=\"back\" />\n            </Walls>\n            <Floor at={[0, 3, 0]} size={[size, size]} />\n            <Roof at={[0, 4, 0]} size={[size, size]} type=\"hip\" overhang={2} />\n            <Lighting from={[1, 2, 1]} to={[size - 2, 2, size - 2]} spacing={4} hanging />\n          </Group>\n        );\n      })}\n      <Pillar at={[5, y - 1, 5]} height={3} material=\"gold_block\" capital=\"lightning_rod\" />\n    </Theme>\n  );\n}\n"
+  },
+  {
+   "name": "pier",
+   "description": "A harbour pier over water: a plank deck on log piles, fences along the edges, lanterns and a ladder of stairs down to the water.",
+   "source": "import { Box, Fence, Fill, Lighting, Pillar, Repeat, Staircase, Theme, themes } from \"@mortar-build/core\";\n\n/** A harbour pier over water: a plank deck on log piles, fences along the edges, lanterns and a ladder of stairs down to the water. */\nexport default function Pier() {\n  return (\n    <Theme value={themes.nordic}>\n      <Fill from={[-4, 0, -2]} to={[10, 2, 26]} material=\"water\" replace=\"all\" />\n      <Repeat count={7} step={[0, 0, 4]}>\n        <Pillar at={[0, 0, 0]} height={4} material=\"spruce_log\" />\n        <Pillar at={[6, 0, 0]} height={4} material=\"spruce_log\" />\n      </Repeat>\n      <Box from={[0, 4, 0]} to={[6, 4, 24]} material=\"spruce_planks\" />\n      <Box from={[-3, 4, 20]} to={[0, 4, 24]} material=\"spruce_planks\" />\n      <Fence from={[0, 5, 0]} to={[6, 5, 24]} material=\"spruce\" gate=\"back\" />\n      <Lighting from={[0, 6, 0]} to={[6, 6, 24]} spacing={6} material=\"lantern\" />\n      <Staircase at={[-3, 1, 19]} direction=\"front\" steps={3} material=\"spruce\" solid />\n    </Theme>\n  );\n}\n"
+  },
+  {
+   "name": "showcase",
+   "description": "",
+   "source": "import { Cone, Cylinder, Door, Fence, Floor, Group, Path, Roof, Theme, themes, Walls, Window } from \"@mortar-build/core\";\n\nfunction HipHouse() {\n  return (\n    <Theme value={themes.nordic}>\n      <Floor size={[9, 9]} />\n      <Walls at={[0, 1, 0]} size={[9, 9]} height={4}>\n        <Door side=\"front\" width={2} />\n        <Window side=\"left\" width={2} />\n        <Window side=\"right\" width={2} />\n      </Walls>\n      <Roof at={[0, 5, 0]} size={[9, 9]} type=\"hip\" material=\"spruce\" />\n    </Theme>\n  );\n}\n\nfunction Tower() {\n  return (\n    <Group at={[16, 0, 2]}>\n      <Cylinder at={[3, 0, 3]} radius={3} height={10} material=\"stone_bricks\" hollow />\n      <Cone at={[3, 10, 3]} radius={4} height={6} material=\"dark_oak_planks\" />\n    </Group>\n  );\n}\n\nexport default function Showcase() {\n  return (\n    <>\n      <HipHouse />\n      <Tower />\n      <Fence from={[-3, 1, -3]} to={[11, 1, 13]} material=\"oak\" gate=\"front\" />\n      <Path points={[[4, 13], [4, 18]]} width={3} y={0} />\n    </>\n  );\n}\n"
+  },
+  {
+   "name": "village",
+   "description": "A small village square from kit-medieval parts: three houses, a tower and a well.",
+   "source": "import { Group, Path, pattern, Theme, themes } from \"@mortar-build/core\";\nimport { House, Tower, Well } from \"@mortar-build/kit-medieval\";\n\n/** A small village square from kit-medieval parts: three houses, a tower and a well. */\nexport default function Village() {\n  const road = pattern({ gravel: 3, dirt_path: 4, coarse_dirt: 1, cobblestone: 1 });\n  return (\n    <Theme value={themes.medieval}>\n      <House at={[0, 0, 0]} size={[9, 7]} chimney />\n      <House at={[13, 0, 0]} size={[11, 7]} floors={2} roof=\"hip\" />\n      <House at={[28, 0, 0]} size={[9, 9]} theme={themes.nordic} />\n      <Group at={[2, 0, 18]}>\n        <Tower radius={3} height={14} />\n      </Group>\n      <Well at={[16, 0, 12]} />\n      <Path points={[[4, 9], [4, 11], [32, 11], [32, 10]]} width={3} material={road} />\n      <Path points={[[18, 8], [18, 11]]} width={1} material={road} />\n    </Theme>\n  );\n}\n"
+  },
+  {
+   "name": "windmill",
+   "description": "A windmill: a tapering stone tower, a conical roof and four sails built from lines of planks and fences.",
+   "source": "import { Block, Cone, Cylinder, Group, Line, Theme, themes } from \"@mortar-build/core\";\n\n/** A windmill: a tapering stone tower, a conical roof and four sails built from lines of planks and fences. */\nexport default function Windmill() {\n  const hub: [number, number, number] = [5, 13, 11];\n  const sails = [\n    [0, 1],\n    [1, 0],\n    [0, -1],\n    [-1, 0],\n  ] as const;\n  return (\n    <Theme value={themes.medieval}>\n      <Cylinder at={[5, 0, 5]} radius={4.5} height={4} hollow />\n      <Cylinder at={[5, 4, 5]} radius={4} height={4} hollow />\n      <Cylinder at={[5, 8, 5]} radius={3.5} height={4} hollow />\n      <Cone at={[5, 12, 5]} radius={4.5} height={6} material=\"dark_oak_planks\" />\n      <Block at={[5, 13, 10]} id=\"dark_oak_log[axis=z]\" />\n      <Block at={hub} id=\"dark_oak_log[axis=z]\" />\n      <Group>\n        {sails.map(([dx, dy]) => (\n          <>\n            <Line from={hub} to={[hub[0] + dx * 7, hub[1] + dy * 7, hub[2]]} material=\"dark_oak_fence\" />\n            <Line from={[hub[0] + dx * 2 + dy, hub[1] + dy * 2 - dx, hub[2]]} to={[hub[0] + dx * 7 + dy, hub[1] + dy * 7 - dx, hub[2]]} material=\"white_wool\" />\n          </>\n        ))}\n      </Group>\n      <Block at={[5, 0, 9]} id=\"spruce_door[facing=north,half=lower]\" />\n      <Block at={[5, 1, 9]} id=\"spruce_door[facing=north,half=upper]\" />\n    </Theme>\n  );\n}\n"
+  }
+ ]
+}

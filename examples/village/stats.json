@@ -1,0 +1,128 @@
+{
+ "size": [
+  39,
+  21,
+  27
+ ],
+ "blocks": 1949,
+ "carved": 8,
+ "palette": 46,
+ "byBlock": [
+  {
+   "id": "stone_bricks",
+   "count": 296
+  },
+  {
+   "id": "dark_oak_stairs",
+   "count": 225
+  },
+  {
+   "id": "dark_oak_planks",
+   "count": 219
+  },
+  {
+   "id": "spruce_log",
+   "count": 182
+  },
+  {
+   "id": "spruce_planks",
+   "count": 182
+  },
+  {
+   "id": "cobblestone",
+   "count": 176
+  },
+  {
+   "id": "spruce_stairs",
+   "count": 110
+  },
+  {
+   "id": "cracked_stone_bricks",
+   "count": 84
+  },
+  {
+   "id": "stripped_spruce_log",
+   "count": 71
+  },
+  {
+   "id": "dirt_path",
+   "count": 48
+  },
+  {
+   "id": "andesite",
+   "count": 44
+  },
+  {
+   "id": "glass_pane",
+   "count": 44
+  },
+  {
+   "id": "mossy_stone_bricks",
+   "count": 43
+  },
+  {
+   "id": "mossy_cobblestone",
+   "count": 41
+  },
+  {
+   "id": "gravel",
+   "count": 30
+  },
+  {
+   "id": "spruce_trapdoor",
+   "count": 24
+  },
+  {
+   "id": "ladder",
+   "count": 21
+  },
+  {
+   "id": "lantern",
+   "count": 19
+  },
+  {
+   "id": "water",
+   "count": 18
+  },
+  {
+   "id": "dark_oak_slab",
+   "count": 17
+  },
+  {
+   "id": "coarse_dirt",
+   "count": 12
+  },
+  {
+   "id": "spruce_slab",
+   "count": 11
+  },
+  {
+   "id": "spruce_door",
+   "count": 8
+  },
+  {
+   "id": "spruce_fence",
+   "count": 8
+  },
+  {
+   "id": "red_bed",
+   "count": 6
+  },
+  {
+   "id": "chest",
+   "count": 3
+  },
+  {
+   "id": "crafting_table",
+   "count": 3
+  },
+  {
+   "id": "furnace",
+   "count": 3
+  },
+  {
+   "id": "campfire",
+   "count": 1
+  }
+ ]
+}

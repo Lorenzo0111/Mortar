@@ -1,0 +1,15 @@
+{
+ "latest": "26.3",
+ "versions": [
+  {
+   "id": "1.21.4",
+   "dataVersion": 4189,
+   "releaseTime": "2024-12-03T10:12:57+00:00"
+  },
+  {
+   "id": "26.3",
+   "dataVersion": 5023,
+   "releaseTime": "2026-09-15T11:23:02+00:00"
+  }
+ ]
+}

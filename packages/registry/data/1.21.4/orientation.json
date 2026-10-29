@@ -1,0 +1,1709 @@
+{
+ "acacia_button": {
+  "facing": "direction"
+ },
+ "acacia_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "acacia_fence": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "acacia_fence_gate": {
+  "facing": "direction"
+ },
+ "acacia_hanging_sign": {
+  "rotation": "rotation16"
+ },
+ "acacia_log": {
+  "axis": "axis"
+ },
+ "acacia_sign": {
+  "rotation": "rotation16"
+ },
+ "acacia_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "acacia_trapdoor": {
+  "facing": "direction"
+ },
+ "acacia_wall_hanging_sign": {
+  "facing": "direction"
+ },
+ "acacia_wall_sign": {
+  "facing": "direction"
+ },
+ "acacia_wood": {
+  "axis": "axis"
+ },
+ "activator_rail": {
+  "shape": "words"
+ },
+ "amethyst_cluster": {
+  "facing": "direction"
+ },
+ "andesite_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "andesite_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "anvil": {
+  "facing": "direction"
+ },
+ "attached_melon_stem": {
+  "facing": "direction"
+ },
+ "attached_pumpkin_stem": {
+  "facing": "direction"
+ },
+ "bamboo_block": {
+  "axis": "axis"
+ },
+ "bamboo_button": {
+  "facing": "direction"
+ },
+ "bamboo_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "bamboo_fence": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "bamboo_fence_gate": {
+  "facing": "direction"
+ },
+ "bamboo_hanging_sign": {
+  "rotation": "rotation16"
+ },
+ "bamboo_mosaic_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "bamboo_sign": {
+  "rotation": "rotation16"
+ },
+ "bamboo_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "bamboo_trapdoor": {
+  "facing": "direction"
+ },
+ "bamboo_wall_hanging_sign": {
+  "facing": "direction"
+ },
+ "bamboo_wall_sign": {
+  "facing": "direction"
+ },
+ "barrel": {
+  "facing": "direction"
+ },
+ "basalt": {
+  "axis": "axis"
+ },
+ "bee_nest": {
+  "facing": "direction"
+ },
+ "beehive": {
+  "facing": "direction"
+ },
+ "bell": {
+  "facing": "direction"
+ },
+ "big_dripleaf": {
+  "facing": "direction"
+ },
+ "big_dripleaf_stem": {
+  "facing": "direction"
+ },
+ "birch_button": {
+  "facing": "direction"
+ },
+ "birch_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "birch_fence": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "birch_fence_gate": {
+  "facing": "direction"
+ },
+ "birch_hanging_sign": {
+  "rotation": "rotation16"
+ },
+ "birch_log": {
+  "axis": "axis"
+ },
+ "birch_sign": {
+  "rotation": "rotation16"
+ },
+ "birch_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "birch_trapdoor": {
+  "facing": "direction"
+ },
+ "birch_wall_hanging_sign": {
+  "facing": "direction"
+ },
+ "birch_wall_sign": {
+  "facing": "direction"
+ },
+ "birch_wood": {
+  "axis": "axis"
+ },
+ "black_banner": {
+  "rotation": "rotation16"
+ },
+ "black_bed": {
+  "facing": "direction"
+ },
+ "black_glazed_terracotta": {
+  "facing": "direction"
+ },
+ "black_shulker_box": {
+  "facing": "direction"
+ },
+ "black_stained_glass_pane": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "black_wall_banner": {
+  "facing": "direction"
+ },
+ "blackstone_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "blackstone_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "blast_furnace": {
+  "facing": "direction"
+ },
+ "blue_banner": {
+  "rotation": "rotation16"
+ },
+ "blue_bed": {
+  "facing": "direction"
+ },
+ "blue_glazed_terracotta": {
+  "facing": "direction"
+ },
+ "blue_shulker_box": {
+  "facing": "direction"
+ },
+ "blue_stained_glass_pane": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "blue_wall_banner": {
+  "facing": "direction"
+ },
+ "bone_block": {
+  "axis": "axis"
+ },
+ "brain_coral_wall_fan": {
+  "facing": "direction"
+ },
+ "brick_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "brick_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "brown_banner": {
+  "rotation": "rotation16"
+ },
+ "brown_bed": {
+  "facing": "direction"
+ },
+ "brown_glazed_terracotta": {
+  "facing": "direction"
+ },
+ "brown_mushroom_block": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "brown_shulker_box": {
+  "facing": "direction"
+ },
+ "brown_stained_glass_pane": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "brown_wall_banner": {
+  "facing": "direction"
+ },
+ "bubble_coral_wall_fan": {
+  "facing": "direction"
+ },
+ "calibrated_sculk_sensor": {
+  "facing": "direction"
+ },
+ "campfire": {
+  "facing": "direction"
+ },
+ "carved_pumpkin": {
+  "facing": "direction"
+ },
+ "chain": {
+  "axis": "axis"
+ },
+ "chain_command_block": {
+  "facing": "direction"
+ },
+ "cherry_button": {
+  "facing": "direction"
+ },
+ "cherry_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "cherry_fence": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "cherry_fence_gate": {
+  "facing": "direction"
+ },
+ "cherry_hanging_sign": {
+  "rotation": "rotation16"
+ },
+ "cherry_log": {
+  "axis": "axis"
+ },
+ "cherry_sign": {
+  "rotation": "rotation16"
+ },
+ "cherry_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "cherry_trapdoor": {
+  "facing": "direction"
+ },
+ "cherry_wall_hanging_sign": {
+  "facing": "direction"
+ },
+ "cherry_wall_sign": {
+  "facing": "direction"
+ },
+ "cherry_wood": {
+  "axis": "axis"
+ },
+ "chest": {
+  "type": "hand",
+  "facing": "direction"
+ },
+ "chipped_anvil": {
+  "facing": "direction"
+ },
+ "chiseled_bookshelf": {
+  "facing": "direction"
+ },
+ "chorus_plant": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "cobbled_deepslate_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "cobbled_deepslate_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "cobblestone_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "cobblestone_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "cocoa": {
+  "facing": "direction"
+ },
+ "command_block": {
+  "facing": "direction"
+ },
+ "comparator": {
+  "facing": "direction"
+ },
+ "copper_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "copper_trapdoor": {
+  "facing": "direction"
+ },
+ "crafter": {
+  "orientation": "words"
+ },
+ "creaking_heart": {
+  "axis": "axis"
+ },
+ "creeper_head": {
+  "rotation": "rotation16"
+ },
+ "creeper_wall_head": {
+  "facing": "direction"
+ },
+ "crimson_button": {
+  "facing": "direction"
+ },
+ "crimson_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "crimson_fence": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "crimson_fence_gate": {
+  "facing": "direction"
+ },
+ "crimson_hanging_sign": {
+  "rotation": "rotation16"
+ },
+ "crimson_hyphae": {
+  "axis": "axis"
+ },
+ "crimson_sign": {
+  "rotation": "rotation16"
+ },
+ "crimson_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "crimson_stem": {
+  "axis": "axis"
+ },
+ "crimson_trapdoor": {
+  "facing": "direction"
+ },
+ "crimson_wall_hanging_sign": {
+  "facing": "direction"
+ },
+ "crimson_wall_sign": {
+  "facing": "direction"
+ },
+ "cut_copper_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "cyan_banner": {
+  "rotation": "rotation16"
+ },
+ "cyan_bed": {
+  "facing": "direction"
+ },
+ "cyan_glazed_terracotta": {
+  "facing": "direction"
+ },
+ "cyan_shulker_box": {
+  "facing": "direction"
+ },
+ "cyan_stained_glass_pane": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "cyan_wall_banner": {
+  "facing": "direction"
+ },
+ "damaged_anvil": {
+  "facing": "direction"
+ },
+ "dark_oak_button": {
+  "facing": "direction"
+ },
+ "dark_oak_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "dark_oak_fence": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "dark_oak_fence_gate": {
+  "facing": "direction"
+ },
+ "dark_oak_hanging_sign": {
+  "rotation": "rotation16"
+ },
+ "dark_oak_log": {
+  "axis": "axis"
+ },
+ "dark_oak_sign": {
+  "rotation": "rotation16"
+ },
+ "dark_oak_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "dark_oak_trapdoor": {
+  "facing": "direction"
+ },
+ "dark_oak_wall_hanging_sign": {
+  "facing": "direction"
+ },
+ "dark_oak_wall_sign": {
+  "facing": "direction"
+ },
+ "dark_oak_wood": {
+  "axis": "axis"
+ },
+ "dark_prismarine_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "dead_brain_coral_wall_fan": {
+  "facing": "direction"
+ },
+ "dead_bubble_coral_wall_fan": {
+  "facing": "direction"
+ },
+ "dead_fire_coral_wall_fan": {
+  "facing": "direction"
+ },
+ "dead_horn_coral_wall_fan": {
+  "facing": "direction"
+ },
+ "dead_tube_coral_wall_fan": {
+  "facing": "direction"
+ },
+ "decorated_pot": {
+  "facing": "direction"
+ },
+ "deepslate": {
+  "axis": "axis"
+ },
+ "deepslate_brick_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "deepslate_brick_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "deepslate_tile_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "deepslate_tile_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "detector_rail": {
+  "shape": "words"
+ },
+ "diorite_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "diorite_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "dispenser": {
+  "facing": "direction"
+ },
+ "dragon_head": {
+  "rotation": "rotation16"
+ },
+ "dragon_wall_head": {
+  "facing": "direction"
+ },
+ "dropper": {
+  "facing": "direction"
+ },
+ "end_portal_frame": {
+  "facing": "direction"
+ },
+ "end_rod": {
+  "facing": "direction"
+ },
+ "end_stone_brick_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "end_stone_brick_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "ender_chest": {
+  "facing": "direction"
+ },
+ "exposed_copper_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "exposed_copper_trapdoor": {
+  "facing": "direction"
+ },
+ "exposed_cut_copper_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "fire": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "fire_coral_wall_fan": {
+  "facing": "direction"
+ },
+ "furnace": {
+  "facing": "direction"
+ },
+ "glass_pane": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "glow_lichen": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "granite_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "granite_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "gray_banner": {
+  "rotation": "rotation16"
+ },
+ "gray_bed": {
+  "facing": "direction"
+ },
+ "gray_glazed_terracotta": {
+  "facing": "direction"
+ },
+ "gray_shulker_box": {
+  "facing": "direction"
+ },
+ "gray_stained_glass_pane": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "gray_wall_banner": {
+  "facing": "direction"
+ },
+ "green_banner": {
+  "rotation": "rotation16"
+ },
+ "green_bed": {
+  "facing": "direction"
+ },
+ "green_glazed_terracotta": {
+  "facing": "direction"
+ },
+ "green_shulker_box": {
+  "facing": "direction"
+ },
+ "green_stained_glass_pane": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "green_wall_banner": {
+  "facing": "direction"
+ },
+ "grindstone": {
+  "facing": "direction"
+ },
+ "hay_block": {
+  "axis": "axis"
+ },
+ "hopper": {
+  "facing": "direction"
+ },
+ "horn_coral_wall_fan": {
+  "facing": "direction"
+ },
+ "infested_deepslate": {
+  "axis": "axis"
+ },
+ "iron_bars": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "iron_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "iron_trapdoor": {
+  "facing": "direction"
+ },
+ "jack_o_lantern": {
+  "facing": "direction"
+ },
+ "jigsaw": {
+  "orientation": "words"
+ },
+ "jungle_button": {
+  "facing": "direction"
+ },
+ "jungle_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "jungle_fence": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "jungle_fence_gate": {
+  "facing": "direction"
+ },
+ "jungle_hanging_sign": {
+  "rotation": "rotation16"
+ },
+ "jungle_log": {
+  "axis": "axis"
+ },
+ "jungle_sign": {
+  "rotation": "rotation16"
+ },
+ "jungle_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "jungle_trapdoor": {
+  "facing": "direction"
+ },
+ "jungle_wall_hanging_sign": {
+  "facing": "direction"
+ },
+ "jungle_wall_sign": {
+  "facing": "direction"
+ },
+ "jungle_wood": {
+  "axis": "axis"
+ },
+ "ladder": {
+  "facing": "direction"
+ },
+ "large_amethyst_bud": {
+  "facing": "direction"
+ },
+ "lectern": {
+  "facing": "direction"
+ },
+ "lever": {
+  "facing": "direction"
+ },
+ "light_blue_banner": {
+  "rotation": "rotation16"
+ },
+ "light_blue_bed": {
+  "facing": "direction"
+ },
+ "light_blue_glazed_terracotta": {
+  "facing": "direction"
+ },
+ "light_blue_shulker_box": {
+  "facing": "direction"
+ },
+ "light_blue_stained_glass_pane": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "light_blue_wall_banner": {
+  "facing": "direction"
+ },
+ "light_gray_banner": {
+  "rotation": "rotation16"
+ },
+ "light_gray_bed": {
+  "facing": "direction"
+ },
+ "light_gray_glazed_terracotta": {
+  "facing": "direction"
+ },
+ "light_gray_shulker_box": {
+  "facing": "direction"
+ },
+ "light_gray_stained_glass_pane": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "light_gray_wall_banner": {
+  "facing": "direction"
+ },
+ "lightning_rod": {
+  "facing": "direction"
+ },
+ "lime_banner": {
+  "rotation": "rotation16"
+ },
+ "lime_bed": {
+  "facing": "direction"
+ },
+ "lime_glazed_terracotta": {
+  "facing": "direction"
+ },
+ "lime_shulker_box": {
+  "facing": "direction"
+ },
+ "lime_stained_glass_pane": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "lime_wall_banner": {
+  "facing": "direction"
+ },
+ "loom": {
+  "facing": "direction"
+ },
+ "magenta_banner": {
+  "rotation": "rotation16"
+ },
+ "magenta_bed": {
+  "facing": "direction"
+ },
+ "magenta_glazed_terracotta": {
+  "facing": "direction"
+ },
+ "magenta_shulker_box": {
+  "facing": "direction"
+ },
+ "magenta_stained_glass_pane": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "magenta_wall_banner": {
+  "facing": "direction"
+ },
+ "mangrove_button": {
+  "facing": "direction"
+ },
+ "mangrove_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "mangrove_fence": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "mangrove_fence_gate": {
+  "facing": "direction"
+ },
+ "mangrove_hanging_sign": {
+  "rotation": "rotation16"
+ },
+ "mangrove_log": {
+  "axis": "axis"
+ },
+ "mangrove_sign": {
+  "rotation": "rotation16"
+ },
+ "mangrove_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "mangrove_trapdoor": {
+  "facing": "direction"
+ },
+ "mangrove_wall_hanging_sign": {
+  "facing": "direction"
+ },
+ "mangrove_wall_sign": {
+  "facing": "direction"
+ },
+ "mangrove_wood": {
+  "axis": "axis"
+ },
+ "medium_amethyst_bud": {
+  "facing": "direction"
+ },
+ "mossy_cobblestone_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "mossy_cobblestone_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "mossy_stone_brick_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "mossy_stone_brick_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "moving_piston": {
+  "facing": "direction"
+ },
+ "mud_brick_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "mud_brick_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "muddy_mangrove_roots": {
+  "axis": "axis"
+ },
+ "mushroom_stem": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "nether_brick_fence": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "nether_brick_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "nether_brick_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "nether_portal": {
+  "axis": "axis"
+ },
+ "oak_button": {
+  "facing": "direction"
+ },
+ "oak_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "oak_fence": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "oak_fence_gate": {
+  "facing": "direction"
+ },
+ "oak_hanging_sign": {
+  "rotation": "rotation16"
+ },
+ "oak_log": {
+  "axis": "axis"
+ },
+ "oak_sign": {
+  "rotation": "rotation16"
+ },
+ "oak_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "oak_trapdoor": {
+  "facing": "direction"
+ },
+ "oak_wall_hanging_sign": {
+  "facing": "direction"
+ },
+ "oak_wall_sign": {
+  "facing": "direction"
+ },
+ "oak_wood": {
+  "axis": "axis"
+ },
+ "observer": {
+  "facing": "direction"
+ },
+ "ochre_froglight": {
+  "axis": "axis"
+ },
+ "orange_banner": {
+  "rotation": "rotation16"
+ },
+ "orange_bed": {
+  "facing": "direction"
+ },
+ "orange_glazed_terracotta": {
+  "facing": "direction"
+ },
+ "orange_shulker_box": {
+  "facing": "direction"
+ },
+ "orange_stained_glass_pane": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "orange_wall_banner": {
+  "facing": "direction"
+ },
+ "oxidized_copper_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "oxidized_copper_trapdoor": {
+  "facing": "direction"
+ },
+ "oxidized_cut_copper_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "pale_moss_carpet": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "pale_oak_button": {
+  "facing": "direction"
+ },
+ "pale_oak_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "pale_oak_fence": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "pale_oak_fence_gate": {
+  "facing": "direction"
+ },
+ "pale_oak_hanging_sign": {
+  "rotation": "rotation16"
+ },
+ "pale_oak_log": {
+  "axis": "axis"
+ },
+ "pale_oak_sign": {
+  "rotation": "rotation16"
+ },
+ "pale_oak_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "pale_oak_trapdoor": {
+  "facing": "direction"
+ },
+ "pale_oak_wall_hanging_sign": {
+  "facing": "direction"
+ },
+ "pale_oak_wall_sign": {
+  "facing": "direction"
+ },
+ "pale_oak_wood": {
+  "axis": "axis"
+ },
+ "pearlescent_froglight": {
+  "axis": "axis"
+ },
+ "piglin_head": {
+  "rotation": "rotation16"
+ },
+ "piglin_wall_head": {
+  "facing": "direction"
+ },
+ "pink_banner": {
+  "rotation": "rotation16"
+ },
+ "pink_bed": {
+  "facing": "direction"
+ },
+ "pink_glazed_terracotta": {
+  "facing": "direction"
+ },
+ "pink_petals": {
+  "facing": "direction"
+ },
+ "pink_shulker_box": {
+  "facing": "direction"
+ },
+ "pink_stained_glass_pane": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "pink_wall_banner": {
+  "facing": "direction"
+ },
+ "piston": {
+  "facing": "direction"
+ },
+ "piston_head": {
+  "facing": "direction"
+ },
+ "player_head": {
+  "rotation": "rotation16"
+ },
+ "player_wall_head": {
+  "facing": "direction"
+ },
+ "polished_andesite_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "polished_basalt": {
+  "axis": "axis"
+ },
+ "polished_blackstone_brick_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "polished_blackstone_brick_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "polished_blackstone_button": {
+  "facing": "direction"
+ },
+ "polished_blackstone_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "polished_blackstone_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "polished_deepslate_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "polished_deepslate_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "polished_diorite_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "polished_granite_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "polished_tuff_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "polished_tuff_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "powered_rail": {
+  "shape": "words"
+ },
+ "prismarine_brick_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "prismarine_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "prismarine_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "purple_banner": {
+  "rotation": "rotation16"
+ },
+ "purple_bed": {
+  "facing": "direction"
+ },
+ "purple_glazed_terracotta": {
+  "facing": "direction"
+ },
+ "purple_shulker_box": {
+  "facing": "direction"
+ },
+ "purple_stained_glass_pane": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "purple_wall_banner": {
+  "facing": "direction"
+ },
+ "purpur_pillar": {
+  "axis": "axis"
+ },
+ "purpur_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "quartz_pillar": {
+  "axis": "axis"
+ },
+ "quartz_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "rail": {
+  "shape": "words"
+ },
+ "red_banner": {
+  "rotation": "rotation16"
+ },
+ "red_bed": {
+  "facing": "direction"
+ },
+ "red_glazed_terracotta": {
+  "facing": "direction"
+ },
+ "red_mushroom_block": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "red_nether_brick_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "red_nether_brick_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "red_sandstone_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "red_sandstone_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "red_shulker_box": {
+  "facing": "direction"
+ },
+ "red_stained_glass_pane": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "red_wall_banner": {
+  "facing": "direction"
+ },
+ "redstone_wall_torch": {
+  "facing": "direction"
+ },
+ "redstone_wire": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "repeater": {
+  "facing": "direction"
+ },
+ "repeating_command_block": {
+  "facing": "direction"
+ },
+ "resin_brick_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "resin_brick_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "resin_clump": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "sandstone_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "sandstone_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "sculk_vein": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "shulker_box": {
+  "facing": "direction"
+ },
+ "skeleton_skull": {
+  "rotation": "rotation16"
+ },
+ "skeleton_wall_skull": {
+  "facing": "direction"
+ },
+ "small_amethyst_bud": {
+  "facing": "direction"
+ },
+ "small_dripleaf": {
+  "facing": "direction"
+ },
+ "smoker": {
+  "facing": "direction"
+ },
+ "smooth_quartz_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "smooth_red_sandstone_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "smooth_sandstone_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "soul_campfire": {
+  "facing": "direction"
+ },
+ "soul_wall_torch": {
+  "facing": "direction"
+ },
+ "spruce_button": {
+  "facing": "direction"
+ },
+ "spruce_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "spruce_fence": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "spruce_fence_gate": {
+  "facing": "direction"
+ },
+ "spruce_hanging_sign": {
+  "rotation": "rotation16"
+ },
+ "spruce_log": {
+  "axis": "axis"
+ },
+ "spruce_sign": {
+  "rotation": "rotation16"
+ },
+ "spruce_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "spruce_trapdoor": {
+  "facing": "direction"
+ },
+ "spruce_wall_hanging_sign": {
+  "facing": "direction"
+ },
+ "spruce_wall_sign": {
+  "facing": "direction"
+ },
+ "spruce_wood": {
+  "axis": "axis"
+ },
+ "sticky_piston": {
+  "facing": "direction"
+ },
+ "stone_brick_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "stone_brick_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "stone_button": {
+  "facing": "direction"
+ },
+ "stone_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "stonecutter": {
+  "facing": "direction"
+ },
+ "stripped_acacia_log": {
+  "axis": "axis"
+ },
+ "stripped_acacia_wood": {
+  "axis": "axis"
+ },
+ "stripped_bamboo_block": {
+  "axis": "axis"
+ },
+ "stripped_birch_log": {
+  "axis": "axis"
+ },
+ "stripped_birch_wood": {
+  "axis": "axis"
+ },
+ "stripped_cherry_log": {
+  "axis": "axis"
+ },
+ "stripped_cherry_wood": {
+  "axis": "axis"
+ },
+ "stripped_crimson_hyphae": {
+  "axis": "axis"
+ },
+ "stripped_crimson_stem": {
+  "axis": "axis"
+ },
+ "stripped_dark_oak_log": {
+  "axis": "axis"
+ },
+ "stripped_dark_oak_wood": {
+  "axis": "axis"
+ },
+ "stripped_jungle_log": {
+  "axis": "axis"
+ },
+ "stripped_jungle_wood": {
+  "axis": "axis"
+ },
+ "stripped_mangrove_log": {
+  "axis": "axis"
+ },
+ "stripped_mangrove_wood": {
+  "axis": "axis"
+ },
+ "stripped_oak_log": {
+  "axis": "axis"
+ },
+ "stripped_oak_wood": {
+  "axis": "axis"
+ },
+ "stripped_pale_oak_log": {
+  "axis": "axis"
+ },
+ "stripped_pale_oak_wood": {
+  "axis": "axis"
+ },
+ "stripped_spruce_log": {
+  "axis": "axis"
+ },
+ "stripped_spruce_wood": {
+  "axis": "axis"
+ },
+ "stripped_warped_hyphae": {
+  "axis": "axis"
+ },
+ "stripped_warped_stem": {
+  "axis": "axis"
+ },
+ "trapped_chest": {
+  "type": "hand",
+  "facing": "direction"
+ },
+ "tripwire": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "tripwire_hook": {
+  "facing": "direction"
+ },
+ "tube_coral_wall_fan": {
+  "facing": "direction"
+ },
+ "tuff_brick_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "tuff_brick_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "tuff_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "tuff_wall": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "vault": {
+  "facing": "direction"
+ },
+ "verdant_froglight": {
+  "axis": "axis"
+ },
+ "vine": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "wall_torch": {
+  "facing": "direction"
+ },
+ "warped_button": {
+  "facing": "direction"
+ },
+ "warped_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "warped_fence": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "warped_fence_gate": {
+  "facing": "direction"
+ },
+ "warped_hanging_sign": {
+  "rotation": "rotation16"
+ },
+ "warped_hyphae": {
+  "axis": "axis"
+ },
+ "warped_sign": {
+  "rotation": "rotation16"
+ },
+ "warped_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "warped_stem": {
+  "axis": "axis"
+ },
+ "warped_trapdoor": {
+  "facing": "direction"
+ },
+ "warped_wall_hanging_sign": {
+  "facing": "direction"
+ },
+ "warped_wall_sign": {
+  "facing": "direction"
+ },
+ "waxed_copper_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "waxed_copper_trapdoor": {
+  "facing": "direction"
+ },
+ "waxed_cut_copper_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "waxed_exposed_copper_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "waxed_exposed_copper_trapdoor": {
+  "facing": "direction"
+ },
+ "waxed_exposed_cut_copper_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "waxed_oxidized_copper_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "waxed_oxidized_copper_trapdoor": {
+  "facing": "direction"
+ },
+ "waxed_oxidized_cut_copper_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "waxed_weathered_copper_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "waxed_weathered_copper_trapdoor": {
+  "facing": "direction"
+ },
+ "waxed_weathered_cut_copper_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "weathered_copper_door": {
+  "facing": "direction",
+  "hinge": "hand"
+ },
+ "weathered_copper_trapdoor": {
+  "facing": "direction"
+ },
+ "weathered_cut_copper_stairs": {
+  "facing": "direction",
+  "shape": "hand"
+ },
+ "white_banner": {
+  "rotation": "rotation16"
+ },
+ "white_bed": {
+  "facing": "direction"
+ },
+ "white_glazed_terracotta": {
+  "facing": "direction"
+ },
+ "white_shulker_box": {
+  "facing": "direction"
+ },
+ "white_stained_glass_pane": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "white_wall_banner": {
+  "facing": "direction"
+ },
+ "wither_skeleton_skull": {
+  "rotation": "rotation16"
+ },
+ "wither_skeleton_wall_skull": {
+  "facing": "direction"
+ },
+ "yellow_banner": {
+  "rotation": "rotation16"
+ },
+ "yellow_bed": {
+  "facing": "direction"
+ },
+ "yellow_glazed_terracotta": {
+  "facing": "direction"
+ },
+ "yellow_shulker_box": {
+  "facing": "direction"
+ },
+ "yellow_stained_glass_pane": {
+  "east": "side",
+  "north": "side",
+  "south": "side",
+  "west": "side"
+ },
+ "yellow_wall_banner": {
+  "facing": "direction"
+ },
+ "zombie_head": {
+  "rotation": "rotation16"
+ },
+ "zombie_wall_head": {
+  "facing": "direction"
+ }
+}

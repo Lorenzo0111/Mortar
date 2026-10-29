@@ -1,0 +1,40 @@
+{
+ "size": [
+  15,
+  7,
+  29
+ ],
+ "blocks": 1577,
+ "carved": 9,
+ "palette": 13,
+ "byBlock": [
+  {
+   "id": "water",
+   "count": 1257
+  },
+  {
+   "id": "spruce_planks",
+   "count": 191
+  },
+  {
+   "id": "spruce_fence",
+   "count": 59
+  },
+  {
+   "id": "spruce_log",
+   "count": 56
+  },
+  {
+   "id": "lantern",
+   "count": 10
+  },
+  {
+   "id": "spruce_stairs",
+   "count": 3
+  },
+  {
+   "id": "spruce_fence_gate",
+   "count": 1
+  }
+ ]
+}

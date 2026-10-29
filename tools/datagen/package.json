@@ -1,0 +1,16 @@
+{
+  "name": "@mortar-build/datagen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Generates Mortar registry data from Mojang's data generator",
+  "bin": { "mortar-datagen": "./dist/cli.js" },
+  "scripts": { "build": "tsc -b" },
+  "dependencies": {
+    "fflate": "^0.8.3",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/pngjs": "^6.0.5"
+  }
+}

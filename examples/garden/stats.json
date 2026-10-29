@@ -1,0 +1,80 @@
+{
+ "size": [
+  23,
+  8,
+  23
+ ],
+ "blocks": 892,
+ "carved": 140,
+ "palette": 25,
+ "byBlock": [
+  {
+   "id": "grass_block",
+   "count": 288
+  },
+  {
+   "id": "oak_leaves",
+   "count": 136
+  },
+  {
+   "id": "gravel",
+   "count": 84
+  },
+  {
+   "id": "short_grass",
+   "count": 82
+  },
+  {
+   "id": "stone_bricks",
+   "count": 81
+  },
+  {
+   "id": "cobblestone",
+   "count": 32
+  },
+  {
+   "id": "poppy",
+   "count": 30
+  },
+  {
+   "id": "cornflower",
+   "count": 27
+  },
+  {
+   "id": "dandelion",
+   "count": 27
+  },
+  {
+   "id": "oxeye_daisy",
+   "count": 27
+  },
+  {
+   "id": "oak_stairs",
+   "count": 24
+  },
+  {
+   "id": "water",
+   "count": 18
+  },
+  {
+   "id": "allium",
+   "count": 12
+  },
+  {
+   "id": "azure_bluet",
+   "count": 11
+  },
+  {
+   "id": "oak_fence",
+   "count": 8
+  },
+  {
+   "id": "flowering_azalea",
+   "count": 4
+  },
+  {
+   "id": "oak_slab",
+   "count": 1
+  }
+ ]
+}

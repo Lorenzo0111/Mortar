@@ -1,0 +1,13 @@
+{
+  "name": "@mortar-build/registry",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Minecraft block registry for Mortar, generated from Mojang's data generator",
+  "license": "UNLICENSED",
+  "exports": {
+    ".": { "mortar-src": "./src/index.ts", "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./data/*": "./data/*"
+  },
+  "files": ["dist", "data", "src"],
+  "scripts": { "build": "tsc -b" }
+}

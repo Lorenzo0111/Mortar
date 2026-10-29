@@ -1,0 +1,36 @@
+{
+ "size": [
+  17,
+  22,
+  17
+ ],
+ "blocks": 938,
+ "carved": 0,
+ "palette": 6,
+ "byBlock": [
+  {
+   "id": "polished_andesite",
+   "count": 249
+  },
+  {
+   "id": "polished_granite",
+   "count": 179
+  },
+  {
+   "id": "smooth_quartz",
+   "count": 171
+  },
+  {
+   "id": "stone_bricks",
+   "count": 145
+  },
+  {
+   "id": "chiseled_stone_bricks",
+   "count": 138
+  },
+  {
+   "id": "gold_block",
+   "count": 56
+  }
+ ]
+}

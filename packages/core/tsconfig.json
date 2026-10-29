@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "outDir": "dist", "rootDir": "src", "jsx": "react-jsx", "jsxImportSource": "@mortar-build/jsx" },
+  "include": ["src"],
+  "references": [{ "path": "../jsx" }, { "path": "../registry" }]
+}

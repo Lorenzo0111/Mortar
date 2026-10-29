@@ -1,0 +1,44 @@
+{
+ "size": [
+  30,
+  14,
+  35
+ ],
+ "blocks": 2864,
+ "carved": 90,
+ "palette": 10,
+ "byBlock": [
+  {
+   "id": "stone_bricks",
+   "count": 1534
+  },
+  {
+   "id": "cracked_stone_bricks",
+   "count": 518
+  },
+  {
+   "id": "mossy_stone_bricks",
+   "count": 263
+  },
+  {
+   "id": "cobblestone",
+   "count": 251
+  },
+  {
+   "id": "spruce_planks",
+   "count": 244
+  },
+  {
+   "id": "ladder",
+   "count": 42
+  },
+  {
+   "id": "spruce_door",
+   "count": 8
+  },
+  {
+   "id": "lantern",
+   "count": 4
+  }
+ ]
+}

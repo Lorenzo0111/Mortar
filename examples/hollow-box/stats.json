@@ -1,0 +1,28 @@
+{
+ "size": [
+  7,
+  6,
+  7
+ ],
+ "blocks": 194,
+ "carved": 0,
+ "palette": 5,
+ "byBlock": [
+  {
+   "id": "stone_bricks",
+   "count": 94
+  },
+  {
+   "id": "cobblestone",
+   "count": 49
+  },
+  {
+   "id": "stone_brick_slab",
+   "count": 49
+  },
+  {
+   "id": "oak_door",
+   "count": 2
+  }
+ ]
+}

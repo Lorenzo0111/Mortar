@@ -1,0 +1,56 @@
+{
+ "size": [
+  27,
+  16,
+  23
+ ],
+ "blocks": 740,
+ "carved": 0,
+ "palette": 26,
+ "byBlock": [
+  {
+   "id": "spruce_planks",
+   "count": 181
+  },
+  {
+   "id": "dark_oak_planks",
+   "count": 166
+  },
+  {
+   "id": "stone_bricks",
+   "count": 160
+  },
+  {
+   "id": "spruce_stairs",
+   "count": 120
+  },
+  {
+   "id": "oak_fence",
+   "count": 59
+  },
+  {
+   "id": "dirt_path",
+   "count": 24
+  },
+  {
+   "id": "stripped_spruce_log",
+   "count": 16
+  },
+  {
+   "id": "glass_pane",
+   "count": 8
+  },
+  {
+   "id": "spruce_door",
+   "count": 4
+  },
+  {
+   "id": "oak_fence_gate",
+   "count": 1
+  },
+  {
+   "id": "spruce_slab",
+   "count": 1
+  }
+ ]
+}

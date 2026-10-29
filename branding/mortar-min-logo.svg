@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320">
+  <polygon points="244.2,228.2 195.4,256.3 195.4,200.0 244.2,171.8" fill="#8F3519"/>
+  <polygon points="35.8,228.2 84.6,256.3 84.6,200.0 35.8,171.8" fill="#C2502A"/>
+  <polygon points="140.0,47.7 188.8,75.8 140.0,104.0 91.2,75.8" fill="#E8754A"/>
+  <polygon points="91.2,260.2 140.0,288.3 140.0,232.0 91.2,203.8" fill="#C2502A"/>
+  <polygon points="188.8,260.2 140.0,288.3 140.0,232.0 188.8,203.8" fill="#8F3519"/>
+  <polygon points="140.0,175.7 188.8,203.8 140.0,232.0 91.2,203.8" fill="#E8754A"/>
+  <polygon points="146.7,164.2 195.4,192.3 195.4,136.0 146.7,107.8" fill="#C2502A"/>
+  <polygon points="244.2,164.2 195.4,192.3 195.4,136.0 244.2,107.8" fill="#8F3519"/>
+  <polygon points="195.4,79.7 244.2,107.8 195.4,136.0 146.7,107.8" fill="#E8754A"/>
+  <polygon points="35.8,164.2 84.6,192.3 84.6,136.0 35.8,107.8" fill="#C2502A"/>
+  <polygon points="133.3,164.2 84.6,192.3 84.6,136.0 133.3,107.8" fill="#8F3519"/>
+  <polygon points="84.6,79.7 133.3,107.8 84.6,136.0 35.8,107.8" fill="#E8754A"/>
+  <polygon points="91.2,169.3 140.0,197.4 140.0,141.1 91.2,113.0" fill="#2DD4BF"/>
+  <polygon points="188.8,169.3 140.0,197.4 140.0,141.1 188.8,113.0" fill="#14A394"/>
+  <polygon points="140.0,84.8 188.8,113.0 140.0,141.1 91.2,113.0" fill="#5EEAD4"/>
+  <text x="270" y="200" font-family="'Space Grotesk','Inter','SF Pro Display','Segoe UI',system-ui,sans-serif" font-size="116" font-weight="700" letter-spacing="-3" fill="#16141F">mortar</text>
+</svg>

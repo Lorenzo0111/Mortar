@@ -1,0 +1,56 @@
+{
+ "size": [
+  11,
+  22,
+  26
+ ],
+ "blocks": 1267,
+ "carved": 16,
+ "palette": 16,
+ "byBlock": [
+  {
+   "id": "stone_bricks",
+   "count": 406
+  },
+  {
+   "id": "deepslate_tiles",
+   "count": 327
+  },
+  {
+   "id": "deepslate_tile_stairs",
+   "count": 190
+  },
+  {
+   "id": "spruce_planks",
+   "count": 153
+  },
+  {
+   "id": "cracked_stone_bricks",
+   "count": 53
+  },
+  {
+   "id": "glass_pane",
+   "count": 48
+  },
+  {
+   "id": "mossy_stone_bricks",
+   "count": 32
+  },
+  {
+   "id": "cobblestone",
+   "count": 27
+  },
+  {
+   "id": "deepslate_tile_slab",
+   "count": 19
+  },
+  {
+   "id": "lantern",
+   "count": 8
+  },
+  {
+   "id": "dark_oak_door",
+   "count": 4
+  }
+ ]
+}

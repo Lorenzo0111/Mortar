@@ -1,0 +1,35 @@
+{
+  "name": "mortar",
+  "private": true,
+  "type": "module",
+  "description": "JSX for Minecraft builds",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -b && tsc -p examples",
+    "datagen": "node tools/datagen/dist/cli.js",
+    "docs": "node tools/docgen/dist/cli.js",
+    "examples": "node tools/examples.mjs",
+    "mortar": "node packages/cli/dist/cli.js",
+    "mcp": "node packages/mcp/dist/cli.js"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.5",
+    "@mortar-build/compiler": "workspace:*",
+    "@mortar-build/preview": "workspace:*",
+    "@mortar-build/registry": "workspace:*",
+    "@mortar-build/export": "workspace:*",
+    "@mortar-build/cli": "workspace:*",
+    "@mortar-build/core": "workspace:*",
+    "@mortar-build/jsx": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.32.1"
+  }
+}

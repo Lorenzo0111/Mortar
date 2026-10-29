@@ -1,0 +1,56 @@
+{
+ "size": [
+  15,
+  19,
+  15
+ ],
+ "blocks": 1126,
+ "carved": 0,
+ "palette": 20,
+ "byBlock": [
+  {
+   "id": "deepslate_tile_stairs",
+   "count": 448
+  },
+  {
+   "id": "dark_oak_planks",
+   "count": 251
+  },
+  {
+   "id": "red_terracotta",
+   "count": 228
+  },
+  {
+   "id": "polished_deepslate",
+   "count": 121
+  },
+  {
+   "id": "dark_oak_log",
+   "count": 36
+  },
+  {
+   "id": "white_stained_glass_pane",
+   "count": 22
+  },
+  {
+   "id": "lantern",
+   "count": 13
+  },
+  {
+   "id": "dark_oak_door",
+   "count": 2
+  },
+  {
+   "id": "deepslate_tile_slab",
+   "count": 2
+  },
+  {
+   "id": "gold_block",
+   "count": 2
+  },
+  {
+   "id": "lightning_rod",
+   "count": 1
+  }
+ ]
+}

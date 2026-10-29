@@ -1,0 +1,48 @@
+{
+ "size": [
+  15,
+  21,
+  11
+ ],
+ "blocks": 524,
+ "carved": 0,
+ "palette": 14,
+ "byBlock": [
+  {
+   "id": "dark_oak_planks",
+   "count": 198
+  },
+  {
+   "id": "stone_bricks",
+   "count": 170
+  },
+  {
+   "id": "cracked_stone_bricks",
+   "count": 54
+  },
+  {
+   "id": "dark_oak_fence",
+   "count": 29
+  },
+  {
+   "id": "white_wool",
+   "count": 24
+  },
+  {
+   "id": "cobblestone",
+   "count": 23
+  },
+  {
+   "id": "mossy_stone_bricks",
+   "count": 23
+  },
+  {
+   "id": "spruce_door",
+   "count": 2
+  },
+  {
+   "id": "dark_oak_log",
+   "count": 1
+  }
+ ]
+}

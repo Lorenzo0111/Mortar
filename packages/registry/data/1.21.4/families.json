@@ -1,0 +1,817 @@
+{
+ "acacia": {
+  "button": "acacia_button",
+  "door": "acacia_door",
+  "fence": "acacia_fence",
+  "fence_gate": "acacia_fence_gate",
+  "hanging_sign": "acacia_hanging_sign",
+  "leaves": "acacia_leaves",
+  "log": "acacia_log",
+  "planks": "acacia_planks",
+  "pressure_plate": "acacia_pressure_plate",
+  "sapling": "acacia_sapling",
+  "sign": "acacia_sign",
+  "slab": "acacia_slab",
+  "stairs": "acacia_stairs",
+  "trapdoor": "acacia_trapdoor",
+  "wall_hanging_sign": "acacia_wall_hanging_sign",
+  "wall_sign": "acacia_wall_sign",
+  "wood": "acacia_wood",
+  "stripped_log": "stripped_acacia_log",
+  "stripped_wood": "stripped_acacia_wood",
+  "full": "acacia_planks"
+ },
+ "andesite": {
+  "slab": "andesite_slab",
+  "stairs": "andesite_stairs",
+  "wall": "andesite_wall",
+  "full": "andesite"
+ },
+ "bamboo": {
+  "button": "bamboo_button",
+  "door": "bamboo_door",
+  "fence": "bamboo_fence",
+  "fence_gate": "bamboo_fence_gate",
+  "hanging_sign": "bamboo_hanging_sign",
+  "planks": "bamboo_planks",
+  "pressure_plate": "bamboo_pressure_plate",
+  "sign": "bamboo_sign",
+  "slab": "bamboo_slab",
+  "stairs": "bamboo_stairs",
+  "trapdoor": "bamboo_trapdoor",
+  "wall_hanging_sign": "bamboo_wall_hanging_sign",
+  "wall_sign": "bamboo_wall_sign",
+  "full": "bamboo_planks"
+ },
+ "bamboo_mosaic": {
+  "slab": "bamboo_mosaic_slab",
+  "stairs": "bamboo_mosaic_stairs",
+  "full": "bamboo_mosaic"
+ },
+ "birch": {
+  "button": "birch_button",
+  "door": "birch_door",
+  "fence": "birch_fence",
+  "fence_gate": "birch_fence_gate",
+  "hanging_sign": "birch_hanging_sign",
+  "leaves": "birch_leaves",
+  "log": "birch_log",
+  "planks": "birch_planks",
+  "pressure_plate": "birch_pressure_plate",
+  "sapling": "birch_sapling",
+  "sign": "birch_sign",
+  "slab": "birch_slab",
+  "stairs": "birch_stairs",
+  "trapdoor": "birch_trapdoor",
+  "wall_hanging_sign": "birch_wall_hanging_sign",
+  "wall_sign": "birch_wall_sign",
+  "wood": "birch_wood",
+  "stripped_log": "stripped_birch_log",
+  "stripped_wood": "stripped_birch_wood",
+  "full": "birch_planks"
+ },
+ "black": {
+  "banner": "black_banner",
+  "bed": "black_bed",
+  "candle": "black_candle",
+  "carpet": "black_carpet",
+  "concrete": "black_concrete",
+  "concrete_powder": "black_concrete_powder",
+  "glazed_terracotta": "black_glazed_terracotta",
+  "shulker_box": "black_shulker_box",
+  "stained_glass": "black_stained_glass",
+  "stained_glass_pane": "black_stained_glass_pane",
+  "terracotta": "black_terracotta",
+  "wall_banner": "black_wall_banner",
+  "wool": "black_wool"
+ },
+ "blackstone": {
+  "slab": "blackstone_slab",
+  "stairs": "blackstone_stairs",
+  "wall": "blackstone_wall",
+  "full": "blackstone"
+ },
+ "blue": {
+  "banner": "blue_banner",
+  "bed": "blue_bed",
+  "candle": "blue_candle",
+  "carpet": "blue_carpet",
+  "concrete": "blue_concrete",
+  "concrete_powder": "blue_concrete_powder",
+  "glazed_terracotta": "blue_glazed_terracotta",
+  "shulker_box": "blue_shulker_box",
+  "stained_glass": "blue_stained_glass",
+  "stained_glass_pane": "blue_stained_glass_pane",
+  "terracotta": "blue_terracotta",
+  "wall_banner": "blue_wall_banner",
+  "wool": "blue_wool"
+ },
+ "brick": {
+  "slab": "brick_slab",
+  "stairs": "brick_stairs",
+  "wall": "brick_wall",
+  "full": "bricks"
+ },
+ "brown": {
+  "banner": "brown_banner",
+  "bed": "brown_bed",
+  "candle": "brown_candle",
+  "carpet": "brown_carpet",
+  "concrete": "brown_concrete",
+  "concrete_powder": "brown_concrete_powder",
+  "glazed_terracotta": "brown_glazed_terracotta",
+  "shulker_box": "brown_shulker_box",
+  "stained_glass": "brown_stained_glass",
+  "stained_glass_pane": "brown_stained_glass_pane",
+  "terracotta": "brown_terracotta",
+  "wall_banner": "brown_wall_banner",
+  "wool": "brown_wool"
+ },
+ "cherry": {
+  "button": "cherry_button",
+  "door": "cherry_door",
+  "fence": "cherry_fence",
+  "fence_gate": "cherry_fence_gate",
+  "hanging_sign": "cherry_hanging_sign",
+  "leaves": "cherry_leaves",
+  "log": "cherry_log",
+  "planks": "cherry_planks",
+  "pressure_plate": "cherry_pressure_plate",
+  "sapling": "cherry_sapling",
+  "sign": "cherry_sign",
+  "slab": "cherry_slab",
+  "stairs": "cherry_stairs",
+  "trapdoor": "cherry_trapdoor",
+  "wall_hanging_sign": "cherry_wall_hanging_sign",
+  "wall_sign": "cherry_wall_sign",
+  "wood": "cherry_wood",
+  "stripped_log": "stripped_cherry_log",
+  "stripped_wood": "stripped_cherry_wood",
+  "full": "cherry_planks"
+ },
+ "cobbled_deepslate": {
+  "slab": "cobbled_deepslate_slab",
+  "stairs": "cobbled_deepslate_stairs",
+  "wall": "cobbled_deepslate_wall",
+  "full": "cobbled_deepslate"
+ },
+ "cobblestone": {
+  "slab": "cobblestone_slab",
+  "stairs": "cobblestone_stairs",
+  "wall": "cobblestone_wall",
+  "full": "cobblestone"
+ },
+ "copper": {
+  "door": "copper_door",
+  "trapdoor": "copper_trapdoor",
+  "full": "copper_block"
+ },
+ "crimson": {
+  "button": "crimson_button",
+  "door": "crimson_door",
+  "fence": "crimson_fence",
+  "fence_gate": "crimson_fence_gate",
+  "hanging_sign": "crimson_hanging_sign",
+  "wood": "crimson_hyphae",
+  "planks": "crimson_planks",
+  "pressure_plate": "crimson_pressure_plate",
+  "sign": "crimson_sign",
+  "slab": "crimson_slab",
+  "stairs": "crimson_stairs",
+  "log": "crimson_stem",
+  "trapdoor": "crimson_trapdoor",
+  "wall_hanging_sign": "crimson_wall_hanging_sign",
+  "wall_sign": "crimson_wall_sign",
+  "full": "crimson_planks"
+ },
+ "cut_copper": {
+  "slab": "cut_copper_slab",
+  "stairs": "cut_copper_stairs",
+  "full": "cut_copper"
+ },
+ "cut_red_sandstone": {
+  "slab": "cut_red_sandstone_slab",
+  "full": "cut_red_sandstone"
+ },
+ "cut_sandstone": {
+  "slab": "cut_sandstone_slab",
+  "full": "cut_sandstone"
+ },
+ "cyan": {
+  "banner": "cyan_banner",
+  "bed": "cyan_bed",
+  "candle": "cyan_candle",
+  "carpet": "cyan_carpet",
+  "concrete": "cyan_concrete",
+  "concrete_powder": "cyan_concrete_powder",
+  "glazed_terracotta": "cyan_glazed_terracotta",
+  "shulker_box": "cyan_shulker_box",
+  "stained_glass": "cyan_stained_glass",
+  "stained_glass_pane": "cyan_stained_glass_pane",
+  "terracotta": "cyan_terracotta",
+  "wall_banner": "cyan_wall_banner",
+  "wool": "cyan_wool"
+ },
+ "dark_oak": {
+  "button": "dark_oak_button",
+  "door": "dark_oak_door",
+  "fence": "dark_oak_fence",
+  "fence_gate": "dark_oak_fence_gate",
+  "hanging_sign": "dark_oak_hanging_sign",
+  "leaves": "dark_oak_leaves",
+  "log": "dark_oak_log",
+  "planks": "dark_oak_planks",
+  "pressure_plate": "dark_oak_pressure_plate",
+  "sapling": "dark_oak_sapling",
+  "sign": "dark_oak_sign",
+  "slab": "dark_oak_slab",
+  "stairs": "dark_oak_stairs",
+  "trapdoor": "dark_oak_trapdoor",
+  "wall_hanging_sign": "dark_oak_wall_hanging_sign",
+  "wall_sign": "dark_oak_wall_sign",
+  "wood": "dark_oak_wood",
+  "stripped_log": "stripped_dark_oak_log",
+  "stripped_wood": "stripped_dark_oak_wood",
+  "full": "dark_oak_planks"
+ },
+ "dark_prismarine": {
+  "slab": "dark_prismarine_slab",
+  "stairs": "dark_prismarine_stairs",
+  "full": "dark_prismarine"
+ },
+ "deepslate_brick": {
+  "slab": "deepslate_brick_slab",
+  "stairs": "deepslate_brick_stairs",
+  "wall": "deepslate_brick_wall",
+  "full": "deepslate_bricks"
+ },
+ "deepslate_tile": {
+  "slab": "deepslate_tile_slab",
+  "stairs": "deepslate_tile_stairs",
+  "wall": "deepslate_tile_wall",
+  "full": "deepslate_tiles"
+ },
+ "diorite": {
+  "slab": "diorite_slab",
+  "stairs": "diorite_stairs",
+  "wall": "diorite_wall",
+  "full": "diorite"
+ },
+ "end_stone_brick": {
+  "slab": "end_stone_brick_slab",
+  "stairs": "end_stone_brick_stairs",
+  "wall": "end_stone_brick_wall",
+  "full": "end_stone_bricks"
+ },
+ "exposed_copper": {
+  "door": "exposed_copper_door",
+  "trapdoor": "exposed_copper_trapdoor",
+  "full": "exposed_copper"
+ },
+ "exposed_cut_copper": {
+  "slab": "exposed_cut_copper_slab",
+  "stairs": "exposed_cut_copper_stairs",
+  "full": "exposed_cut_copper"
+ },
+ "granite": {
+  "slab": "granite_slab",
+  "stairs": "granite_stairs",
+  "wall": "granite_wall",
+  "full": "granite"
+ },
+ "gray": {
+  "banner": "gray_banner",
+  "bed": "gray_bed",
+  "candle": "gray_candle",
+  "carpet": "gray_carpet",
+  "concrete": "gray_concrete",
+  "concrete_powder": "gray_concrete_powder",
+  "glazed_terracotta": "gray_glazed_terracotta",
+  "shulker_box": "gray_shulker_box",
+  "stained_glass": "gray_stained_glass",
+  "stained_glass_pane": "gray_stained_glass_pane",
+  "terracotta": "gray_terracotta",
+  "wall_banner": "gray_wall_banner",
+  "wool": "gray_wool"
+ },
+ "green": {
+  "banner": "green_banner",
+  "bed": "green_bed",
+  "candle": "green_candle",
+  "carpet": "green_carpet",
+  "concrete": "green_concrete",
+  "concrete_powder": "green_concrete_powder",
+  "glazed_terracotta": "green_glazed_terracotta",
+  "shulker_box": "green_shulker_box",
+  "stained_glass": "green_stained_glass",
+  "stained_glass_pane": "green_stained_glass_pane",
+  "terracotta": "green_terracotta",
+  "wall_banner": "green_wall_banner",
+  "wool": "green_wool"
+ },
+ "iron": {
+  "door": "iron_door",
+  "trapdoor": "iron_trapdoor",
+  "full": "iron_block"
+ },
+ "jungle": {
+  "button": "jungle_button",
+  "door": "jungle_door",
+  "fence": "jungle_fence",
+  "fence_gate": "jungle_fence_gate",
+  "hanging_sign": "jungle_hanging_sign",
+  "leaves": "jungle_leaves",
+  "log": "jungle_log",
+  "planks": "jungle_planks",
+  "pressure_plate": "jungle_pressure_plate",
+  "sapling": "jungle_sapling",
+  "sign": "jungle_sign",
+  "slab": "jungle_slab",
+  "stairs": "jungle_stairs",
+  "trapdoor": "jungle_trapdoor",
+  "wall_hanging_sign": "jungle_wall_hanging_sign",
+  "wall_sign": "jungle_wall_sign",
+  "wood": "jungle_wood",
+  "stripped_log": "stripped_jungle_log",
+  "stripped_wood": "stripped_jungle_wood",
+  "full": "jungle_planks"
+ },
+ "light_blue": {
+  "banner": "light_blue_banner",
+  "bed": "light_blue_bed",
+  "candle": "light_blue_candle",
+  "carpet": "light_blue_carpet",
+  "concrete": "light_blue_concrete",
+  "concrete_powder": "light_blue_concrete_powder",
+  "glazed_terracotta": "light_blue_glazed_terracotta",
+  "shulker_box": "light_blue_shulker_box",
+  "stained_glass": "light_blue_stained_glass",
+  "stained_glass_pane": "light_blue_stained_glass_pane",
+  "terracotta": "light_blue_terracotta",
+  "wall_banner": "light_blue_wall_banner",
+  "wool": "light_blue_wool"
+ },
+ "light_gray": {
+  "banner": "light_gray_banner",
+  "bed": "light_gray_bed",
+  "candle": "light_gray_candle",
+  "carpet": "light_gray_carpet",
+  "concrete": "light_gray_concrete",
+  "concrete_powder": "light_gray_concrete_powder",
+  "glazed_terracotta": "light_gray_glazed_terracotta",
+  "shulker_box": "light_gray_shulker_box",
+  "stained_glass": "light_gray_stained_glass",
+  "stained_glass_pane": "light_gray_stained_glass_pane",
+  "terracotta": "light_gray_terracotta",
+  "wall_banner": "light_gray_wall_banner",
+  "wool": "light_gray_wool"
+ },
+ "lime": {
+  "banner": "lime_banner",
+  "bed": "lime_bed",
+  "candle": "lime_candle",
+  "carpet": "lime_carpet",
+  "concrete": "lime_concrete",
+  "concrete_powder": "lime_concrete_powder",
+  "glazed_terracotta": "lime_glazed_terracotta",
+  "shulker_box": "lime_shulker_box",
+  "stained_glass": "lime_stained_glass",
+  "stained_glass_pane": "lime_stained_glass_pane",
+  "terracotta": "lime_terracotta",
+  "wall_banner": "lime_wall_banner",
+  "wool": "lime_wool"
+ },
+ "magenta": {
+  "banner": "magenta_banner",
+  "bed": "magenta_bed",
+  "candle": "magenta_candle",
+  "carpet": "magenta_carpet",
+  "concrete": "magenta_concrete",
+  "concrete_powder": "magenta_concrete_powder",
+  "glazed_terracotta": "magenta_glazed_terracotta",
+  "shulker_box": "magenta_shulker_box",
+  "stained_glass": "magenta_stained_glass",
+  "stained_glass_pane": "magenta_stained_glass_pane",
+  "terracotta": "magenta_terracotta",
+  "wall_banner": "magenta_wall_banner",
+  "wool": "magenta_wool"
+ },
+ "mangrove": {
+  "button": "mangrove_button",
+  "door": "mangrove_door",
+  "fence": "mangrove_fence",
+  "fence_gate": "mangrove_fence_gate",
+  "hanging_sign": "mangrove_hanging_sign",
+  "leaves": "mangrove_leaves",
+  "log": "mangrove_log",
+  "planks": "mangrove_planks",
+  "pressure_plate": "mangrove_pressure_plate",
+  "sign": "mangrove_sign",
+  "slab": "mangrove_slab",
+  "stairs": "mangrove_stairs",
+  "trapdoor": "mangrove_trapdoor",
+  "wall_hanging_sign": "mangrove_wall_hanging_sign",
+  "wall_sign": "mangrove_wall_sign",
+  "wood": "mangrove_wood",
+  "stripped_log": "stripped_mangrove_log",
+  "stripped_wood": "stripped_mangrove_wood",
+  "full": "mangrove_planks"
+ },
+ "moss": {
+  "carpet": "moss_carpet",
+  "full": "moss_block"
+ },
+ "mossy_cobblestone": {
+  "slab": "mossy_cobblestone_slab",
+  "stairs": "mossy_cobblestone_stairs",
+  "wall": "mossy_cobblestone_wall",
+  "full": "mossy_cobblestone"
+ },
+ "mossy_stone_brick": {
+  "slab": "mossy_stone_brick_slab",
+  "stairs": "mossy_stone_brick_stairs",
+  "wall": "mossy_stone_brick_wall",
+  "full": "mossy_stone_bricks"
+ },
+ "mud_brick": {
+  "slab": "mud_brick_slab",
+  "stairs": "mud_brick_stairs",
+  "wall": "mud_brick_wall",
+  "full": "mud_bricks"
+ },
+ "nether_brick": {
+  "fence": "nether_brick_fence",
+  "slab": "nether_brick_slab",
+  "stairs": "nether_brick_stairs",
+  "wall": "nether_brick_wall",
+  "full": "nether_bricks"
+ },
+ "oak": {
+  "button": "oak_button",
+  "door": "oak_door",
+  "fence": "oak_fence",
+  "fence_gate": "oak_fence_gate",
+  "hanging_sign": "oak_hanging_sign",
+  "leaves": "oak_leaves",
+  "log": "oak_log",
+  "planks": "oak_planks",
+  "pressure_plate": "oak_pressure_plate",
+  "sapling": "oak_sapling",
+  "sign": "oak_sign",
+  "slab": "oak_slab",
+  "stairs": "oak_stairs",
+  "trapdoor": "oak_trapdoor",
+  "wall_hanging_sign": "oak_wall_hanging_sign",
+  "wall_sign": "oak_wall_sign",
+  "wood": "oak_wood",
+  "stripped_log": "stripped_oak_log",
+  "stripped_wood": "stripped_oak_wood",
+  "full": "oak_planks"
+ },
+ "orange": {
+  "banner": "orange_banner",
+  "bed": "orange_bed",
+  "candle": "orange_candle",
+  "carpet": "orange_carpet",
+  "concrete": "orange_concrete",
+  "concrete_powder": "orange_concrete_powder",
+  "glazed_terracotta": "orange_glazed_terracotta",
+  "shulker_box": "orange_shulker_box",
+  "stained_glass": "orange_stained_glass",
+  "stained_glass_pane": "orange_stained_glass_pane",
+  "terracotta": "orange_terracotta",
+  "wall_banner": "orange_wall_banner",
+  "wool": "orange_wool"
+ },
+ "oxidized_copper": {
+  "door": "oxidized_copper_door",
+  "trapdoor": "oxidized_copper_trapdoor",
+  "full": "oxidized_copper"
+ },
+ "oxidized_cut_copper": {
+  "slab": "oxidized_cut_copper_slab",
+  "stairs": "oxidized_cut_copper_stairs",
+  "full": "oxidized_cut_copper"
+ },
+ "pale_moss": {
+  "carpet": "pale_moss_carpet",
+  "full": "pale_moss_block"
+ },
+ "pale_oak": {
+  "button": "pale_oak_button",
+  "door": "pale_oak_door",
+  "fence": "pale_oak_fence",
+  "fence_gate": "pale_oak_fence_gate",
+  "hanging_sign": "pale_oak_hanging_sign",
+  "leaves": "pale_oak_leaves",
+  "log": "pale_oak_log",
+  "planks": "pale_oak_planks",
+  "pressure_plate": "pale_oak_pressure_plate",
+  "sapling": "pale_oak_sapling",
+  "sign": "pale_oak_sign",
+  "slab": "pale_oak_slab",
+  "stairs": "pale_oak_stairs",
+  "trapdoor": "pale_oak_trapdoor",
+  "wall_hanging_sign": "pale_oak_wall_hanging_sign",
+  "wall_sign": "pale_oak_wall_sign",
+  "wood": "pale_oak_wood",
+  "stripped_log": "stripped_pale_oak_log",
+  "stripped_wood": "stripped_pale_oak_wood",
+  "full": "pale_oak_planks"
+ },
+ "pink": {
+  "banner": "pink_banner",
+  "bed": "pink_bed",
+  "candle": "pink_candle",
+  "carpet": "pink_carpet",
+  "concrete": "pink_concrete",
+  "concrete_powder": "pink_concrete_powder",
+  "glazed_terracotta": "pink_glazed_terracotta",
+  "shulker_box": "pink_shulker_box",
+  "stained_glass": "pink_stained_glass",
+  "stained_glass_pane": "pink_stained_glass_pane",
+  "terracotta": "pink_terracotta",
+  "wall_banner": "pink_wall_banner",
+  "wool": "pink_wool"
+ },
+ "polished_andesite": {
+  "slab": "polished_andesite_slab",
+  "stairs": "polished_andesite_stairs",
+  "full": "polished_andesite"
+ },
+ "polished_blackstone": {
+  "button": "polished_blackstone_button",
+  "pressure_plate": "polished_blackstone_pressure_plate",
+  "slab": "polished_blackstone_slab",
+  "stairs": "polished_blackstone_stairs",
+  "wall": "polished_blackstone_wall",
+  "full": "polished_blackstone"
+ },
+ "polished_blackstone_brick": {
+  "slab": "polished_blackstone_brick_slab",
+  "stairs": "polished_blackstone_brick_stairs",
+  "wall": "polished_blackstone_brick_wall",
+  "full": "polished_blackstone_bricks"
+ },
+ "polished_deepslate": {
+  "slab": "polished_deepslate_slab",
+  "stairs": "polished_deepslate_stairs",
+  "wall": "polished_deepslate_wall",
+  "full": "polished_deepslate"
+ },
+ "polished_diorite": {
+  "slab": "polished_diorite_slab",
+  "stairs": "polished_diorite_stairs",
+  "full": "polished_diorite"
+ },
+ "polished_granite": {
+  "slab": "polished_granite_slab",
+  "stairs": "polished_granite_stairs",
+  "full": "polished_granite"
+ },
+ "polished_tuff": {
+  "slab": "polished_tuff_slab",
+  "stairs": "polished_tuff_stairs",
+  "wall": "polished_tuff_wall",
+  "full": "polished_tuff"
+ },
+ "prismarine": {
+  "slab": "prismarine_slab",
+  "stairs": "prismarine_stairs",
+  "wall": "prismarine_wall",
+  "full": "prismarine"
+ },
+ "prismarine_brick": {
+  "slab": "prismarine_brick_slab",
+  "stairs": "prismarine_brick_stairs",
+  "full": "prismarine_bricks"
+ },
+ "purple": {
+  "banner": "purple_banner",
+  "bed": "purple_bed",
+  "candle": "purple_candle",
+  "carpet": "purple_carpet",
+  "concrete": "purple_concrete",
+  "concrete_powder": "purple_concrete_powder",
+  "glazed_terracotta": "purple_glazed_terracotta",
+  "shulker_box": "purple_shulker_box",
+  "stained_glass": "purple_stained_glass",
+  "stained_glass_pane": "purple_stained_glass_pane",
+  "terracotta": "purple_terracotta",
+  "wall_banner": "purple_wall_banner",
+  "wool": "purple_wool"
+ },
+ "purpur": {
+  "slab": "purpur_slab",
+  "stairs": "purpur_stairs",
+  "full": "purpur_block"
+ },
+ "quartz": {
+  "slab": "quartz_slab",
+  "stairs": "quartz_stairs",
+  "full": "quartz_block"
+ },
+ "red": {
+  "banner": "red_banner",
+  "bed": "red_bed",
+  "candle": "red_candle",
+  "carpet": "red_carpet",
+  "concrete": "red_concrete",
+  "concrete_powder": "red_concrete_powder",
+  "glazed_terracotta": "red_glazed_terracotta",
+  "shulker_box": "red_shulker_box",
+  "stained_glass": "red_stained_glass",
+  "stained_glass_pane": "red_stained_glass_pane",
+  "terracotta": "red_terracotta",
+  "wall_banner": "red_wall_banner",
+  "wool": "red_wool"
+ },
+ "red_nether_brick": {
+  "slab": "red_nether_brick_slab",
+  "stairs": "red_nether_brick_stairs",
+  "wall": "red_nether_brick_wall",
+  "full": "red_nether_bricks"
+ },
+ "red_sandstone": {
+  "slab": "red_sandstone_slab",
+  "stairs": "red_sandstone_stairs",
+  "wall": "red_sandstone_wall",
+  "full": "red_sandstone"
+ },
+ "resin_brick": {
+  "slab": "resin_brick_slab",
+  "stairs": "resin_brick_stairs",
+  "wall": "resin_brick_wall",
+  "full": "resin_bricks"
+ },
+ "sandstone": {
+  "slab": "sandstone_slab",
+  "stairs": "sandstone_stairs",
+  "wall": "sandstone_wall",
+  "full": "sandstone"
+ },
+ "smooth_quartz": {
+  "slab": "smooth_quartz_slab",
+  "stairs": "smooth_quartz_stairs",
+  "full": "smooth_quartz"
+ },
+ "smooth_red_sandstone": {
+  "slab": "smooth_red_sandstone_slab",
+  "stairs": "smooth_red_sandstone_stairs",
+  "full": "smooth_red_sandstone"
+ },
+ "smooth_sandstone": {
+  "slab": "smooth_sandstone_slab",
+  "stairs": "smooth_sandstone_stairs",
+  "full": "smooth_sandstone"
+ },
+ "smooth_stone": {
+  "slab": "smooth_stone_slab",
+  "full": "smooth_stone"
+ },
+ "spruce": {
+  "button": "spruce_button",
+  "door": "spruce_door",
+  "fence": "spruce_fence",
+  "fence_gate": "spruce_fence_gate",
+  "hanging_sign": "spruce_hanging_sign",
+  "leaves": "spruce_leaves",
+  "log": "spruce_log",
+  "planks": "spruce_planks",
+  "pressure_plate": "spruce_pressure_plate",
+  "sapling": "spruce_sapling",
+  "sign": "spruce_sign",
+  "slab": "spruce_slab",
+  "stairs": "spruce_stairs",
+  "trapdoor": "spruce_trapdoor",
+  "wall_hanging_sign": "spruce_wall_hanging_sign",
+  "wall_sign": "spruce_wall_sign",
+  "wood": "spruce_wood",
+  "stripped_log": "stripped_spruce_log",
+  "stripped_wood": "stripped_spruce_wood",
+  "full": "spruce_planks"
+ },
+ "stone": {
+  "button": "stone_button",
+  "pressure_plate": "stone_pressure_plate",
+  "slab": "stone_slab",
+  "stairs": "stone_stairs",
+  "full": "stone"
+ },
+ "stone_brick": {
+  "slab": "stone_brick_slab",
+  "stairs": "stone_brick_stairs",
+  "wall": "stone_brick_wall",
+  "full": "stone_bricks"
+ },
+ "tuff": {
+  "slab": "tuff_slab",
+  "stairs": "tuff_stairs",
+  "wall": "tuff_wall",
+  "full": "tuff"
+ },
+ "tuff_brick": {
+  "slab": "tuff_brick_slab",
+  "stairs": "tuff_brick_stairs",
+  "wall": "tuff_brick_wall",
+  "full": "tuff_bricks"
+ },
+ "warped": {
+  "button": "warped_button",
+  "door": "warped_door",
+  "fence": "warped_fence",
+  "fence_gate": "warped_fence_gate",
+  "hanging_sign": "warped_hanging_sign",
+  "wood": "warped_hyphae",
+  "planks": "warped_planks",
+  "pressure_plate": "warped_pressure_plate",
+  "sign": "warped_sign",
+  "slab": "warped_slab",
+  "stairs": "warped_stairs",
+  "log": "warped_stem",
+  "trapdoor": "warped_trapdoor",
+  "wall_hanging_sign": "warped_wall_hanging_sign",
+  "wall_sign": "warped_wall_sign",
+  "full": "warped_planks"
+ },
+ "waxed_copper": {
+  "door": "waxed_copper_door",
+  "trapdoor": "waxed_copper_trapdoor",
+  "full": "waxed_copper_block"
+ },
+ "waxed_cut_copper": {
+  "slab": "waxed_cut_copper_slab",
+  "stairs": "waxed_cut_copper_stairs",
+  "full": "waxed_cut_copper"
+ },
+ "waxed_exposed_copper": {
+  "door": "waxed_exposed_copper_door",
+  "trapdoor": "waxed_exposed_copper_trapdoor",
+  "full": "waxed_exposed_copper"
+ },
+ "waxed_exposed_cut_copper": {
+  "slab": "waxed_exposed_cut_copper_slab",
+  "stairs": "waxed_exposed_cut_copper_stairs",
+  "full": "waxed_exposed_cut_copper"
+ },
+ "waxed_oxidized_copper": {
+  "door": "waxed_oxidized_copper_door",
+  "trapdoor": "waxed_oxidized_copper_trapdoor",
+  "full": "waxed_oxidized_copper"
+ },
+ "waxed_oxidized_cut_copper": {
+  "slab": "waxed_oxidized_cut_copper_slab",
+  "stairs": "waxed_oxidized_cut_copper_stairs",
+  "full": "waxed_oxidized_cut_copper"
+ },
+ "waxed_weathered_copper": {
+  "door": "waxed_weathered_copper_door",
+  "trapdoor": "waxed_weathered_copper_trapdoor",
+  "full": "waxed_weathered_copper"
+ },
+ "waxed_weathered_cut_copper": {
+  "slab": "waxed_weathered_cut_copper_slab",
+  "stairs": "waxed_weathered_cut_copper_stairs",
+  "full": "waxed_weathered_cut_copper"
+ },
+ "weathered_copper": {
+  "door": "weathered_copper_door",
+  "trapdoor": "weathered_copper_trapdoor",
+  "full": "weathered_copper"
+ },
+ "weathered_cut_copper": {
+  "slab": "weathered_cut_copper_slab",
+  "stairs": "weathered_cut_copper_stairs",
+  "full": "weathered_cut_copper"
+ },
+ "white": {
+  "banner": "white_banner",
+  "bed": "white_bed",
+  "candle": "white_candle",
+  "carpet": "white_carpet",
+  "concrete": "white_concrete",
+  "concrete_powder": "white_concrete_powder",
+  "glazed_terracotta": "white_glazed_terracotta",
+  "shulker_box": "white_shulker_box",
+  "stained_glass": "white_stained_glass",
+  "stained_glass_pane": "white_stained_glass_pane",
+  "terracotta": "white_terracotta",
+  "wall_banner": "white_wall_banner",
+  "wool": "white_wool"
+ },
+ "yellow": {
+  "banner": "yellow_banner",
+  "bed": "yellow_bed",
+  "candle": "yellow_candle",
+  "carpet": "yellow_carpet",
+  "concrete": "yellow_concrete",
+  "concrete_powder": "yellow_concrete_powder",
+  "glazed_terracotta": "yellow_glazed_terracotta",
+  "shulker_box": "yellow_shulker_box",
+  "stained_glass": "yellow_stained_glass",
+  "stained_glass_pane": "yellow_stained_glass_pane",
+  "terracotta": "yellow_terracotta",
+  "wall_banner": "yellow_wall_banner",
+  "wool": "yellow_wool"
+ }
+}

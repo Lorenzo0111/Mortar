@@ -1,0 +1,52 @@
+{
+ "size": [
+  32,
+  13,
+  24
+ ],
+ "blocks": 2751,
+ "carved": 0,
+ "palette": 10,
+ "byBlock": [
+  {
+   "id": "birch_leaves",
+   "count": 830
+  },
+  {
+   "id": "oak_leaves",
+   "count": 660
+  },
+  {
+   "id": "spruce_leaves",
+   "count": 484
+  },
+  {
+   "id": "grass_block",
+   "count": 424
+  },
+  {
+   "id": "moss_block",
+   "count": 141
+  },
+  {
+   "id": "podzol",
+   "count": 87
+  },
+  {
+   "id": "coarse_dirt",
+   "count": 68
+  },
+  {
+   "id": "oak_log",
+   "count": 20
+  },
+  {
+   "id": "birch_log",
+   "count": 19
+  },
+  {
+   "id": "spruce_log",
+   "count": 18
+  }
+ ]
+}

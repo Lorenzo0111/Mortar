@@ -1,0 +1,72 @@
+{
+ "size": [
+  25,
+  5,
+  19
+ ],
+ "blocks": 727,
+ "carved": 0,
+ "palette": 17,
+ "byBlock": [
+  {
+   "id": "cobblestone",
+   "count": 205
+  },
+  {
+   "id": "stone_bricks",
+   "count": 160
+  },
+  {
+   "id": "spruce_fence",
+   "count": 72
+  },
+  {
+   "id": "white_wool",
+   "count": 60
+  },
+  {
+   "id": "andesite",
+   "count": 56
+  },
+  {
+   "id": "mossy_cobblestone",
+   "count": 54
+  },
+  {
+   "id": "spruce_planks",
+   "count": 18
+  },
+  {
+   "id": "blue_wool",
+   "count": 15
+  },
+  {
+   "id": "cyan_wool",
+   "count": 15
+  },
+  {
+   "id": "lime_wool",
+   "count": 15
+  },
+  {
+   "id": "orange_wool",
+   "count": 15
+  },
+  {
+   "id": "red_wool",
+   "count": 15
+  },
+  {
+   "id": "yellow_wool",
+   "count": 15
+  },
+  {
+   "id": "barrel",
+   "count": 6
+  },
+  {
+   "id": "hay_block",
+   "count": 6
+  }
+ ]
+}

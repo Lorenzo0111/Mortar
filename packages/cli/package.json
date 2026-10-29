@@ -1,0 +1,36 @@
+{
+  "name": "@mortar-build/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The mortar command: build, watch, preview and export Minecraft builds written in JSX",
+  "license": "UNLICENSED",
+  "bin": {
+    "mortar": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "mortar-src": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "templates"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@mortar-build/compiler": "workspace:*",
+    "@mortar-build/core": "workspace:*",
+    "@mortar-build/export": "workspace:*",
+    "@mortar-build/jsx": "workspace:*",
+    "@mortar-build/preview": "workspace:*",
+    "@mortar-build/registry": "workspace:*",
+    "esbuild": "^0.28.2",
+    "@mortar-build/kit-medieval": "workspace:*",
+    "@mortar-build/viewer": "workspace:*"
+  }
+}

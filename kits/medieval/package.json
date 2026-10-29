@@ -1,0 +1,21 @@
+{
+  "name": "@mortar-build/kit-medieval",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Complete medieval buildings for Mortar: houses, towers, wells, castle walls and gates",
+  "license": "UNLICENSED",
+  "exports": {
+    ".": { "mortar-src": "./src/index.tsx", "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+  },
+  "files": ["dist", "src"],
+  "scripts": { "build": "tsc -b" },
+  "peerDependencies": {
+    "@mortar-build/core": "^0.1.0",
+    "@mortar-build/jsx": "^0.1.0"
+  },
+  "devDependencies": {
+    "@mortar-build/core": "workspace:*",
+    "@mortar-build/jsx": "workspace:*",
+    "@mortar-build/registry": "workspace:*"
+  }
+}

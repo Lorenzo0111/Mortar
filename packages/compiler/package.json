@@ -1,0 +1,19 @@
+{
+  "name": "@mortar-build/compiler",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Compiles Mortar JSX builds to block maps, schematics and diagnostics",
+  "license": "UNLICENSED",
+  "exports": {
+    ".": { "mortar-src": "./src/index.ts", "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+  },
+  "files": ["dist", "src"],
+  "scripts": { "build": "tsc -b" },
+  "dependencies": {
+    "@mortar-build/core": "workspace:*",
+    "@mortar-build/export": "workspace:*",
+    "@mortar-build/jsx": "workspace:*",
+    "@mortar-build/registry": "workspace:*",
+    "esbuild": "^0.28.2"
+  }
+}

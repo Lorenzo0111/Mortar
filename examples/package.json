@@ -1,0 +1,12 @@
+{
+  "name": "@mortar-build/examples",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Example gallery; also used as test fixtures",
+  "dependencies": {
+    "@mortar-build/core": "workspace:*",
+    "@mortar-build/jsx": "workspace:*",
+    "@mortar-build/kit-medieval": "workspace:*"
+  }
+}

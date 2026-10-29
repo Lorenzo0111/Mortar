@@ -1,0 +1,75 @@
+# Mortar
+
+> JSX for Minecraft builds. Describe a structure as TSX; Mortar compiles it to a .schem file you paste with WorldEdit, plus preview images and diagnostics. Designed for AI agents first.
+
+Workflow: write build.tsx → `mortar build` (or the mortar_compile MCP tool) → fix diagnostics → `mortar preview` → `//schem load` + `//paste` in game.
+
+## Docs
+
+- [Full reference for LLMs](llms-full.txt): every primitive with props, types, defaults and an example
+- [Primitive reference](docs/reference.md)
+- [Style guide](docs/style-guide.md)
+- [Output format](docs/format.md)
+
+## Primitives
+
+### Geometry
+- <Block>: One block.
+- <Box>: A solid or hollow cuboid.
+- <Line>: A straight line of blocks between two points (3D Bresenham), both ends included.
+- <Cylinder>: A cylinder (tower bodies, columns, wells).
+- <Sphere>: A sphere.
+- <Dome>: The upper half of a sphere; `center` is the middle of its base.
+- <Cone>: A cone narrowing upwards (spires, tree tops).
+- <Polygon>: A flat polygon on one layer: irregular floors, plazas, footprints.
+- <Extrude>: A polygon footprint extruded upwards.
+- <Fill>: Conditional fill: replaces only matching blocks in a region.
+
+### Transforms
+- <Group>: Groups children, optionally offset by `at`.
+- <Translate>: Moves children by an offset.
+- <Rotate>: Rotates children around the Y axis in 90° steps.
+- <Mirror>: Mirrors children.
+- <Union>: Combines children; later children win where they overlap.
+- <Subtract>: The first child minus all the others.
+- <Intersect>: Keeps only the positions covered by every child (the first child's blocks are kept).
+
+### Layout
+- <Row>: Places children side by side along X (east), each starting where the previous one ended.
+- <Column>: Places children one after another along Z (south).
+- <Stack>: Stacks children vertically (Y), e.g.
+- <Grid>: Lays children out in a grid on the ground plane, row by row.
+- <Repeat>: Repeats children `count` times, each copy moved by `step`.
+- <Anchor>: A named point, written into the schematic's metadata.
+
+### Parts
+- <Walls>: A rectangular ring of walls with openings as children.
+- <Door>: A door in the enclosing <Walls>: carves a 2-high opening and places both door halves, facing in.
+- <Window>: Windows in the enclosing <Walls>.
+- <Roof>: A roof over a rectangular footprint.
+- <Floor>: A one-block-thick floor.
+- <Pillar>: A vertical column, with optional base and capital.
+- <Staircase>: A straight staircase.
+- <Ladder>: A ladder against a wall.
+- <Fence>: A fence around a rectangle, with optional gates.
+- <Path>: A path through a list of points.
+- <Lighting>: Places lights on a grid, skipping positions that are already occupied.
+- <Arch>: A round-topped arch around an opening: gateways, bridges, cloisters.
+
+### Themes
+- <Theme>: Provides material roles to everything inside it.
+
+### Materials
+- fam(): Shorthand for a family part: `fam("spruce", "stairs")`.
+- block(): A block with states: `block("oak_log", { axis: "x" })`.
+- pattern(): A weighted, seeded mix of materials.
+- gradient(): Changes material along an axis, e.g.
+- checker(): Alternates two materials in a 3D checkerboard with cells of `size`.
+
+### kit-medieval
+- <House>: A timber-framed house with a stone foundation, windows on every side, a roof, a front door with a
+step, interior lighting and (optionally) a chimney and furniture.
+- <Tower>: A round tower with a door, arrow slits, internal floors and a cone or battlement top.
+- <Well>: A village well: stone rim, water, four posts and a small roof.
+- <CastleWall>: A thick castle wall with a walkway and battlements.
+- <Gate>: A gatehouse: a wall section with an arched opening, flanked by towers.

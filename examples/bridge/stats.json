@@ -1,0 +1,36 @@
+{
+ "size": [
+  24,
+  8,
+  5
+ ],
+ "blocks": 502,
+ "carved": 280,
+ "palette": 12,
+ "byBlock": [
+  {
+   "id": "stone_bricks",
+   "count": 209
+  },
+  {
+   "id": "stone_brick_slab",
+   "count": 120
+  },
+  {
+   "id": "mossy_stone_bricks",
+   "count": 74
+  },
+  {
+   "id": "stone_brick_wall",
+   "count": 54
+  },
+  {
+   "id": "cracked_stone_bricks",
+   "count": 37
+  },
+  {
+   "id": "lantern",
+   "count": 8
+  }
+ ]
+}

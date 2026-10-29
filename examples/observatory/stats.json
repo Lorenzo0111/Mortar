@@ -1,0 +1,60 @@
+{
+ "size": [
+  14,
+  15,
+  14
+ ],
+ "blocks": 855,
+ "carved": 15,
+ "palette": 19,
+ "byBlock": [
+  {
+   "id": "stone_bricks",
+   "count": 202
+  },
+  {
+   "id": "light_blue_stained_glass",
+   "count": 181
+  },
+  {
+   "id": "spruce_planks",
+   "count": 169
+  },
+  {
+   "id": "polished_andesite",
+   "count": 121
+  },
+  {
+   "id": "spruce_log",
+   "count": 106
+  },
+  {
+   "id": "glass_pane",
+   "count": 21
+  },
+  {
+   "id": "cracked_stone_bricks",
+   "count": 18
+  },
+  {
+   "id": "mossy_stone_bricks",
+   "count": 11
+  },
+  {
+   "id": "lantern",
+   "count": 9
+  },
+  {
+   "id": "cobblestone",
+   "count": 8
+  },
+  {
+   "id": "stone_brick_stairs",
+   "count": 5
+  },
+  {
+   "id": "spruce_door",
+   "count": 4
+  }
+ ]
+}

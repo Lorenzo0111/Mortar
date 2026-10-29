@@ -1,0 +1,52 @@
+{
+ "size": [
+  11,
+  9,
+  9
+ ],
+ "blocks": 302,
+ "carved": 0,
+ "palette": 15,
+ "byBlock": [
+  {
+   "id": "dark_oak_stairs",
+   "count": 88
+  },
+  {
+   "id": "spruce_log",
+   "count": 63
+  },
+  {
+   "id": "spruce_planks",
+   "count": 53
+  },
+  {
+   "id": "cobblestone",
+   "count": 50
+  },
+  {
+   "id": "mossy_cobblestone",
+   "count": 13
+  },
+  {
+   "id": "glass_pane",
+   "count": 12
+  },
+  {
+   "id": "dark_oak_slab",
+   "count": 11
+  },
+  {
+   "id": "spruce_trapdoor",
+   "count": 8
+  },
+  {
+   "id": "lantern",
+   "count": 2
+  },
+  {
+   "id": "spruce_door",
+   "count": 2
+  }
+ ]
+}

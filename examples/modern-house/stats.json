@@ -1,0 +1,44 @@
+{
+ "size": [
+  17,
+  10,
+  11
+ ],
+ "blocks": 722,
+ "carved": 0,
+ "palette": 14,
+ "byBlock": [
+  {
+   "id": "polished_andesite",
+   "count": 347
+  },
+  {
+   "id": "white_concrete",
+   "count": 166
+  },
+  {
+   "id": "polished_andesite_slab",
+   "count": 92
+  },
+  {
+   "id": "glass_pane",
+   "count": 87
+  },
+  {
+   "id": "light_gray_concrete",
+   "count": 16
+  },
+  {
+   "id": "smooth_quartz_slab",
+   "count": 7
+  },
+  {
+   "id": "birch_door",
+   "count": 4
+  },
+  {
+   "id": "sea_lantern",
+   "count": 3
+  }
+ ]
+}

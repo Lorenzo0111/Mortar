@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: watchtower-litematica
+expected_outcome: |
+  A round stone watchtower about 7 wide and 20 tall with battlements, ground door, inside ladder and rocky base, exported as .litematic with a preview image and a material list.

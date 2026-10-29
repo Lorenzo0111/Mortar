@@ -1,0 +1,35 @@
+{
+  "name": "@mortar-build/mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "MCP server for Mortar: lets agents compile, preview and export Minecraft builds",
+  "license": "UNLICENSED",
+  "bin": {
+    "mortar-mcp": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "mortar-src": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "@mortar-build/cli": "workspace:*",
+    "@mortar-build/compiler": "workspace:*",
+    "@mortar-build/core": "workspace:*",
+    "@mortar-build/export": "workspace:*",
+    "@mortar-build/preview": "workspace:*",
+    "@mortar-build/registry": "workspace:*",
+    "zod": "^4.6.7",
+    "@mortar-build/kit-medieval": "workspace:*"
+  }
+}
