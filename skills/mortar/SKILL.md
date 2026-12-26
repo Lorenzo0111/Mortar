@@ -20,6 +20,7 @@ Use the first that works:
 
 1. **MCP tools** `mortar_compile`, `mortar_preview`, `mortar_export`, `mortar_blocks`, `mortar_docs`.
    Pass the TSX as `source`; compile returns a `handle` for preview/export. Preview returns images you can look at.
+   The server is `npx -y @mortar-build/mcp` (stdio), if the user wants to add it to their client.
 2. **The CLI**: `mortar` on PATH, `npx @mortar-build/cli`, or inside the Mortar repository `pnpm mortar` (run
    `pnpm install && pnpm build` first if `packages/cli/dist` is missing).
    - `mortar build <file> --report json` → diagnostics, stats and output path as JSON

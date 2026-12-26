@@ -66,14 +66,13 @@
       <section id="home">
         <div class="note wide">
           <h2>Bring one home</h2>
-          <p>Mortar isn’t on npm yet, so clone it. You need Node 20.19 or newer and pnpm.</p>
-          <pre><code>git clone https://github.com/Lorenzo0111/Mortar
-cd Mortar
-pnpm install
-pnpm build
-pnpm mortar build examples/lighthouse/build.tsx</code></pre>
-          <p>Then <code>//schem load lighthouse</code> and <code>//paste</code>. It also exports for Litematica, structure blocks and vanilla datapacks.</p>
-          <p class="links"><a href="https://github.com/Lorenzo0111/Mortar">Mortar on GitHub</a> <a href="https://github.com/Lorenzo0111/Mortar/blob/main/docs/reference.md">Reference</a></p>
+          <p>Install the command from npm and start with a cottage. You need Node 20.19 or newer.</p>
+          <pre><code>npm install -g @mortar-build/cli
+mortar init cottage
+cd cottage
+mortar build</code></pre>
+          <p>Then <code>//schem load cottage</code> and <code>//paste</code>. It also exports for Litematica, structure blocks and vanilla datapacks.</p>
+          <p class="links"><a href="https://github.com/Lorenzo0111/Mortar">Mortar on GitHub</a> <a href="https://www.npmjs.com/package/@mortar-build/cli">npm</a> <a href="https://github.com/Lorenzo0111/Mortar/blob/main/docs/reference.md">Reference</a></p>
           <p class="legal">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Block models and textures by Mojang.</p>
         </div>
       </section>
