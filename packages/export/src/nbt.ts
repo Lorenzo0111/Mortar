@@ -58,7 +58,11 @@ export function fromJson(value: unknown): Tag {
   throw new TypeError(`cannot convert ${String(value)} to NBT`);
 }
 
+const encoder = new TextEncoder();
+
 class Writer {
+  /** Encoded compound keys: the same few names repeat for every block. */
+  private keys = new Map<string, Uint8Array>();
   private buf = new Uint8Array(1024);
   private view = new DataView(this.buf.buffer);
   private pos = 0;
@@ -80,7 +84,17 @@ class Writer {
   f32(v: number) { this.ensure(4); this.view.setFloat32(this.pos, v); this.pos += 4; }
   f64(v: number) { this.ensure(8); this.view.setFloat64(this.pos, v); this.pos += 8; }
   bytes(b: Uint8Array) { this.ensure(b.length); this.buf.set(b, this.pos); this.pos += b.length; }
-  str(s: string) { const b = new TextEncoder().encode(s); this.u16(b.length); this.bytes(b); }
+  str(s: string) { this.encoded(encoder.encode(s)); }
+  key(s: string) {
+    let b = this.keys.get(s);
+    if (!b) this.keys.set(s, (b = encoder.encode(s)));
+    this.encoded(b);
+  }
+  private encoded(b: Uint8Array) {
+    if (b.length > 0xffff) throw new RangeError(`NBT strings are limited to 65535 bytes, got ${b.length}`);
+    this.u16(b.length);
+    this.bytes(b);
+  }
   result() { return this.buf.slice(0, this.pos); }
 }
 
@@ -102,7 +116,7 @@ function writePayload(w: Writer, tag: Tag): void {
     case "compound":
       for (const [name, child] of Object.entries(tag.value)) {
         w.u8(IDS[child.type]);
-        w.str(name);
+        w.key(name);
         writePayload(w, child);
       }
       return w.u8(0);

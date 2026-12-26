@@ -20,16 +20,17 @@
     "mcp": "node packages/mcp/dist/cli.js"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
-    "typescript": "~6.0.3",
-    "vitest": "^5.0.5",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@mortar-build/cli": "workspace:*",
     "@mortar-build/compiler": "workspace:*",
+    "@mortar-build/core": "workspace:*",
+    "@mortar-build/export": "workspace:*",
+    "@mortar-build/jsx": "workspace:*",
     "@mortar-build/preview": "workspace:*",
     "@mortar-build/registry": "workspace:*",
-    "@mortar-build/export": "workspace:*",
-    "@mortar-build/cli": "workspace:*",
-    "@mortar-build/core": "workspace:*",
-    "@mortar-build/jsx": "workspace:*",
-    "@modelcontextprotocol/sdk": "^1.32.1"
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   }
 }

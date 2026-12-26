@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -28,14 +28,18 @@ jobs:
       - run: pnpm build
       - name: Check for a new release
         id: check
-        run: node tools/datagen/dist/cli.js --check || true
+        run: |
+          # Exit code 1 means a newer release exists; anything higher is a real failure.
+          node tools/datagen/dist/cli.js --check || [ $? -eq 1 ]
       - name: Generate registry data
         if: steps.check.outputs.version != ''
         id: gen
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
         run: |
           set +e
-          node tools/datagen/dist/cli.js "${{ steps.check.outputs.version }}" --strict | tee datagen.log
-          code=${PIPESTATUS[0]}
+          node tools/datagen/dist/cli.js "$VERSION" --strict
+          code=$?
           if [ "$code" = "2" ]; then echo "attention=true" >> "$GITHUB_OUTPUT"; elif [ "$code" != "0" ]; then exit "$code"; fi
       - name: Rebuild, regenerate docs and example goldens, test
         if: steps.check.outputs.version != ''
@@ -44,7 +48,7 @@ jobs:
           pnpm run docs
           pnpm run examples
           pnpm test
-      - uses: peter-evans/create-pull-request@v8
+      - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
         if: steps.check.outputs.version != ''
         with:
           branch: registry/${{ steps.check.outputs.version }}

@@ -1,3 +1,6 @@
+import { mkdirSync, mkdtempSync, realpathSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { Block, Box, Group, Mirror, Rotate } from "@mortar-build/core";
 import { blockAt, toJsonDump } from "@mortar-build/export";
@@ -21,7 +24,7 @@ function blocks(r: CompileResult): string[] {
 }
 
 describe("compile", () => {
-  it("builds the Phase 0 target: a hollow box with a correctly facing door", async () => {
+  it("builds a hollow box with a correctly facing door", async () => {
     const r = await build(`export default () => (
       <Walls size={[5, 5]} height={3} material="stone_bricks" corners={false}>
         <Door side="front" material="oak" />
@@ -34,6 +37,22 @@ describe("compile", () => {
     expect(lower).toMatchObject({ id: "oak_door", props: { facing: "north", half: "lower" } });
     expect(upper).toMatchObject({ id: "oak_door", props: { facing: "north", half: "upper" } });
     expect(r.stats.blocks).toBe(16 * 3);
+  });
+
+  it("rejects builds whose bounding box is too large to export", async () => {
+    const r = await build(`export default () => <><Block at={[-60000, 0, -60000]} id="stone" /><Block at={[60000, 0, 60000]} id="stone" /></>;`);
+    expect(r.ok).toBe(false);
+    expect(r.diagnostics.map((d) => d.code)).toContain("too-large");
+  });
+
+  it("locates errors in folders with special characters", async () => {
+    const cwd = realpathSync(mkdtempSync(join(tmpdir(), "mortar-")));
+    const dir = join(cwd, "my builds #1 100%20");
+    mkdirSync(dir);
+    writeFileSync(join(dir, "bad.tsx"), `export function Bad(): never {\n  throw new Error("boom");\n}\n`);
+    writeFileSync(join(dir, "build.tsx"), `import { Bad } from "./bad";\nexport default () => <Bad />;\n`);
+    const r = await compileBuild({ path: join(dir, "build.tsx"), cwd });
+    expect(r.diagnostics[0]!.loc).toMatchObject({ file: join("my builds #1 100%20", "bad.tsx"), line: 2 });
   });
 
   it("is deterministic", async () => {

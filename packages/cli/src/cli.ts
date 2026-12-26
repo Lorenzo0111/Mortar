@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawn } from "node:child_process";
-import { watch as fsWatch, type FSWatcher } from "node:fs";
+import { existsSync, watch as fsWatch, type FSWatcher } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -8,7 +8,7 @@ import { compileBuild, formatDiagnostic, type FileCompileResult } from "@mortar-
 import { exportAs, FORMAT_EXTENSIONS, FORMATS, type ExportFormat, type FillEmpty } from "@mortar-build/export";
 import { renderPng, VIEWS, type View } from "@mortar-build/preview";
 import { availableVersions, loadRegistry, type Horizontal } from "@mortar-build/registry";
-import { startViewer, type ViewerInput } from "@mortar-build/viewer";
+import { startViewer, type Viewer, type ViewerInput } from "@mortar-build/viewer";
 import { buildName, loadConfig, type MortarConfig } from "./config.js";
 import { init, TEMPLATE_NAMES } from "./init.js";
 import { bold, dim, formatStats, green, printDiagnostics, red, summary } from "./output.js";
@@ -81,6 +81,15 @@ function oneOf<T extends string>(name: string, value: string | undefined, allowe
   return value as T;
 }
 
+function integer(name: string, value: string | boolean | undefined, min = -Infinity, max = Infinity): number | undefined {
+  if (value === undefined) return undefined;
+  const n = Number(value);
+  if (value === "" || !Number.isInteger(n) || n < min || n > max) {
+    throw new UsageError(`--${name} must be a whole number${Number.isFinite(min) ? ` from ${min} to ${max}` : ""} (got "${value}")`);
+  }
+  return n;
+}
+
 interface Context {
   cwd: string;
   config: MortarConfig;
@@ -98,8 +107,7 @@ async function context(values: Values, file: string | undefined): Promise<Contex
 
 async function compileWith(ctx: Context): Promise<FileCompileResult> {
   const v = ctx.values;
-  const seed = v.seed !== undefined ? Number(v.seed) : ctx.config.seed;
-  if (seed !== undefined && !Number.isInteger(seed)) throw new UsageError("--seed must be an integer");
+  const seed = integer("seed", v.seed) ?? ctx.config.seed;
   return compileBuild({ path: ctx.file, cwd: ctx.cwd }, {
     mc: (v.mc as string | undefined) ?? ctx.config.mc,
     seed,
@@ -149,25 +157,58 @@ async function cmdBuild(ctx: Context, format: ExportFormat): Promise<number> {
   return result.ok ? 0 : 1;
 }
 
-/** Calls `onChange` (debounced) when any of the build's files change; re-arms on each call to `watchFiles`. */
-function fileWatcher(onChange: () => void) {
-  let watchers: FSWatcher[] = [];
+/**
+ * Calls `onChange` (debounced) when any of the build's files change. Call the result after each build with the
+ * files it used. Directories are watched rather than files, so editors that save by renaming are picked up too.
+ */
+function fileWatcher(ctx: Context, onChange: () => Promise<void>) {
+  const entry = resolve(ctx.cwd, ctx.file);
+  const watchers = new Map<string, FSWatcher>();
+  let files = new Set<string>();
   let timer: NodeJS.Timeout | undefined;
-  return (files: string[]) => {
-    for (const w of watchers) w.close();
-    watchers = files.map((f) => fsWatch(f, () => {
-      clearTimeout(timer);
-      timer = setTimeout(onChange, 80);
-    }));
+  let running = false;
+  let pending = false;
+  const run = async () => {
+    if (running) {
+      pending = true;
+      return;
+    }
+    running = true;
+    do {
+      pending = false;
+      await onChange().catch((e: unknown) => void process.stderr.write(red(e instanceof Error ? e.message : String(e)) + "\n"));
+    } while (pending);
+    running = false;
+  };
+  return (result: FileCompileResult) => {
+    // A build that doesn't bundle reports no files: keep the known ones, plus wherever the errors are.
+    files = result.files.length
+      ? new Set(result.files)
+      : new Set([...files, entry, ...result.diagnostics.flatMap((d) => (d.loc ? [resolve(ctx.cwd, d.loc.file)] : []))]);
+    const dirs = new Set([...files].map((f) => dirname(f)));
+    for (const [dir, w] of watchers) {
+      if (dirs.has(dir)) continue;
+      w.close();
+      watchers.delete(dir);
+    }
+    for (const dir of dirs) {
+      if (watchers.has(dir) || !existsSync(dir)) continue;
+      watchers.set(dir, fsWatch(dir, (_, name) => {
+        if (name !== null && !files.has(join(dir, name))) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => void run(), 80);
+      }));
+    }
   };
 }
 
 async function cmdViewer(ctx: Context): Promise<number> {
   const v = ctx.values;
-  const watch = fileWatcher(() => void viewer.refresh().catch((e) => process.stderr.write(red(String(e)) + "\n")));
+  let viewer: Viewer | undefined;
+  const watch = fileWatcher(ctx, async () => viewer?.refresh());
   const build = async (): Promise<ViewerInput> => {
     const result = await compileWith(ctx);
-    watch(result.files.length ? result.files : [resolve(ctx.cwd, ctx.file)]);
+    watch(result);
     printDiagnostics(result.diagnostics);
     process.stderr.write(dim(`[${new Date().toLocaleTimeString()}] ${result.ok ? "built" : "failed"} ${ctx.file}: ${summary(result.diagnostics)}\n`));
     return {
@@ -180,7 +221,7 @@ async function cmdViewer(ctx: Context): Promise<number> {
       cwd: ctx.cwd,
     };
   };
-  const viewer = await startViewer({ build, port: v.port !== undefined ? Number(v.port) : undefined });
+  viewer = await startViewer({ build, port: integer("port", v.port, 0, 65535) });
   process.stderr.write(`${green("✓")} viewer at ${bold(viewer.url)}  ${dim("(rebuilds on save; Ctrl+C to stop)")}\n`);
   if (!v["no-open"]) {
     const opener = process.platform === "darwin" ? "open" : process.platform === "win32" ? "explorer" : "xdg-open";
@@ -198,8 +239,8 @@ async function cmdPreview(ctx: Context): Promise<number> {
     return 1;
   }
   const views = ((v.views as string | undefined) ?? "iso").split(",").map((s) => oneOf<View>("views", s.trim(), VIEWS)!);
-  const size = v.size !== undefined ? Number(v.size) : 640;
-  const png = renderPng(result.toStructure(), loadRegistry(result.mc), views, { size, y: v.y !== undefined ? Number(v.y) : undefined });
+  const size = integer("size", v.size, 64, 8192) ?? 640;
+  const png = renderPng(result.toStructure(), loadRegistry(result.mc), views, { size, y: integer("y", v.y) });
   const target = (v.png as string | undefined) ?? join(outputDir(ctx), `${buildName(ctx.file)}.png`);
   await mkdir(dirname(resolve(target)), { recursive: true });
   await writeFile(target, png);
@@ -208,30 +249,15 @@ async function cmdPreview(ctx: Context): Promise<number> {
 }
 
 async function cmdWatch(ctx: Context): Promise<number> {
-  let watchers: FSWatcher[] = [];
-  let timer: NodeJS.Timeout | undefined;
-  let running = false;
   const run = async () => {
-    if (running) return;
-    running = true;
-    try {
-      process.stderr.write(dim(`\n[${new Date().toLocaleTimeString()}] building ${ctx.file}\n`));
-      const result = await compileWith(ctx);
-      const outputs = result.ok ? await writeOutputs(ctx, result, "schem") : [];
-      report(result, outputs, false);
-      if (result.ok) process.stderr.write(dim(`in game: //schem load ${buildName(ctx.file)}  then  //paste\n`));
-      const files = result.files.length ? result.files : [resolve(ctx.cwd, ctx.file)];
-      for (const w of watchers) w.close();
-      watchers = files.map((f) => fsWatch(f, () => {
-        clearTimeout(timer);
-        timer = setTimeout(() => void run(), 80);
-      }));
-    } catch (e) {
-      process.stderr.write(red(String(e instanceof Error ? e.message : e)) + "\n");
-    } finally {
-      running = false;
-    }
+    process.stderr.write(dim(`\n[${new Date().toLocaleTimeString()}] building ${ctx.file}\n`));
+    const result = await compileWith(ctx);
+    watch(result);
+    const outputs = result.ok ? await writeOutputs(ctx, result, "schem") : [];
+    report(result, outputs, false);
+    if (result.ok) process.stderr.write(dim(`in game: //schem load ${buildName(ctx.file)}  then  //paste\n`));
   };
+  const watch = fileWatcher(ctx, run);
   await run();
   process.stderr.write(dim("watching for changes (Ctrl+C to stop)\n"));
   return new Promise<number>(() => {});
@@ -285,6 +311,8 @@ async function main(argv: string[]): Promise<number> {
     process.stdout.write(HELP);
     return values.help ? 0 : 1;
   }
+  // stdout carries the report, so anything the build logs has to go to stderr.
+  if (oneOf("report", values.report as string | undefined, ["json"])) console.log = console.info = console.debug = console.error;
   switch (command) {
     case "init": {
       const dir = args[0] ?? ".";

@@ -1,4 +1,4 @@
-import { relative } from "node:path";
+import { isAbsolute, relative, resolve } from "node:path";
 import type { SourceLocation } from "@mortar-build/jsx";
 
 const B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -46,12 +46,13 @@ export class SourceMapper {
 
   constructor(map: { sources: string[]; mappings: string }, private bundleName: string, private cwd: string, mapDir: string) {
     this.lines = decodeMappings(map.mappings);
-    this.sources = map.sources.map((s) => relative(cwd, new URL(s, `file://${mapDir}/`).pathname) || s);
+    // esbuild writes sources relative to the map, with reserved characters percent-encoded.
+    this.sources = map.sources.map((s) => relative(cwd, resolve(mapDir, decodeURIComponent(s))) || s);
   }
 
   /** Normalizes a JSX source location (already in original coordinates) to a cwd-relative path. */
   original(loc: SourceLocation): SourceLocation {
-    const file = loc.file.startsWith("/") ? relative(this.cwd, loc.file) : loc.file;
+    const file = isAbsolute(loc.file) ? relative(this.cwd, loc.file) : loc.file;
     return { file, line: loc.line, column: loc.column };
   }
 

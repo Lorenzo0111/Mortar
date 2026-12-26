@@ -2,6 +2,7 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { describe, expect, it } from "vitest";
 import { readSchem } from "@mortar-build/export";
@@ -42,6 +43,24 @@ describe("MCP server", () => {
     expect((blocks.content as Content[])[0]!.text).toContain("hanging=");
     const docs = await client.callTool({ name: "mortar_docs", arguments: { topic: "Walls" } });
     expect((docs.content as Content[])[0]!.text).toContain("### <Walls>");
+    await client.close();
+  });
+
+  it("does not present compiling as read-only", async () => {
+    const client = await connect(tmpdir());
+    const compile = (await client.listTools()).tools.find((t) => t.name === "mortar_compile")!;
+    expect(compile.annotations?.readOnlyHint).toBe(false);
+    await client.close();
+  });
+
+  it("keeps build logs out of the stdio protocol", async () => {
+    const errors: Error[] = [];
+    const client = new Client({ name: "test", version: "0" });
+    client.onerror = (e) => errors.push(e);
+    await client.connect(new StdioClientTransport({ command: process.execPath, args: [join(import.meta.dirname, "..", "dist", "cli.js")], stderr: "ignore" }));
+    const r = await client.callTool({ name: "mortar_compile", arguments: { source: `import { Box } from "@mortar-build/core";\nconsole.log("noise");\nexport default () => <Box size={[2, 2, 2]} material="stone" />;` } });
+    expect((r.content as Content[])[0]!.text).toContain("ok: true");
+    expect(errors).toEqual([]);
     await client.close();
   });
 

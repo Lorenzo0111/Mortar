@@ -6,5 +6,6 @@ dist/
 examples/**/*.schem
 !examples/**/expected/*
 coverage/
-skills/mortar-workspace/
-brag-output/
+
+# landing page: compiled from examples/ on every site build
+site/public/generated/

@@ -16,8 +16,7 @@
   },
   "files": [
     "dist",
-    "src",
-    "templates"
+    "src"
   ],
   "scripts": {
     "build": "tsc -b"

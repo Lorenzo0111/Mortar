@@ -1,6 +1,6 @@
 import { Box, Walls, Door, Floor } from "@mortar-build/core";
 
-/** Phase 0 target: a hollow stone box with a correctly facing oak door in the front (south) wall. */
+/** The smallest useful build: a hollow stone box with a correctly facing oak door in the front (south) wall. */
 export default function HollowBox() {
   return (
     <>

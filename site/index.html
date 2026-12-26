@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mortar: JSX for Minecraft builds</title>
+    <meta name="description" content="Fly over an island where every building is a TSX file. Edit the code, watch the building change, and take the .schem into your own world." />
+    <meta name="theme-color" content="#24143b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mortar: JSX for Minecraft builds" />
+    <meta property="og:description" content="Describe a structure in TSX. Get a .schem you can paste." />
+    <meta property="og:url" content="https://lorenzo0111.github.io/Mortar/" />
+    <meta property="og:image" content="https://lorenzo0111.github.io/Mortar/generated/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="../branding/mortar-icon.svg" />
+    <link rel="stylesheet" href="./src/style.css" />
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <div id="world" aria-hidden="true"></div>
+    <p id="tip" hidden></p>
+    <header id="top">
+      <a class="brand" href="#"><svg viewBox="60 116 392 280" aria-hidden="true"><defs><clipPath id="mark-l"><rect x="0" y="0" width="250.0" height="512"/></clipPath><clipPath id="mark-r"><rect x="262.0" y="0" width="512" height="512"/></clipPath></defs><g clip-path="url(#mark-l)"><path d="M286.8 229.0 A108 108 0 0 0 269.8 176.5 L219.4 213.0 A46 46 0 0 1 224.6 229.0 Z" fill="currentColor"/><path d="M262.7 166.8 A108 108 0 0 0 218.0 134.3 L198.8 193.5 A46 46 0 0 1 212.4 203.3 Z" fill="currentColor"/><path d="M206.6 130.6 A108 108 0 0 0 151.4 130.6 L170.6 189.8 A46 46 0 0 1 187.4 189.8 Z" fill="currentColor"/><path d="M140.0 134.3 A108 108 0 0 0 95.3 166.8 L145.6 203.3 A46 46 0 0 1 159.2 193.5 Z" fill="currentColor"/><path d="M88.2 176.5 A108 108 0 0 0 71.2 229.0 L133.4 229.0 A46 46 0 0 1 138.6 213.0 Z" fill="currentColor"/></g><g clip-path="url(#mark-r)"><path d="M440.8 229.0 A108 108 0 0 0 423.8 176.5 L373.4 213.0 A46 46 0 0 1 378.6 229.0 Z" fill="currentColor"/><path d="M416.7 166.8 A108 108 0 0 0 372.0 134.3 L352.8 193.5 A46 46 0 0 1 366.4 203.3 Z" fill="currentColor"/><path d="M360.6 130.6 A108 108 0 0 0 305.4 130.6 L324.6 189.8 A46 46 0 0 1 341.4 189.8 Z" fill="#E8603C"/><path d="M294.0 134.3 A108 108 0 0 0 249.3 166.8 L299.6 203.3 A46 46 0 0 1 313.2 193.5 Z" fill="currentColor"/><path d="M242.2 176.5 A108 108 0 0 0 225.2 229.0 L287.4 229.0 A46 46 0 0 1 292.6 213.0 Z" fill="currentColor"/></g><rect x="71.0" y="247.0" width="62.0" height="63.0" rx="6.0" fill="currentColor"/><rect x="71.0" y="322.0" width="62.0" height="63.0" rx="6.0" fill="currentColor"/><rect x="225.0" y="247.0" width="62.0" height="63.0" rx="6.0" fill="currentColor"/><rect x="225.0" y="322.0" width="62.0" height="63.0" rx="6.0" fill="currentColor"/><rect x="379.0" y="247.0" width="62.0" height="63.0" rx="6.0" fill="currentColor"/><rect x="379.0" y="322.0" width="62.0" height="63.0" rx="6.0" fill="currentColor"/></svg>mortar</a>
+      <nav aria-label="Main"><a href="#home">Install</a><a href="https://github.com/Lorenzo0111/Mortar">GitHub</a></nav>
+    </header>
+    <main>
+      <section class="open">
+        <h1>This island is written in JSX</h1>
+        <p>Every building on it is a TSX file. Change the code and Mortar rebuilds it right here, then paste the result into your own world.</p>
+        <button type="button" data-edit="cottage">Edit the cottage</button>
+        <p id="loading" role="status">Building the island</p>
+      </section>
+      <section>
+        <div class="note">
+          <h2>A village in one small file</h2>
+          <p>House, Tower and Well are components with props, so another house is one more line.</p>
+          <button type="button" data-edit="village">Edit the village</button>
+        </div>
+      </section>
+      <section class="right">
+        <div class="note">
+          <h2>Walls that check themselves</h2>
+          <p>Mortar knows every block in the version you target. A wrong name stops the build and tells you the right one. A torch with nothing behind it gets a warning before you paste.</p>
+          <button type="button" data-edit="castle">Edit the castle</button>
+        </div>
+      </section>
+      <section>
+        <div class="note">
+          <h2>Six stripes, one loop</h2>
+          <pre><code>&lt;Repeat count={6} step={[0, 3, 0]}&gt;
+  {(i) =&gt; &lt;Cylinder
+    radius={4.5 - i * 0.3}
+    material={stripes(i * 3)} … /&gt;}
+&lt;/Repeat&gt;</code></pre>
+          <p>Loops, functions and variables all work, because a build is ordinary TypeScript.</p>
+          <button type="button" data-edit="lighthouse">Edit the lighthouse</button>
+        </div>
+      </section>
+      <section class="right">
+        <div class="note">
+          <h2>Agents can build here too</h2>
+          <p>The MCP server lets an agent write a build, compile it, look at the render and correct itself. Pagodas included.</p>
+          <button type="button" data-edit="pagoda">Edit the pagoda</button>
+        </div>
+      </section>
+      <section id="home">
+        <div class="note wide">
+          <h2>Bring one home</h2>
+          <p>Mortar isn’t on npm yet, so clone it. You need Node 20.19 or newer and pnpm.</p>
+          <pre><code>git clone https://github.com/Lorenzo0111/Mortar
+cd Mortar
+pnpm install
+pnpm build
+pnpm mortar build examples/lighthouse/build.tsx</code></pre>
+          <p>Then <code>//schem load lighthouse</code> and <code>//paste</code>. It also exports for Litematica, structure blocks and vanilla datapacks.</p>
+          <p class="links"><a href="https://github.com/Lorenzo0111/Mortar">Mortar on GitHub</a> <a href="https://github.com/Lorenzo0111/Mortar/blob/main/docs/reference.md">Reference</a></p>
+          <p class="legal">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Block models and textures by Mojang.</p>
+        </div>
+      </section>
+    </main>
+    <div class="clock">
+      <label for="time">Time of day</label>
+      <input id="time" type="range" min="0" max="24" step="0.05" value="17.2" />
+      <output id="hour" for="time">17:12</output>
+    </div>
+
+    <aside id="desk" aria-label="Build editor" hidden>
+      <div class="bar">
+        <label>Editing <select id="which"></select></label>
+        <button type="button" id="close">Back<span class="wide"> to the island</span></button>
+      </div>
+      <div id="code"></div>
+      <div id="report" role="status"></div>
+      <div class="bar end">
+        <button type="button" id="download" class="main">Download .schem</button>
+        <button type="button" id="copy">Copy code</button>
+        <button type="button" id="reset">Start over</button>
+      </div>
+    </aside>
+  </body>
+</html>

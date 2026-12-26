@@ -2,13 +2,13 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="branding/mortar-logo-dark.svg" />
-  <img src="branding/mortar-logo.svg" alt="Mortar" width="520" />
+  <img src="branding/mortar-logo.svg" alt="Mortar" width="420" />
 </picture>
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-26.3%20·%201.21.4-%2362B47A?style=for-the-badge&logo=minecraft&logoColor=white)](#-minecraft-versions)
 [![WorldEdit](https://img.shields.io/badge/WorldEdit-.schem-%23E8754A?style=for-the-badge)](docs/format.md)
 [![TypeScript](https://img.shields.io/badge/TypeScript-TSX-%233178C6?style=for-the-badge&logo=typescript&logoColor=white)](docs/reference.md)
-[![MCP](https://img.shields.io/badge/MCP-agent%20ready-%232DD4BF?style=for-the-badge&logo=anthropic&logoColor=white)](#-for-ai-agents)
+[![MCP](https://img.shields.io/badge/MCP-agent%20ready-%232DD4BF?style=for-the-badge&logo=modelcontextprotocol&logoColor=white)](#-for-ai-agents)
 
 **JSX for Minecraft builds.**<br />
 Describe a structure as code, get a `.schem` you can `//paste`, with previews and errors that tell you the fix.
@@ -125,9 +125,14 @@ them something they can read or see.
 - **Agent skill** - [`skills/mortar`](skills/mortar/SKILL.md) teaches the write → compile → preview → export loop
 - **`llms.txt`** - [`llms.txt`](llms.txt) and [`llms-full.txt`](llms-full.txt), generated from the types so they never drift
 
-```bash
-claude mcp add mortar -- node /path/to/mortar/packages/mcp/dist/cli.js
+Any MCP client works; the server runs over stdio:
+
+```json
+{ "mcpServers": { "mortar": { "command": "node", "args": ["/path/to/mortar/packages/mcp/dist/cli.js"] } } }
 ```
+
+> **Security:** a build is ordinary code. Compiling one, from the CLI or through `mortar_compile`, runs it with
+> your user's permissions and no sandbox, so only compile builds you trust.
 
 ---
 
@@ -211,8 +216,9 @@ inclusive, like `/fill`; sizes are block counts.
 pnpm install
 pnpm build           # compile every package
 pnpm test            # unit, property, golden and visual-regression tests
-pnpm run docs       # regenerate the reference and llms.txt
-pnpm run examples   # regenerate example previews and stats
+pnpm run docs        # regenerate the reference and llms.txt
+pnpm run examples    # regenerate example previews and stats
+pnpm --filter @mortar-build/site dev   # landing page (site/), after pnpm build
 ```
 
 Requires Node 20.19+. Running `datagen` also needs Java (25 for Minecraft 26.3).

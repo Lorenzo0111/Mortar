@@ -1,6 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { runInThisContext } from "node:vm";
 import { build } from "esbuild";
 import type { FillEmpty } from "@mortar-build/export";
 
@@ -24,6 +26,16 @@ export function defineConfig(config: MortarConfig): MortarConfig {
   return config;
 }
 
+/** Runs a bundled config. `defineConfig` is supplied here, so the CLI doesn't have to be installed next to it. */
+function evaluate(code: string, path: string): MortarConfig {
+  const require = createRequire(path);
+  const module = { exports: {} as { default?: MortarConfig } };
+  const fn = runInThisContext(`(function (require, module, exports) {${code}\n})`, { filename: path }) as (...args: unknown[]) => void;
+  fn((id: string): unknown => (id === "@mortar-build/cli" ? { defineConfig } : require(id)), module, module.exports);
+  if (!module.exports.default) throw new Error(`${path} has no default export`);
+  return module.exports.default;
+}
+
 /** Finds and loads the nearest config file, walking up from `cwd`. */
 export async function loadConfig(cwd: string): Promise<{ config: MortarConfig; dir: string }> {
   let dir = resolve(cwd);
@@ -33,9 +45,8 @@ export async function loadConfig(cwd: string): Promise<{ config: MortarConfig; d
       if (!existsSync(path)) continue;
       if (name.endsWith(".json")) return { config: JSON.parse(readFileSync(path, "utf8")) as MortarConfig, dir };
       if (name.endsWith(".ts")) {
-        const out = await build({ entryPoints: [path], bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent", external: ["@mortar-build/*"] });
-        const url = `data:text/javascript;base64,${Buffer.from(out.outputFiles[0]!.text).toString("base64")}`;
-        return { config: ((await import(url)) as { default: MortarConfig }).default, dir };
+        const out = await build({ entryPoints: [path], bundle: true, write: false, format: "cjs", platform: "node", logLevel: "silent", external: ["@mortar-build/*"] });
+        return { config: evaluate(out.outputFiles[0]!.text, path), dir };
       }
       return { config: ((await import(pathToFileURL(path).href)) as { default: MortarConfig }).default, dir };
     }

@@ -58,6 +58,11 @@ export interface CompileResult {
   toStructure(options?: { anchor?: string; sourceMap?: boolean }): Structure;
 }
 
+/** Exporters and previews use a dense grid, so the bounding box is limited too, not just the block count. */
+const MAX_VOLUME = 1 << 27;
+/** Schematics store each dimension as an unsigned 16-bit number. */
+const MAX_SIDE = 65_535;
+
 const FACING_TURNS: Record<Horizontal, number> = { south: 0, west: 1, north: 2, east: 3 };
 
 /** Compiles an element (or component) to a block map. */
@@ -99,6 +104,14 @@ export function compile(root: MortarNode | Component, options: CompileOptions = 
   }
   const empty = engine.map.size === 0;
   const size: [number, number, number] = empty ? [0, 0, 0] : [max[0] - min[0] + 1, max[1] - min[1] + 1, max[2] - min[2] + 1];
+  if (Math.max(...size) > MAX_SIDE || size[0] * size[1] * size[2] > MAX_VOLUME) {
+    engine.diagnostics.push({
+      severity: "error",
+      code: "too-large",
+      message: `the build spans ${size.join("×")} blocks, more than the supported ${MAX_VOLUME.toLocaleString("en")} positions (or ${MAX_SIDE.toLocaleString("en")} per side)`,
+      fix: "check for a stray block far from the rest, or split the build into several files",
+    });
+  }
   const byBlock = [...counts].map(([id, count]) => ({ id, count })).sort((a, b) => b.count - a.count || a.id.localeCompare(b.id));
   const stats: Stats = {
     blocks: engine.map.size - carved,

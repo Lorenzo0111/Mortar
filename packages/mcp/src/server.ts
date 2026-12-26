@@ -49,7 +49,7 @@ export function createServer(options: ServerOptions = {}): McpServer {
 
   server.registerTool("mortar_compile", {
     title: "Compile a Mortar build",
-    description: "Compiles build TSX (inline `source`, or a `path`) and returns diagnostics with source locations and fixes, block statistics, bounds and a handle for mortar_preview / mortar_export.",
+    description: "Compiles build TSX (inline `source`, or a `path`) by running it as code on this machine, and returns diagnostics with source locations and fixes, block statistics, bounds and a handle for mortar_preview / mortar_export.",
     inputSchema: {
       source: z.string().optional().describe("TSX source of the build; its default export is the root component"),
       path: z.string().optional().describe("Path to a build file, instead of source"),
@@ -58,7 +58,8 @@ export function createServer(options: ServerOptions = {}): McpServer {
       facing: z.enum(["north", "east", "south", "west"]).optional().describe("Rotate the whole build so its front faces this way"),
       preview: z.boolean().optional().describe("Also return an isometric preview image when the build compiles"),
     },
-    annotations: { readOnlyHint: true },
+    // A build is ordinary code with full access to Node, so clients should not auto-approve it as read-only.
+    annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
   }, async ({ source, path, mc, seed, facing, preview }) => {
     if (!source && !path) throw new Error("pass either source or path");
     const result = await compileBuild(path ? { path, cwd } : { source, cwd, filename: "build.tsx" }, { mc, seed, facing });
@@ -113,7 +114,7 @@ export function createServer(options: ServerOptions = {}): McpServer {
       anchor: z.string().optional().describe("Point placed at the paster's position: min-corner (default), center-bottom, front-center, or a marker name"),
       fillEmpty: z.enum(["air", "structure_void"]).optional().describe("What unset positions become (default air)"),
     },
-    annotations: { destructiveHint: false },
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
   }, async ({ handle, path, format, anchor, fillEmpty }) => {
     const result = get(handle);
     const fmt = format ?? "schem";

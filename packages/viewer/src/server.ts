@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { createRequire } from "node:module";
 import type { AddressInfo } from "node:net";
-import { dirname, extname, join, normalize, resolve } from "node:path";
+import { dirname, extname, join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { formatState, type Registry } from "@mortar-build/registry";
 import type { Structure } from "@mortar-build/export";
@@ -83,19 +83,38 @@ export function encodeModel(input: ViewerInput): unknown {
 
 const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css", ".json": "application/json" };
 
+/** Hostname of a Host header, without the port. */
+function hostName(header: string | undefined): string {
+  return (header ?? "").replace(/:\d+$/, "").toLowerCase();
+}
+
+/** Request path, or undefined when the request target is malformed. */
+function pathOf(req: IncomingMessage): string | undefined {
+  try {
+    return new URL(req.url ?? "/", "http://localhost").pathname;
+  } catch {
+    return undefined;
+  }
+}
+
 export async function startViewer(options: ViewerOptions): Promise<Viewer> {
   const publicDir = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
   const threeRoot = dirname(dirname(createRequire(import.meta.url).resolve("three")));
   let model = JSON.stringify(encodeModel(await options.build()));
   let version = 1;
+  const host = options.host ?? "127.0.0.1";
+  // On loopback, only answer requests addressed to loopback: otherwise a web page could use DNS rebinding
+  // to read the model, which includes source paths.
+  const loopback = new Set(["127.0.0.1", "localhost", "[::1]"]);
+  const localOnly = loopback.has(host) || host === "::1";
   const clients = new Set<ServerResponse>();
 
   const sendFile = async (res: ServerResponse, root: string, rel: string) => {
-    const file = normalize(join(root, rel));
-    if (!file.startsWith(resolve(root))) return notFound(res);
+    const file = join(root, rel);
+    if (!file.startsWith(root + sep)) return notFound(res);
     try {
       const body = await readFile(file);
-      res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream", "cache-control": "no-store" });
+      res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream", "cache-control": "no-store", "x-content-type-options": "nosniff" });
       res.end(body);
     } catch {
       notFound(res);
@@ -107,9 +126,16 @@ export async function startViewer(options: ViewerOptions): Promise<Viewer> {
   };
 
   const server = createServer((req: IncomingMessage, res: ServerResponse) => {
-    const url = new URL(req.url ?? "/", "http://localhost");
-    const p = url.pathname;
-    if (p === "/model.json") {
+    if (localOnly && !loopback.has(hostName(req.headers.host))) {
+      res.writeHead(403, { "content-type": "text/plain" });
+      res.end("forbidden");
+      return;
+    }
+    const p = pathOf(req);
+    if (p === undefined) {
+      res.writeHead(400, { "content-type": "text/plain" });
+      res.end("bad request");
+    } else if (p === "/model.json") {
       res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
       res.end(model);
     } else if (p === "/events") {
@@ -126,11 +152,11 @@ export async function startViewer(options: ViewerOptions): Promise<Viewer> {
 
   await new Promise<void>((ok, fail) => {
     server.once("error", fail);
-    server.listen(options.port ?? 0, options.host ?? "127.0.0.1", () => ok());
+    server.listen(options.port ?? 0, host, () => ok());
   });
   const addr = server.address() as AddressInfo;
   return {
-    url: `http://${options.host ?? "127.0.0.1"}:${addr.port}/`,
+    url: `http://${host.includes(":") ? `[${host}]` : host}:${addr.port}/`,
     async refresh() {
       model = JSON.stringify(encodeModel(await options.build()));
       version++;

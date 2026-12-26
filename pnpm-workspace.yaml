@@ -3,3 +3,4 @@ packages:
   - kits/*
   - tools/*
   - examples
+  - site

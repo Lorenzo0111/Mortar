@@ -1536,8 +1536,8 @@
   },
   {
    "name": "hollow-box",
-   "description": "Phase 0 target: a hollow stone box with a correctly facing oak door in the front (south) wall.",
-   "source": "import { Box, Walls, Door, Floor } from \"@mortar-build/core\";\n\n/** Phase 0 target: a hollow stone box with a correctly facing oak door in the front (south) wall. */\nexport default function HollowBox() {\n  return (\n    <>\n      <Floor size={[7, 7]} material=\"cobblestone\" />\n      <Walls at={[0, 1, 0]} size={[7, 7]} height={4} material=\"stone_bricks\" corners={false}>\n        <Door side=\"front\" material=\"oak\" />\n      </Walls>\n      <Box from={[0, 5, 0]} to={[6, 5, 6]} material=\"stone_brick_slab\" />\n    </>\n  );\n}\n"
+   "description": "The smallest useful build: a hollow stone box with a correctly facing oak door in the front (south) wall.",
+   "source": "import { Box, Walls, Door, Floor } from \"@mortar-build/core\";\n\n/** The smallest useful build: a hollow stone box with a correctly facing oak door in the front (south) wall. */\nexport default function HollowBox() {\n  return (\n    <>\n      <Floor size={[7, 7]} material=\"cobblestone\" />\n      <Walls at={[0, 1, 0]} size={[7, 7]} height={4} material=\"stone_bricks\" corners={false}>\n        <Door side=\"front\" material=\"oak\" />\n      </Walls>\n      <Box from={[0, 5, 0]} to={[6, 5, 6]} material=\"stone_brick_slab\" />\n    </>\n  );\n}\n"
   },
   {
    "name": "lighthouse",

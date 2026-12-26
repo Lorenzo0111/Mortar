@@ -10,16 +10,19 @@ export interface SchemOptions {
 }
 
 export function encodeVarints(values: ArrayLike<number>): Uint8Array {
-  const out: number[] = [];
+  let length = values.length;
+  for (let i = 0; i < values.length; i++) for (let v = values[i]! >>> 7; v > 0; v >>>= 7) length++;
+  const out = new Uint8Array(length);
+  let pos = 0;
   for (let i = 0; i < values.length; i++) {
     let v = values[i]! >>> 0;
     while (v >= 0x80) {
-      out.push((v & 0x7f) | 0x80);
+      out[pos++] = (v & 0x7f) | 0x80;
       v >>>= 7;
     }
-    out.push(v);
+    out[pos++] = v;
   }
-  return Uint8Array.from(out);
+  return out;
 }
 
 export function decodeVarints(data: Uint8Array, count: number): Int32Array {
@@ -48,7 +51,7 @@ function mortarMetadata(s: Structure, sourceMap: boolean): Compound {
     SourceMap: sourceMap && s.nodes && s.blockNodes
       ? nbt.compound({
           Nodes: nbt.list("compound", s.nodes.map((n) => nbt.compound({ Id: nbt.int(n.id), Path: nbt.string(n.path), Loc: n.loc ? nbt.string(n.loc) : undefined }))),
-          BlockNode: nbt.byteArray(encodeVarints(Array.from(s.blockNodes, (v) => v + 1))),
+          BlockNode: nbt.byteArray(encodeVarints(s.blockNodes.map((v) => v + 1))),
         })
       : undefined,
   });

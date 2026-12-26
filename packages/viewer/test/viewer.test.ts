@@ -1,3 +1,4 @@
+import { request } from "node:http";
 import { describe, expect, it } from "vitest";
 import type { Structure } from "@mortar-build/export";
 import { loadRegistry, type BlockState } from "@mortar-build/registry";
@@ -62,6 +63,21 @@ describe("viewer server", () => {
       await reader.cancel();
       const next = (await (await fetch(new URL("model.json", viewer.url))).json()) as { size: number[] };
       expect(next.size).toEqual([3, 1, 1]);
+    } finally {
+      await viewer.close();
+    }
+  });
+
+  it("rejects foreign hosts and survives malformed requests", async () => {
+    const viewer = await startViewer({ build: async () => ({ title: "x", mc: reg.version, diagnostics: [], cwd: "/tmp" }) });
+    const { port } = new URL(viewer.url);
+    const status = (path: string, host: string) => new Promise<number | undefined>((ok, fail) => {
+      request({ host: "127.0.0.1", port, path, headers: { host } }, (res) => { res.resume(); ok(res.statusCode); }).on("error", fail).end();
+    });
+    try {
+      expect(await status("/model.json", "evil.example")).toBe(403);
+      expect(await status("//", `localhost:${port}`)).toBe(400);
+      expect(await status("/model.json", `localhost:${port}`)).toBe(200);
     } finally {
       await viewer.close();
     }

@@ -52,6 +52,9 @@ const lin = (c) => {
 
 const NORMALS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 
+const HTML = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => HTML[c]);
+
 function buildGeometry(data) {
   const positions = decode(data.positions, Float32Array);
   const colors = decode(data.colors, Uint8Array);
@@ -158,7 +161,7 @@ function renderPanel() {
     groups.append(label);
   });
   $("marker-section").style.display = model.markers.length ? "" : "none";
-  $("markers").innerHTML = model.markers.map((m) => `${m.name} <em>${m.pos.join(", ")}</em>`).join("<br>");
+  $("markers").innerHTML = model.markers.map((m) => `${esc(m.name)} <em>${m.pos.join(", ")}</em>`).join("<br>");
 }
 
 async function load() {
@@ -191,14 +194,13 @@ function blockAtHit(hit) {
 }
 
 function describe(b, html) {
-  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const loc = b.node && b.node.loc;
-  const link = loc && model.cwd ? `vscode://file/${model.cwd}/${loc}` : null;
+  const link = loc && model.cwd ? `vscode://file/${encodeURI(`${model.cwd}/${loc}`)}` : null;
   return [
     `<div class="state">${esc(b.state)}</div>`,
     `<div class="loc">at ${b.x}, ${b.y}, ${b.z}</div>`,
     b.node ? `<div class="path">${esc(b.node.path)}</div>` : "",
-    loc ? `<div class="loc">${html && link ? `<a href="${link}">${esc(loc)}</a>` : esc(loc)}</div>` : "",
+    loc ? `<div class="loc">${html && link ? `<a href="${esc(link)}">${esc(loc)}</a>` : esc(loc)}</div>` : "",
   ].join("");
 }
 

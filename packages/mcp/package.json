@@ -22,14 +22,14 @@
     "build": "tsc -b"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@mortar-build/cli": "workspace:*",
     "@mortar-build/compiler": "workspace:*",
     "@mortar-build/core": "workspace:*",
     "@mortar-build/export": "workspace:*",
+    "@mortar-build/kit-medieval": "workspace:*",
     "@mortar-build/preview": "workspace:*",
     "@mortar-build/registry": "workspace:*",
-    "zod": "^4.6.7",
-    "@mortar-build/kit-medieval": "workspace:*"
+    "zod": "^4.6.7"
   }
 }

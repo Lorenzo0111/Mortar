@@ -39,7 +39,7 @@ A schematic stores every position in its box. Mortar distinguishes:
 | `air` (default) | `minecraft:air` | Works with any paste. `//paste -a` skips them; plain `//paste` clears the whole box. |
 | `structure_void` | `minecraft:structure_void` | Precise in vanilla structures. WorldEdit's `//paste -a` does **not** skip structure voids. |
 
-Open question (design doc §8.2): how FAWE and Axiom treat `structure_void` on paste.
+How FAWE and Axiom treat `structure_void` on paste has not been verified yet; use `air` with them.
 
 The other exporters follow the same idea: vanilla `.nbt` omits unset positions (vanilla treats missing
 entries as structure void); `.mcfunction` skips them; `.litematic` writes them as air.

@@ -42,8 +42,8 @@ function update(c: Ctx, k: number, props: Record<string, string>): void {
 
 /** Places missing door/tall-plant halves and bed heads/feet. */
 function completeMultiBlocks(c: Ctx): void {
-  for (const [k] of [...c.map.states]) {
-    const s = stateAt(c, k)!;
+  for (const [k, i] of [...c.map.states]) {
+    const s = c.palette.states[i]!;
     if (c.reg.is("doubleHalf", s.id)) {
       const other = s.props.half === "lower" ? neighbor(k, "up") : neighbor(k, "down");
       if (!c.map.states.has(other)) put(c, other, { id: s.id, props: { ...s.props, half: s.props.half === "lower" ? "upper" : "lower" } }, k);
@@ -59,8 +59,8 @@ function completeMultiBlocks(c: Ctx): void {
 function stairShapes(c: Ctx): void {
   const changes: [number, string][] = [];
   const isStairs = (s: BlockState | undefined): s is BlockState => !!s && c.reg.is("stairs", s.id);
-  for (const [k] of c.map.states) {
-    const s = stateAt(c, k)!;
+  for (const [k, i] of c.map.states) {
+    const s = c.palette.states[i]!;
     if (!c.reg.is("stairs", s.id)) continue;
     const dir = s.props.facing as Horizontal;
     const half = s.props.half;
@@ -91,8 +91,8 @@ function connections(c: Ctx): void {
   const gateConnects = (s: BlockState, dir: Horizontal) =>
     reg.is("fenceGates", s.id) && isHorizontal(s.props.facing ?? "") && directionAxis(s.props.facing as Horizontal) !== directionAxis(dir);
   const changes: [number, Record<string, string>][] = [];
-  for (const [k] of c.map.states) {
-    const s = stateAt(c, k)!;
+  for (const [k, i] of c.map.states) {
+    const s = c.palette.states[i]!;
     const fence = reg.is("fences", s.id);
     const pane = reg.is("panes", s.id);
     const wall = reg.is("walls", s.id);
@@ -148,8 +148,8 @@ function supportWarnings(c: Ctx): Diagnostic[] {
   // The bottom layer rests on whatever terrain it is pasted onto, so only check above it.
   let minY = Infinity;
   for (const k of c.map.states.keys()) minY = Math.min(minY, unkey(k)[1]);
-  for (const [k] of c.map.states) {
-    const s = stateAt(c, k)!;
+  for (const [k, i] of c.map.states) {
+    const s = c.palette.states[i]!;
     const bottom = unkey(k)[1] === minY;
     if (reg.is("support", s.id) && !(bottom && supportDirection(s) === "down")) {
       const dir = supportDirection(s);
