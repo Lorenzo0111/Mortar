@@ -60,8 +60,13 @@ build.tsx:3:22  error: <Box>: unknown block "oak_plank" in Minecraft 26.3. Did y
 
 ## 🚀 Quick Start
 
-> **Note:** the packages aren't on npm yet. Clone this repo, run `pnpm install && pnpm build`, and use
-> `pnpm mortar …` wherever you see `mortar …`.
+**Install** the CLI (Node 20.19+):
+
+```bash
+npm install -g @mortar-build/cli
+```
+
+Or run it without installing: `npx @mortar-build/cli …` wherever you see `mortar …`.
 
 **1. Write** a `build.tsx`:
 
@@ -128,7 +133,7 @@ them something they can read or see.
 Any MCP client works; the server runs over stdio:
 
 ```json
-{ "mcpServers": { "mortar": { "command": "node", "args": ["/path/to/mortar/packages/mcp/dist/cli.js"] } } }
+{ "mcpServers": { "mortar": { "command": "npx", "args": ["-y", "@mortar-build/mcp"] } } }
 ```
 
 > **Security:** a build is ordinary code. Compiling one, from the CLI or through `mortar_compile`, runs it with
@@ -238,4 +243,4 @@ Contributions are welcome! Feel free to:
 
 ## 📄 License
 
-Not decided yet (MIT or GPL). See design decision D9 in [`docs/DESIGN.md`](docs/DESIGN.md).
+[MIT](LICENSE)

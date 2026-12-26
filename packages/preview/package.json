@@ -3,7 +3,15 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Deterministic software renderer for Mortar builds: isometric, top, front and slice PNGs",
-  "license": "UNLICENSED",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lorenzo0111/Mortar.git",
+    "directory": "packages/preview"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": { "mortar-src": "./src/index.ts", "types": "./dist/index.d.ts", "default": "./dist/index.js" }
   },

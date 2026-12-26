@@ -18,7 +18,7 @@
 | D6 | Complete buildings | **Not in core.** Core stops at architectural parts (walls, roofs, doors…). `<House>`, `<Tower>`, etc. live in separate kit packages |
 | D7 | Naming | Mortar, `mortar.build`, `@mortar-build/*` |
 | D8 | Remote agents / relay | Not now |
-| D9 | License | Undecided (MIT vs GPL); decide before the first public release |
+| D9 | License | **MIT** |
 
 ---
 
@@ -387,8 +387,7 @@ A TypeScript monorepo (pnpm workspaces), tested on Node and also runnable with B
 
 ## 8. Open questions
 
-1. **License** (D9): decide before the first public release.
-2. **`structure_void` default:** confirm how WorldEdit, FAWE and Axiom paste it (C2), then choose the `--fill-empty` default.
-3. **Overlap warnings:** on by default for agents (`--strict-overlap`), or opt-in?
-4. **Kit API stability:** which core props are "public API" that kits can rely on, and how do we version them?
-5. **Old-version aliases:** how much of the rename table (C1) can be generated rather than curated?
+1. **`structure_void` default:** confirm how WorldEdit, FAWE and Axiom paste it (C2), then choose the `--fill-empty` default.
+2. **Overlap warnings:** on by default for agents (`--strict-overlap`), or opt-in?
+3. **Kit API stability:** which core props are "public API" that kits can rely on, and how do we version them?
+4. **Old-version aliases:** how much of the rename table (C1) can be generated rather than curated?

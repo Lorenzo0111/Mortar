@@ -20,7 +20,7 @@ Use the first that works:
 
 1. **MCP tools** `mortar_compile`, `mortar_preview`, `mortar_export`, `mortar_blocks`, `mortar_docs`.
    Pass the TSX as `source`; compile returns a `handle` for preview/export. Preview returns images you can look at.
-2. **The CLI**: `mortar` on PATH, `npx mortar`, or inside the Mortar repository `pnpm mortar` (run
+2. **The CLI**: `mortar` on PATH, `npx @mortar-build/cli`, or inside the Mortar repository `pnpm mortar` (run
    `pnpm install && pnpm build` first if `packages/cli/dist` is missing).
    - `mortar build <file> --report json` → diagnostics, stats and output path as JSON
    - `mortar preview <file> --views iso,iso-nw,top --png out.png` → then Read the PNG to look at it

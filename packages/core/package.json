@@ -3,7 +3,15 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Mortar core primitives: shapes, transforms, layout and architectural parts",
-  "license": "UNLICENSED",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lorenzo0111/Mortar.git",
+    "directory": "packages/core"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": {
       "mortar-src": "./src/index.ts",
